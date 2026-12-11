@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Home from './components/Home';
 import LessonPlayer from './components/LessonPlayer';
+import Units from './components/Units';
 import Study from './components/Study';
 import Profiles from './components/Profiles';
 import { currentProfile, switchProfile, type Profile } from './lib/profiles';
@@ -34,7 +35,8 @@ export default function App() {
     );
   }
 
-  if (location.hash === '#/study') return <Study open={(id, mode) => (location.hash = `#/lesson/${id}/${mode}`)} onExit={() => (location.hash = '#/')} />;
+  if (location.hash === '#/study') return <Study open={(id, mode) => (location.hash = `#/lesson/${id}/${mode}`)} />;
+  if (location.hash === '#/units') return <Units />;
 
   return route ? (
     <LessonPlayer key={`${profile.id}/${route.lessonId}/${route.mode}`} lessonId={route.lessonId} mode={route.mode} onExit={() => (location.hash = '#/')} />

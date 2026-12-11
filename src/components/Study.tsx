@@ -2,6 +2,7 @@ import { COURSE, imageUrl } from '../lib/course';
 import { MODES } from '../lib/plan';
 import { attempts } from '../lib/progress';
 import { attemptsText } from '../lib/score';
+import BottomNav from './BottomNav';
 import { availableModes, stepInfo } from '../lib/steps';
 import { buildQueue } from '../lib/study';
 import type { LessonMode } from '../types';
@@ -9,7 +10,7 @@ import type { LessonMode } from '../types';
 const LESSONS = COURSE.units.flatMap((u) => u.lessons.map((l) => ({ ...l, unit: u.title })));
 const KIND = { redo: 'Refazer', review: 'Reprise', new: 'Novo' } as const;
 
-export default function Study({ open, onExit }: { open: (lessonId: string, mode: LessonMode) => void; onExit: () => void }) {
+export default function Study({ open }: { open: (lessonId: string, mode: LessonMode) => void }) {
   const info = stepInfo;
   const queue = buildQueue(LESSONS.map((l) => l.id), availableModes(), info);
   const label = (m: LessonMode) => MODES.find((x) => x.id === m)!.label;
@@ -21,7 +22,6 @@ export default function Study({ open, onExit }: { open: (lessonId: string, mode:
 
   return (
     <div className="study">
-      <button className="link-btn" onClick={onExit}>← Voltar ao curso</button>
       <div className="study__head">
         <div>
           <small>Estudar</small>
@@ -59,6 +59,7 @@ export default function Study({ open, onExit }: { open: (lessonId: string, mode:
         </div>
       </div>
       <p className="study__trend">{(() => { const t = repeated.map((a) => attemptsText(a)).slice(0, 3); return t.length ? `Exemplos: ${t.join('  ·  ')}` : ''; })()}</p>
+      <BottomNav active="study" />
     </div>
   );
 }

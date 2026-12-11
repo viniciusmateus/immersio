@@ -3,11 +3,11 @@ import { COURSE, imageUrl } from '../lib/course';
 import { MODES } from '../lib/plan';
 import { deleteProfile, exportProfile, type Profile } from '../lib/profiles';
 import { attempts } from '../lib/progress';
-import { lessonSummary, stepInfo, availableModes } from '../lib/steps';
-import { buildQueue } from '../lib/study';
+import { lessonSummary, SEL_UNIT as SEL, unitLabel } from '../lib/steps';
+import BottomNav from './BottomNav';
 import { attemptsText } from '../lib/score';
 import { speechSupported } from '../lib/speech';
-import type { LessonMode, Unit } from '../types';
+import type { LessonMode } from '../types';
 import { Avatar } from './Profiles';
 import SettingsPanel, { GearIcon } from './SettingsPanel';
 
@@ -19,8 +19,6 @@ const ICONS: Record<LessonMode, React.ReactElement> = {
   speak: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>,
 };
 
-const unitPct = (u: Unit) => Math.round(u.lessons.reduce((n, l) => n + lessonSummary(l.id, 'main').pct, 0) / u.lessons.length);
-const unitLabel = (i: number) => (COURSE.units[i].id === 'u0' ? 'Introdução' : `Unidade ${COURSE.units[0].id === 'u0' ? i : i + 1}`);
 
 /** First lesson whose main mode isn't finished: where "Continue" goes. */
 function nextLesson(): { ui: number; li: number } {
@@ -50,11 +48,10 @@ function trailStep(lessonId: string): { id: LessonMode; redo: boolean } | null {
   return null;
 }
 
-const SEL = 'immersio.ui.unit';
 
 export default function Home({ profile, open, onSwitchProfile }: { profile: Profile; open: (lessonId: string, mode: LessonMode) => void; onSwitchProfile: () => void }) {
   const next = nextLesson();
-  const [ui, setUi] = useState(() => {
+  const [ui] = useState(() => {
     const saved = Number(sessionStorage.getItem(SEL));
     return Number.isInteger(saved) && saved >= 0 && saved < COURSE.units.length && sessionStorage.getItem(SEL) !== null ? saved : next.ui;
   });
@@ -62,19 +59,11 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
   const [tab, setTab] = useState(() => (ui === next.ui ? next.li : 0));
   const lesson = unit.lessons[Math.min(tab, unit.lessons.length - 1)];
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const activeUnit = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     sessionStorage.setItem(SEL, String(ui));
   }, [ui]);
-  useEffect(() => {
-    activeUnit.current?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [ui]);
 
-  const pickUnit = (i: number) => {
-    setUi(i);
-    setTab(i === next.ui ? next.li : 0);
-  };
   const review = reviewSuggestion(next);
   const nextL = review ? COURSE.units.flatMap((u) => u.lessons).find((l) => l.id === review.lessonId)! : COURSE.units[next.ui].lessons[next.li];
 
@@ -89,9 +78,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
         </div>
       </header>
 
-      <StudyBanner />
       <div className="home__body">
-        <nav className="units" aria-label="Unidades do curso">
           <button className="continue" onClick={() => open(nextL.id, 'main')}>
             <img src={imageUrl(nextL.concepts[0].id)} alt="" />
             <span>
@@ -100,24 +87,6 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
             </span>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          <ol>
-            {COURSE.units.map((u, i) => {
-              const pct = unitPct(u);
-              return (
-                <li key={u.id}>
-                  <button ref={i === ui ? activeUnit : undefined} className={`unit-item ${i === ui ? 'is-active' : ''} ${pct === 100 ? 'is-done' : ''}`} style={{ ['--unit' as string]: u.color }} onClick={() => pickUnit(i)}>
-                    <span className="unit-item__num">{u.id === 'u0' ? '★' : i}</span>
-                    <span className="unit-item__text">
-                      <small>{unitLabel(i)}</small>
-                      <b>{u.title}</b>
-                      <span className="unit-item__bar"><span style={{ width: `${pct}%` }} /></span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
 
         <section className="unit">
           <div className="unit__hero" style={{ ['--unit' as string]: unit.color }}>
@@ -172,25 +141,8 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
         </section>
       </div>
       {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} />}
+      <BottomNav active="lesson" />
     </div>
-  );
-}
-
-/** Entry to the study page: today's first suggestion, one tap away. */
-function StudyBanner() {
-  const lessons = COURSE.units.flatMap((u) => u.lessons);
-  const q = buildQueue(lessons.map((l) => l.id), availableModes(), stepInfo);
-  const first = q[0] && lessons.find((l) => l.id === q[0].lessonId)!;
-  const why = { redo: 'Refazer', review: 'Reprise', new: 'Novo' };
-  return (
-    <a className="study-banner" href="#/study">
-      <span>
-        <small>Estudar · sessão de hoje</small>
-        <b>{first ? `${why[q[0].kind]}: ${first.title}` : 'Curso concluído'}</b>
-        {q.length > 1 && <em>+ {q.length - 1} sugestões</em>}
-      </span>
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-    </a>
   );
 }
 
