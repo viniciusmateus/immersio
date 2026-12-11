@@ -35,8 +35,9 @@ export default function App() {
     );
   }
 
-  if (location.hash === '#/study') return <Study open={(id, mode) => (location.hash = `#/lesson/${id}/${mode}`)} />;
-  if (location.hash === '#/units') return <Units />;
+  const leave = () => (switchProfile(null), setProfile(null));
+  if (location.hash === '#/study') return <Study profile={profile} onSwitchProfile={leave} open={(id, mode) => (location.hash = `#/lesson/${id}/${mode}`)} />;
+  if (location.hash === '#/units') return <Units profile={profile} onSwitchProfile={leave} />;
 
   return route ? (
     <LessonPlayer key={`${profile.id}/${route.lessonId}/${route.mode}`} lessonId={route.lessonId} mode={route.mode} onExit={() => (location.hash = '#/')} />
@@ -45,10 +46,7 @@ export default function App() {
       key={profile.id}
       profile={profile}
       open={(id, mode) => (location.hash = `#/lesson/${id}/${mode}`)}
-      onSwitchProfile={() => {
-        switchProfile(null);
-        setProfile(null);
-      }}
+      onSwitchProfile={leave}
     />
   );
 }

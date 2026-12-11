@@ -1,11 +1,14 @@
 import { COURSE, imageUrl } from '../lib/course';
 import { SEL_UNIT, unitDone, unitLabel, unitPct } from '../lib/steps';
+import type { Profile } from '../lib/profiles';
 import BottomNav from './BottomNav';
+import Topbar from './Topbar';
 
-export default function Units() {
+export default function Units({ profile, onSwitchProfile }: { profile: Profile; onSwitchProfile: () => void }) {
   const current = Number(sessionStorage.getItem(SEL_UNIT));
   return (
     <div className="page page--units">
+      <Topbar profile={profile} onSwitchProfile={onSwitchProfile} />
       <h1 className="page__title">Unidades</h1>
       <ul className="ucards">
         {COURSE.units.map((u, i) => {

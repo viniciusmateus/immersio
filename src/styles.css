@@ -51,9 +51,9 @@ kbd {
 .link-btn:hover:not(:disabled) { color: var(--ink); }
 
 /* ---------- home ---------- */
-.topbar { display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(16px, 4vw, 40px); }
-.brand { display: flex; align-items: center; gap: 10px; font: 600 22px Fraunces, serif; color: var(--brand); }
-.brand__mark { width: 26px; height: 26px; border-radius: 8px; background: var(--brand); box-shadow: inset 0 0 0 7px var(--brand), inset 0 0 0 20px var(--accent); }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px clamp(16px, 4vw, 40px); }
+.brand { display: flex; align-items: center; gap: 8px; font: 600 18px Fraunces, serif; color: var(--brand); }
+.brand__mark { width: 22px; height: 22px; border-radius: 7px; background: var(--brand); box-shadow: inset 0 0 0 6px var(--brand), inset 0 0 0 17px var(--accent); }
 .topbar__lang { font-weight: 600; color: var(--ink-2); background: var(--paper); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; }
 .bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .bar > div { height: 100%; background: var(--ok); border-radius: inherit; transition: width .6s var(--ease); }
@@ -433,5 +433,9 @@ kbd {
 .ucards .ucard { flex: 1; }
 .ucard b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.3em; }
 
-.reset p { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; }
-.reset > div { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.reset-link { border: 0; background: none; padding: 8px 0; color: var(--bad); font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.reset { padding: 12px 14px; border-radius: 12px; background: var(--bad-soft); }
+.reset p { margin: 0 0 10px; color: var(--ink); font-size: 14px; }
+.reset > div { display: flex; gap: 8px; }
+.reset .btn { padding: 8px 14px; font-size: 14px; }

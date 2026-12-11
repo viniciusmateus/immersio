@@ -83,14 +83,14 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
           <h3>Progresso</h3>
           {confirmReset ? (
             <div className="reset">
-              <p>Apagar todo o progresso e o histórico de tentativas deste perfil? Isso não pode ser desfeito.</p>
+              <p>Apagar o progresso e o histórico deste perfil? Não dá para desfazer.</p>
               <div>
                 <button className="btn" onClick={() => setConfirmReset(false)}>Cancelar</button>
                 <button className="btn btn--danger" onClick={() => { resetProgress(); location.hash = '#/'; location.reload(); }}>Apagar tudo</button>
               </div>
             </div>
           ) : (
-            <button className="btn btn--danger" onClick={() => setConfirmReset(true)}>Resetar progresso…</button>
+            <button className="reset-link" onClick={() => setConfirmReset(true)}>Resetar progresso…</button>
           )}
         </section>
 
