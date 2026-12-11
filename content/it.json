@@ -10,12 +10,12 @@
   ],
   "units": [
     {
-      "id": "u1",
-      "title": "Primeiros passos",
-      "color": "#E9B949",
+      "id": "u0",
+      "title": "Lição introdutória",
+      "color": "#C7A04A",
       "lessons": [
         {
-          "id": "u1l1",
+          "id": "u0l1",
           "title": "Pessoas e ações",
           "concepts": [
             {
@@ -91,9 +91,16 @@
               "query": "man reading newspaper"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "u1",
+      "title": "Conceitos básicos do idioma",
+      "color": "#E9B949",
+      "lessons": [
         {
-          "id": "u1l2",
+          "id": "u1l1",
           "title": "Comida e bebida",
           "concepts": [
             {
@@ -147,7 +154,7 @@
           ]
         },
         {
-          "id": "u1l3",
+          "id": "u1l2",
           "title": "Animais e cores",
           "concepts": [
             {
@@ -201,7 +208,122 @@
           ]
         },
         {
+          "id": "u1l3",
+          "title": "Números e quantidades",
+          "concepts": [
+            {
+              "id": "un-fiore",
+              "text": "un fiore",
+              "pt": "uma flor",
+              "query": "single flower close up"
+            },
+            {
+              "id": "molti-fiori",
+              "text": "molti fiori",
+              "pt": "muitas flores",
+              "query": "meadow full of flowers"
+            },
+            {
+              "id": "due-mele",
+              "text": "molte mele",
+              "pt": "muitas maçãs",
+              "query": "two apples"
+            },
+            {
+              "id": "tre-uova",
+              "text": "tre uova",
+              "pt": "três ovos",
+              "query": "three eggs"
+            },
+            {
+              "id": "due-cani",
+              "text": "due cani",
+              "pt": "dois cachorros",
+              "query": "two dogs"
+            },
+            {
+              "id": "tre-bambini",
+              "text": "tre bambini",
+              "pt": "três crianças",
+              "query": "three children"
+            },
+            {
+              "id": "molti-uccelli",
+              "text": "molti uccelli",
+              "pt": "muitos pássaros",
+              "query": "flock of birds sky"
+            },
+            {
+              "id": "cinque-dita",
+              "text": "molte persone",
+              "pt": "muitas pessoas",
+              "query": "hand palm fingers"
+            }
+          ]
+        },
+        {
           "id": "u1l4",
+          "title": "Grande, pequeno e como está",
+          "concepts": [
+            {
+              "id": "cane-grande",
+              "text": "un cane grande",
+              "pt": "um cachorro grande",
+              "query": "Great Dane"
+            },
+            {
+              "id": "cane-piccolo",
+              "text": "un cane piccolo",
+              "pt": "um cachorro pequeno",
+              "query": "chihuahua dog"
+            },
+            {
+              "id": "casa-grande",
+              "text": "una casa grande",
+              "pt": "uma casa grande",
+              "query": "mansion house"
+            },
+            {
+              "id": "casa-piccola",
+              "text": "una casa piccola",
+              "pt": "uma casa pequena",
+              "query": "small cottage"
+            },
+            {
+              "id": "ragazzo-felice",
+              "text": "Il ragazzo è felice.",
+              "pt": "O rapaz está feliz.",
+              "query": "smiling boy"
+            },
+            {
+              "id": "bambina-triste",
+              "text": "La bambina è triste.",
+              "pt": "A menina está triste.",
+              "query": "sad girl crying"
+            },
+            {
+              "id": "gatto-dorme",
+              "text": "Il gatto dorme.",
+              "pt": "O gato dorme.",
+              "query": "cat sleeping"
+            },
+            {
+              "id": "cane-salta",
+              "text": "Il cane salta.",
+              "pt": "O cachorro pula.",
+              "query": "dog agility jump"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Cumprimentos e apresentações",
+      "color": "#E07A5F",
+      "lessons": [
+        {
+          "id": "u2l1",
           "title": "Cumprimentos",
           "concepts": [
             {
@@ -233,6 +355,4200 @@
               "text": "Piacere!",
               "pt": "Prazer!",
               "query": "handshake meeting smiling"
+            },
+            {
+              "id": "arrivederci",
+              "text": "Arrivederci!",
+              "pt": "Até logo!",
+              "query": "people waving goodbye"
+            },
+            {
+              "id": "buonasera",
+              "text": "Buonasera!",
+              "pt": "Boa noite! (ao chegar)",
+              "query": "city street evening lights"
+            },
+            {
+              "id": "come-stai",
+              "text": "Come stai?",
+              "pt": "Como você está?",
+              "query": "friends talking"
+            }
+          ]
+        },
+        {
+          "id": "u2l2",
+          "title": "Quem é quem",
+          "concepts": [
+            {
+              "id": "io-sono-donna",
+              "text": "Io sono una donna.",
+              "pt": "Eu sou uma mulher.",
+              "query": "woman smiling portrait"
+            },
+            {
+              "id": "tu-sei-bambino",
+              "text": "Tu sei un bambino.",
+              "pt": "Você é um menino.",
+              "query": "mother with child"
+            },
+            {
+              "id": "lui-medico",
+              "text": "Lui è un medico.",
+              "pt": "Ele é médico.",
+              "query": "doctor stethoscope"
+            },
+            {
+              "id": "lei-insegnante",
+              "text": "Lei è un'insegnante.",
+              "pt": "Ela é professora.",
+              "query": "teacher classroom"
+            },
+            {
+              "id": "noi-amici",
+              "text": "Noi siamo amici.",
+              "pt": "Nós somos amigos.",
+              "query": "group of friends smiling"
+            },
+            {
+              "id": "loro-famiglia",
+              "text": "Loro sono una famiglia.",
+              "pt": "Eles são uma família.",
+              "query": "happy family"
+            },
+            {
+              "id": "lei-studentessa",
+              "text": "Lei è una studentessa.",
+              "pt": "Ela é estudante.",
+              "query": "student girl books"
+            },
+            {
+              "id": "lui-cuoco",
+              "text": "Lui è un cuoco.",
+              "pt": "Ele é cozinheiro.",
+              "query": "chef portrait white hat"
+            }
+          ]
+        },
+        {
+          "id": "u2l3",
+          "title": "Sim, não e como me sinto",
+          "concepts": [
+            {
+              "id": "si",
+              "text": "Sì!",
+              "pt": "Sim!",
+              "query": "thumbs up smiling man"
+            },
+            {
+              "id": "no",
+              "text": "No!",
+              "pt": "Não!",
+              "query": "stop hand gesture"
+            },
+            {
+              "id": "sono-felice",
+              "text": "Sono felice.",
+              "pt": "Estou feliz.",
+              "query": "happy woman laughing"
+            },
+            {
+              "id": "sono-stanco",
+              "text": "Sono stanco.",
+              "pt": "Estou cansado.",
+              "query": "yawning"
+            },
+            {
+              "id": "ho-fame",
+              "text": "Ho fame.",
+              "pt": "Estou com fome.",
+              "query": "child eating"
+            },
+            {
+              "id": "ho-sete",
+              "text": "Ho sete.",
+              "pt": "Estou com sede.",
+              "query": "drinking water"
+            },
+            {
+              "id": "sono-malato",
+              "text": "Sono malato.",
+              "pt": "Estou doente.",
+              "query": "patient hospital bed"
+            },
+            {
+              "id": "va-bene",
+              "text": "Va bene!",
+              "pt": "Tudo bem!",
+              "query": "OK hand sign"
+            }
+          ]
+        },
+        {
+          "id": "u2l4",
+          "title": "Dia, noite e datas",
+          "concepts": [
+            {
+              "id": "mattina",
+              "text": "la mattina",
+              "pt": "a manhã",
+              "query": "sunrise over fields"
+            },
+            {
+              "id": "sera",
+              "text": "la sera",
+              "pt": "o fim de tarde",
+              "query": "sunset sky"
+            },
+            {
+              "id": "notte",
+              "text": "la notte",
+              "pt": "a noite",
+              "query": "night sky stars"
+            },
+            {
+              "id": "sole",
+              "text": "il sole",
+              "pt": "o sol",
+              "query": "sun in the sky"
+            },
+            {
+              "id": "luna",
+              "text": "la luna",
+              "pt": "a lua",
+              "query": "full moon"
+            },
+            {
+              "id": "orologio",
+              "text": "l'orologio",
+              "pt": "o relógio",
+              "query": "wall clock"
+            },
+            {
+              "id": "calendario",
+              "text": "il calendario",
+              "pt": "o calendário",
+              "query": "wall calendar"
+            },
+            {
+              "id": "buon-compleanno",
+              "text": "Buon compleanno!",
+              "pt": "Feliz aniversário!",
+              "query": "birthday cake candles"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Trabalho e escola",
+      "color": "#3D8FB3",
+      "lessons": [
+        {
+          "id": "u3l1",
+          "title": "Na escola",
+          "concepts": [
+            {
+              "id": "scuola",
+              "text": "la scuola",
+              "pt": "a escola",
+              "query": "school building"
+            },
+            {
+              "id": "aula",
+              "text": "l'aula",
+              "pt": "a sala de aula",
+              "query": "empty classroom desks"
+            },
+            {
+              "id": "libro",
+              "text": "il libro",
+              "pt": "o livro",
+              "query": "book"
+            },
+            {
+              "id": "penna",
+              "text": "la penna",
+              "pt": "a caneta",
+              "query": "ballpoint pen"
+            },
+            {
+              "id": "quaderno",
+              "text": "il quaderno",
+              "pt": "o caderno",
+              "query": "notebook"
+            },
+            {
+              "id": "lavagna",
+              "text": "la lavagna",
+              "pt": "a lousa",
+              "query": "blackboard chalk"
+            },
+            {
+              "id": "zaino",
+              "text": "lo zaino",
+              "pt": "a mochila",
+              "query": "backpack"
+            },
+            {
+              "id": "matita",
+              "text": "la matita",
+              "pt": "o lápis",
+              "query": "pencils"
+            }
+          ]
+        },
+        {
+          "id": "u3l2",
+          "title": "Estudando",
+          "concepts": [
+            {
+              "id": "insegnante-scrive",
+              "text": "L'insegnante scrive.",
+              "pt": "A professora escreve.",
+              "query": "teacher writing on blackboard"
+            },
+            {
+              "id": "studenti-ascoltano",
+              "text": "Gli studenti ascoltano.",
+              "pt": "Os alunos escutam.",
+              "query": "students listening lecture"
+            },
+            {
+              "id": "bambina-disegna",
+              "text": "La bambina disegna.",
+              "pt": "A menina desenha.",
+              "query": "girl drawing"
+            },
+            {
+              "id": "ragazzo-studia",
+              "text": "Il ragazzo studia.",
+              "pt": "O rapaz estuda.",
+              "query": "student studying desk"
+            },
+            {
+              "id": "alza-la-mano",
+              "text": "Lei alza la mano.",
+              "pt": "Ela levanta a mão.",
+              "query": "student raising hand classroom"
+            },
+            {
+              "id": "studenti-scrivono",
+              "text": "Gli studenti scrivono.",
+              "pt": "Os alunos escrevem.",
+              "query": "students writing exam"
+            },
+            {
+              "id": "biblioteca",
+              "text": "la biblioteca",
+              "pt": "a biblioteca",
+              "query": "library bookshelves"
+            },
+            {
+              "id": "bambini-giocano",
+              "text": "I bambini giocano.",
+              "pt": "As crianças brincam.",
+              "query": "children playing schoolyard"
+            }
+          ]
+        },
+        {
+          "id": "u3l3",
+          "title": "No trabalho",
+          "concepts": [
+            {
+              "id": "ufficio",
+              "text": "l'ufficio",
+              "pt": "o escritório",
+              "query": "office interior desks"
+            },
+            {
+              "id": "computer",
+              "text": "il computer",
+              "pt": "o computador",
+              "query": "computer keyboard monitor"
+            },
+            {
+              "id": "scrivania",
+              "text": "la scrivania",
+              "pt": "a mesa de trabalho",
+              "query": "office desk"
+            },
+            {
+              "id": "telefono",
+              "text": "il telefono",
+              "pt": "o telefone",
+              "query": "telephone"
+            },
+            {
+              "id": "riunione",
+              "text": "la riunione",
+              "pt": "a reunião",
+              "query": "business meeting table"
+            },
+            {
+              "id": "fabbrica-operai",
+              "text": "la fabbrica",
+              "pt": "a fábrica",
+              "query": "assembly line workers"
+            },
+            {
+              "id": "negozio-lavoro",
+              "text": "il commesso",
+              "pt": "o vendedor",
+              "query": "shop assistant counter"
+            },
+            {
+              "id": "cantiere",
+              "text": "il cantiere",
+              "pt": "a obra",
+              "query": "construction site crane"
+            }
+          ]
+        },
+        {
+          "id": "u3l4",
+          "title": "Trabalhando",
+          "concepts": [
+            {
+              "id": "lavora-computer",
+              "text": "Lui lavora al computer.",
+              "pt": "Ele trabalha no computador.",
+              "query": "man working on laptop"
+            },
+            {
+              "id": "lei-telefona",
+              "text": "Lei telefona.",
+              "pt": "Ela telefona.",
+              "query": "woman talking on phone office"
+            },
+            {
+              "id": "cuoco-cucina",
+              "text": "Il cuoco cucina.",
+              "pt": "O cozinheiro cozinha.",
+              "query": "chef cooking kitchen"
+            },
+            {
+              "id": "contadino",
+              "text": "Il contadino lavora nel campo.",
+              "pt": "O agricultor trabalha no campo.",
+              "query": "farmer working in field"
+            },
+            {
+              "id": "meccanico",
+              "text": "Il meccanico ripara la macchina.",
+              "pt": "O mecânico conserta o carro.",
+              "query": "mechanic repairing car"
+            },
+            {
+              "id": "dottoressa",
+              "text": "La dottoressa visita un paziente.",
+              "pt": "A médica examina um paciente.",
+              "query": "female doctor patient"
+            },
+            {
+              "id": "muratore",
+              "text": "Il muratore costruisce un muro.",
+              "pt": "O pedreiro constrói um muro.",
+              "query": "bricklayer"
+            },
+            {
+              "id": "cameriere",
+              "text": "Il cameriere serve il caffè.",
+              "pt": "O garçom serve o café.",
+              "query": "waiter carrying tray"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "title": "Compras",
+      "color": "#81B29A",
+      "lessons": [
+        {
+          "id": "u4l1",
+          "title": "Roupas",
+          "concepts": [
+            {
+              "id": "camicia",
+              "text": "la camicia",
+              "pt": "a camisa",
+              "query": "shirt on hanger"
+            },
+            {
+              "id": "pantaloni",
+              "text": "i pantaloni",
+              "pt": "as calças",
+              "query": "trousers clothing"
+            },
+            {
+              "id": "vestito",
+              "text": "il vestito",
+              "pt": "o vestido",
+              "query": "dress"
+            },
+            {
+              "id": "scarpe",
+              "text": "le scarpe",
+              "pt": "os sapatos",
+              "query": "pair of shoes"
+            },
+            {
+              "id": "cappello",
+              "text": "il cappello",
+              "pt": "o chapéu",
+              "query": "hat"
+            },
+            {
+              "id": "giacca",
+              "text": "la giacca",
+              "pt": "a jaqueta",
+              "query": "jacket"
+            },
+            {
+              "id": "gonna",
+              "text": "la gonna",
+              "pt": "a saia",
+              "query": "skirt"
+            },
+            {
+              "id": "borsa",
+              "text": "la borsa",
+              "pt": "a bolsa",
+              "query": "handbag"
+            }
+          ]
+        },
+        {
+          "id": "u4l2",
+          "title": "Na loja",
+          "concepts": [
+            {
+              "id": "negozio",
+              "text": "il negozio",
+              "pt": "a loja",
+              "query": "shop front"
+            },
+            {
+              "id": "supermercato",
+              "text": "il supermercato",
+              "pt": "o supermercado",
+              "query": "supermarket aisle"
+            },
+            {
+              "id": "mercato",
+              "text": "il mercato",
+              "pt": "a feira",
+              "query": "market stalls vegetables"
+            },
+            {
+              "id": "carrello",
+              "text": "il carrello",
+              "pt": "o carrinho",
+              "query": "shopping cart"
+            },
+            {
+              "id": "cassa",
+              "text": "la cassa",
+              "pt": "o caixa",
+              "query": "supermarket checkout"
+            },
+            {
+              "id": "soldi",
+              "text": "i soldi",
+              "pt": "o dinheiro",
+              "query": "euro banknotes"
+            },
+            {
+              "id": "carta-di-credito",
+              "text": "la carta di credito",
+              "pt": "o cartão de crédito",
+              "query": "credit card"
+            },
+            {
+              "id": "scontrino",
+              "text": "lo scontrino",
+              "pt": "o recibo",
+              "query": "receipt paper"
+            }
+          ]
+        },
+        {
+          "id": "u4l3",
+          "title": "Frutas e verduras",
+          "concepts": [
+            {
+              "id": "banana",
+              "text": "la banana",
+              "pt": "a banana",
+              "query": "banana"
+            },
+            {
+              "id": "arancia",
+              "text": "l'arancia",
+              "pt": "a laranja",
+              "query": "orange fruit"
+            },
+            {
+              "id": "uva",
+              "text": "l'uva",
+              "pt": "a uva",
+              "query": "grapes"
+            },
+            {
+              "id": "fragola",
+              "text": "la fragola",
+              "pt": "o morango",
+              "query": "strawberry"
+            },
+            {
+              "id": "pomodoro",
+              "text": "il pomodoro",
+              "pt": "o tomate",
+              "query": "tomato"
+            },
+            {
+              "id": "carota",
+              "text": "la carota",
+              "pt": "a cenoura",
+              "query": "carrot"
+            },
+            {
+              "id": "patata",
+              "text": "la patata",
+              "pt": "a batata",
+              "query": "potatoes"
+            },
+            {
+              "id": "lattuga",
+              "text": "la lattuga",
+              "pt": "a alface",
+              "query": "lettuce"
+            }
+          ]
+        },
+        {
+          "id": "u4l4",
+          "title": "Comprando",
+          "concepts": [
+            {
+              "id": "compra-pane",
+              "text": "La donna compra il pane.",
+              "pt": "A mulher compra pão.",
+              "query": "bakery customer"
+            },
+            {
+              "id": "paga-carta",
+              "text": "Lui paga con la carta.",
+              "pt": "Ele paga com cartão.",
+              "query": "paying with card terminal"
+            },
+            {
+              "id": "quanto-costa",
+              "text": "Quanto costa?",
+              "pt": "Quanto custa?",
+              "query": "price tag"
+            },
+            {
+              "id": "prova-vestito",
+              "text": "Lei guarda i vestiti.",
+              "pt": "Ela olha as roupas.",
+              "query": "plain:intitle:clothing store"
+            },
+            {
+              "id": "commesso-aiuta",
+              "text": "Il commesso aiuta il cliente.",
+              "pt": "O vendedor ajuda o cliente.",
+              "query": "shop assistant"
+            },
+            {
+              "id": "porta-borse",
+              "text": "Lui porta le borse.",
+              "pt": "Ele carrega as sacolas.",
+              "query": "shopping bags"
+            },
+            {
+              "id": "negozio-chiuso",
+              "text": "Il negozio è chiuso.",
+              "pt": "A loja está fechada.",
+              "query": "closed sign shop door"
+            },
+            {
+              "id": "pesa-frutta",
+              "text": "Lei pesa la frutta.",
+              "pt": "Ela pesa a fruta.",
+              "query": "weighing fruit scale market"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "title": "Viagem",
+      "color": "#5B8E7D",
+      "lessons": [
+        {
+          "id": "u5l1",
+          "title": "Transportes",
+          "concepts": [
+            {
+              "id": "aereo",
+              "text": "l'aereo",
+              "pt": "o avião",
+              "query": "airplane"
+            },
+            {
+              "id": "treno",
+              "text": "il treno",
+              "pt": "o trem",
+              "query": "train"
+            },
+            {
+              "id": "autobus",
+              "text": "l'autobus",
+              "pt": "o ônibus",
+              "query": "bus"
+            },
+            {
+              "id": "bicicletta",
+              "text": "la bicicletta",
+              "pt": "a bicicleta",
+              "query": "bicycle"
+            },
+            {
+              "id": "nave",
+              "text": "la nave",
+              "pt": "o navio",
+              "query": "ship at sea"
+            },
+            {
+              "id": "taxi",
+              "text": "il taxi",
+              "pt": "o táxi",
+              "query": "taxi car"
+            },
+            {
+              "id": "metropolitana",
+              "text": "la metropolitana",
+              "pt": "o metrô",
+              "query": "subway train station"
+            },
+            {
+              "id": "moto",
+              "text": "la moto",
+              "pt": "a moto",
+              "query": "motorcycle"
+            }
+          ]
+        },
+        {
+          "id": "u5l2",
+          "title": "Aeroporto e estação",
+          "concepts": [
+            {
+              "id": "aeroporto",
+              "text": "l'aeroporto",
+              "pt": "o aeroporto",
+              "query": "airport terminal"
+            },
+            {
+              "id": "stazione",
+              "text": "la stazione",
+              "pt": "a estação",
+              "query": "railway station hall"
+            },
+            {
+              "id": "biglietto",
+              "text": "il biglietto",
+              "pt": "a passagem",
+              "query": "paper ticket"
+            },
+            {
+              "id": "valigia",
+              "text": "la valigia",
+              "pt": "a mala",
+              "query": "suitcase"
+            },
+            {
+              "id": "passaporto",
+              "text": "il passaporto",
+              "pt": "o passaporte",
+              "query": "passport"
+            },
+            {
+              "id": "mappa",
+              "text": "la mappa",
+              "pt": "o mapa",
+              "query": "map"
+            },
+            {
+              "id": "binario",
+              "text": "il binario",
+              "pt": "a plataforma",
+              "query": "railway platform"
+            },
+            {
+              "id": "hotel",
+              "text": "l'hotel",
+              "pt": "o hotel",
+              "query": "hotel building"
+            }
+          ]
+        },
+        {
+          "id": "u5l3",
+          "title": "Pela cidade",
+          "concepts": [
+            {
+              "id": "strada",
+              "text": "la strada",
+              "pt": "a rua",
+              "query": "street"
+            },
+            {
+              "id": "ponte",
+              "text": "il ponte",
+              "pt": "a ponte",
+              "query": "bridge"
+            },
+            {
+              "id": "incrocio",
+              "text": "l'incrocio",
+              "pt": "o cruzamento",
+              "query": "road intersection"
+            },
+            {
+              "id": "semaforo",
+              "text": "il semaforo",
+              "pt": "o semáforo",
+              "query": "traffic light"
+            },
+            {
+              "id": "piazza",
+              "text": "la piazza",
+              "pt": "a praça",
+              "query": "Piazza Navona"
+            },
+            {
+              "id": "chiesa",
+              "text": "la chiesa",
+              "pt": "a igreja",
+              "query": "church"
+            },
+            {
+              "id": "museo",
+              "text": "il museo",
+              "pt": "o museu",
+              "query": "museum building"
+            },
+            {
+              "id": "fontana",
+              "text": "la fontana",
+              "pt": "a fonte",
+              "query": "fountain"
+            }
+          ]
+        },
+        {
+          "id": "u5l4",
+          "title": "Viajando",
+          "concepts": [
+            {
+              "id": "treno-arriva",
+              "text": "Il treno arriva.",
+              "pt": "O trem chega.",
+              "query": "train arriving platform"
+            },
+            {
+              "id": "aereo-decolla",
+              "text": "L'aereo decolla.",
+              "pt": "O avião decola.",
+              "query": "airplane taking off"
+            },
+            {
+              "id": "aspetta-autobus",
+              "text": "Lei aspetta l'autobus.",
+              "pt": "Ela espera o ônibus.",
+              "query": "woman waiting bus stop"
+            },
+            {
+              "id": "guida-macchina",
+              "text": "Lui guida la macchina.",
+              "pt": "Ele dirige o carro.",
+              "query": "man driving car"
+            },
+            {
+              "id": "turisti-mappa",
+              "text": "I turisti guardano la mappa.",
+              "pt": "Os turistas olham o mapa.",
+              "query": "tourists reading map"
+            },
+            {
+              "id": "fa-la-valigia",
+              "text": "Lei fa la valigia.",
+              "pt": "Ela arruma a mala.",
+              "query": "packing suitcase"
+            },
+            {
+              "id": "va-in-bici",
+              "text": "Lui va in bicicletta.",
+              "pt": "Ele anda de bicicleta.",
+              "query": "man riding bicycle"
+            },
+            {
+              "id": "prende-taxi",
+              "text": "Lei prende un taxi.",
+              "pt": "Ela pega um táxi.",
+              "query": "woman hailing taxi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "title": "Passado e futuro",
+      "color": "#9C6ADE",
+      "lessons": [
+        {
+          "id": "u6l1",
+          "title": "O que já aconteceu",
+          "concepts": [
+            {
+              "id": "ha-mangiato",
+              "text": "Ha mangiato tutto.",
+              "pt": "Comeu tudo.",
+              "query": "empty plate after meal"
+            },
+            {
+              "id": "bicchiere-rotto",
+              "text": "Il piatto si è rotto.",
+              "pt": "O prato quebrou.",
+              "query": "broken glass on floor"
+            },
+            {
+              "id": "foglie-cadute",
+              "text": "Le foglie sono cadute.",
+              "pt": "As folhas caíram.",
+              "query": "fallen autumn leaves on ground"
+            },
+            {
+              "id": "ha-dormito",
+              "text": "Ha dormito bene.",
+              "pt": "Dormiu bem.",
+              "query": "waking up bed"
+            },
+            {
+              "id": "hanno-vinto",
+              "text": "Hanno vinto la partita.",
+              "pt": "Ganharam o jogo.",
+              "query": "team celebrating victory trophy"
+            },
+            {
+              "id": "treno-arrivato",
+              "text": "Il treno è arrivato.",
+              "pt": "O trem chegou.",
+              "query": "train stopped passengers getting off"
+            },
+            {
+              "id": "casa-costruita",
+              "text": "Hanno costruito una casa.",
+              "pt": "Construíram uma casa.",
+              "query": "new house finished"
+            },
+            {
+              "id": "ha-scritto",
+              "text": "Ha scritto una lettera.",
+              "pt": "Escreveu uma carta.",
+              "query": "handwritten letter pen paper"
+            }
+          ]
+        },
+        {
+          "id": "u6l2",
+          "title": "O que vai acontecer",
+          "concepts": [
+            {
+              "id": "piovera",
+              "text": "Pioverà.",
+              "pt": "Vai chover.",
+              "query": "dark storm clouds"
+            },
+            {
+              "id": "si-tuffera",
+              "text": "Lui si tufferà.",
+              "pt": "Ele vai mergulhar.",
+              "query": "diver on diving board"
+            },
+            {
+              "id": "mangeranno-torta",
+              "text": "Mangeranno la torta.",
+              "pt": "Vão comer o bolo.",
+              "query": "children birthday cake candles"
+            },
+            {
+              "id": "aereo-partira",
+              "text": "L'aereo partirà.",
+              "pt": "O avião vai partir.",
+              "query": "passengers boarding airplane"
+            },
+            {
+              "id": "si-sposeranno",
+              "text": "Si sposeranno.",
+              "pt": "Vão se casar.",
+              "query": "marriage proposal ring"
+            },
+            {
+              "id": "avra-bambino",
+              "text": "Avrà un bambino.",
+              "pt": "Vai ter um bebê.",
+              "query": "plain:intitle:pregnant"
+            },
+            {
+              "id": "correranno",
+              "text": "Correranno.",
+              "pt": "Vão correr.",
+              "query": "runners at starting line"
+            },
+            {
+              "id": "cucinera",
+              "text": "Cucinerà la pasta.",
+              "pt": "Vai cozinhar o macarrão.",
+              "query": "cooking pasta"
+            }
+          ]
+        },
+        {
+          "id": "u6l3",
+          "title": "Estações e clima",
+          "concepts": [
+            {
+              "id": "primavera",
+              "text": "la primavera",
+              "pt": "a primavera",
+              "query": "spring cherry blossoms"
+            },
+            {
+              "id": "estate",
+              "text": "l'estate",
+              "pt": "o verão",
+              "query": "summer beach sunny"
+            },
+            {
+              "id": "autunno",
+              "text": "l'autunno",
+              "pt": "o outono",
+              "query": "autumn trees colorful"
+            },
+            {
+              "id": "inverno",
+              "text": "l'inverno",
+              "pt": "o inverno",
+              "query": "winter snow landscape"
+            },
+            {
+              "id": "piove",
+              "text": "Piove.",
+              "pt": "Está chovendo.",
+              "query": "rain umbrella street"
+            },
+            {
+              "id": "nevica",
+              "text": "Nevica.",
+              "pt": "Está nevando.",
+              "query": "snowfall"
+            },
+            {
+              "id": "c-e-il-sole",
+              "text": "C'è il sole.",
+              "pt": "Está ensolarado.",
+              "query": "sunny day park"
+            },
+            {
+              "id": "fa-freddo",
+              "text": "Fa freddo.",
+              "pt": "Está frio.",
+              "query": "cold winter scarf"
+            }
+          ]
+        },
+        {
+          "id": "u6l4",
+          "title": "Festas e datas",
+          "concepts": [
+            {
+              "id": "natale",
+              "text": "il Natale",
+              "pt": "o Natal",
+              "query": "christmas tree"
+            },
+            {
+              "id": "capodanno",
+              "text": "il Capodanno",
+              "pt": "o Ano-Novo",
+              "query": "new year fireworks"
+            },
+            {
+              "id": "festa-compleanno",
+              "text": "la festa di compleanno",
+              "pt": "a festa de aniversário",
+              "query": "birthday party children"
+            },
+            {
+              "id": "pasqua",
+              "text": "la Pasqua",
+              "pt": "a Páscoa",
+              "query": "easter eggs"
+            },
+            {
+              "id": "matrimonio",
+              "text": "il matrimonio",
+              "pt": "o casamento",
+              "query": "wedding couple"
+            },
+            {
+              "id": "regalo",
+              "text": "il regalo",
+              "pt": "o presente",
+              "query": "gift box ribbon"
+            },
+            {
+              "id": "candele",
+              "text": "le candele",
+              "pt": "as velas",
+              "query": "candles burning"
+            },
+            {
+              "id": "carnevale",
+              "text": "il Carnevale",
+              "pt": "o Carnaval",
+              "query": "venice carnival masks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "title": "Amigos e vida social",
+      "color": "#F28482",
+      "lessons": [
+        {
+          "id": "u7l1",
+          "title": "Com os amigos",
+          "concepts": [
+            {
+              "id": "amici-ridono",
+              "text": "Gli amici ridono.",
+              "pt": "Os amigos riem.",
+              "query": "friends laughing together"
+            },
+            {
+              "id": "si-abbracciano",
+              "text": "Si abbracciano.",
+              "pt": "Eles se abraçam.",
+              "query": "two people hugging"
+            },
+            {
+              "id": "giocano-carte",
+              "text": "Giocano a carte.",
+              "pt": "Jogam cartas.",
+              "query": "people playing cards"
+            },
+            {
+              "id": "parlano-bar",
+              "text": "Parlano al bar.",
+              "pt": "Conversam no bar.",
+              "query": "friends talking at cafe table"
+            },
+            {
+              "id": "ballano",
+              "text": "Ballano.",
+              "pt": "Eles dançam.",
+              "query": "couple dancing"
+            },
+            {
+              "id": "cantano",
+              "text": "Cantano.",
+              "pt": "Eles cantam.",
+              "query": "people singing together"
+            },
+            {
+              "id": "selfie",
+              "text": "Fanno un selfie.",
+              "pt": "Tiram uma selfie.",
+              "query": "friends taking selfie"
+            },
+            {
+              "id": "brindano",
+              "text": "Brindano.",
+              "pt": "Brindam.",
+              "query": "toast clinking glasses"
+            }
+          ]
+        },
+        {
+          "id": "u7l2",
+          "title": "Programas",
+          "concepts": [
+            {
+              "id": "cinema",
+              "text": "il cinema",
+              "pt": "o cinema",
+              "query": "cinema hall seats"
+            },
+            {
+              "id": "teatro",
+              "text": "il teatro",
+              "pt": "o teatro",
+              "query": "theatre interior"
+            },
+            {
+              "id": "concerto",
+              "text": "il concerto",
+              "pt": "o show",
+              "query": "concert crowd stage"
+            },
+            {
+              "id": "discoteca",
+              "text": "la discoteca",
+              "pt": "a balada",
+              "query": "nightclub dance floor"
+            },
+            {
+              "id": "parco",
+              "text": "il parco",
+              "pt": "o parque",
+              "query": "city park"
+            },
+            {
+              "id": "ristorante",
+              "text": "il ristorante",
+              "pt": "o restaurante",
+              "query": "restaurant interior"
+            },
+            {
+              "id": "caffe-bar",
+              "text": "il bar",
+              "pt": "o café",
+              "query": "italian coffee bar counter"
+            },
+            {
+              "id": "pizzeria",
+              "text": "la pizzeria",
+              "pt": "a pizzaria",
+              "query": "pizzeria interior oven"
+            }
+          ]
+        },
+        {
+          "id": "u7l3",
+          "title": "Esportes",
+          "concepts": [
+            {
+              "id": "calcio",
+              "text": "il calcio",
+              "pt": "o futebol",
+              "query": "football match players"
+            },
+            {
+              "id": "tennis",
+              "text": "il tennis",
+              "pt": "o tênis",
+              "query": "tennis player"
+            },
+            {
+              "id": "nuoto",
+              "text": "il nuoto",
+              "pt": "a natação",
+              "query": "swimming competition"
+            },
+            {
+              "id": "pallacanestro",
+              "text": "la pallacanestro",
+              "pt": "o basquete",
+              "query": "basketball game"
+            },
+            {
+              "id": "pallavolo",
+              "text": "la pallavolo",
+              "pt": "o vôlei",
+              "query": "volleyball game"
+            },
+            {
+              "id": "sci",
+              "text": "lo sci",
+              "pt": "o esqui",
+              "query": "alpine skier"
+            },
+            {
+              "id": "ciclismo",
+              "text": "il ciclismo",
+              "pt": "o ciclismo",
+              "query": "road cycling race"
+            },
+            {
+              "id": "corsa",
+              "text": "la corsa",
+              "pt": "a corrida",
+              "query": "marathon runners"
+            }
+          ]
+        },
+        {
+          "id": "u7l4",
+          "title": "Emoções",
+          "concepts": [
+            {
+              "id": "arrabbiato",
+              "text": "È arrabbiato.",
+              "pt": "Está bravo.",
+              "query": "angry man"
+            },
+            {
+              "id": "sorpresa",
+              "text": "È sorpresa.",
+              "pt": "Está surpresa.",
+              "query": "surprised woman"
+            },
+            {
+              "id": "ha-paura",
+              "text": "Ha paura.",
+              "pt": "Está com medo.",
+              "query": "scared child"
+            },
+            {
+              "id": "innamorati",
+              "text": "Sono innamorati.",
+              "pt": "Estão apaixonados.",
+              "query": "couple in love"
+            },
+            {
+              "id": "annoiato",
+              "text": "È annoiato.",
+              "pt": "Está entediado.",
+              "query": "plain:intitle:yawning"
+            },
+            {
+              "id": "ride",
+              "text": "Ride.",
+              "pt": "Ri.",
+              "query": "man laughing"
+            },
+            {
+              "id": "piange",
+              "text": "Piange.",
+              "pt": "Chora.",
+              "query": "baby crying"
+            },
+            {
+              "id": "sorride",
+              "text": "Sorride.",
+              "pt": "Sorri.",
+              "query": "smiling woman portrait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "title": "Refeições e férias",
+      "color": "#F4A261",
+      "lessons": [
+        {
+          "id": "u8l1",
+          "title": "Pratos",
+          "concepts": [
+            {
+              "id": "pasta",
+              "text": "la pasta",
+              "pt": "o macarrão",
+              "query": "pasta dish spaghetti"
+            },
+            {
+              "id": "pizza",
+              "text": "la pizza",
+              "pt": "a pizza",
+              "query": "pizza margherita"
+            },
+            {
+              "id": "gelato",
+              "text": "il gelato",
+              "pt": "o sorvete",
+              "query": "gelato cone"
+            },
+            {
+              "id": "caffe",
+              "text": "il caffè",
+              "pt": "o café",
+              "query": "espresso cup"
+            },
+            {
+              "id": "vino",
+              "text": "il vino",
+              "pt": "o vinho",
+              "query": "glass of red wine"
+            },
+            {
+              "id": "zuppa",
+              "text": "la zuppa",
+              "pt": "a sopa",
+              "query": "minestrone"
+            },
+            {
+              "id": "pesce",
+              "text": "il pesce",
+              "pt": "o peixe",
+              "query": "grilled fish dish"
+            },
+            {
+              "id": "carne",
+              "text": "la carne",
+              "pt": "a carne",
+              "query": "steak meat dish"
+            }
+          ]
+        },
+        {
+          "id": "u8l2",
+          "title": "À mesa",
+          "concepts": [
+            {
+              "id": "piatto",
+              "text": "il piatto",
+              "pt": "o prato",
+              "query": "empty white plate"
+            },
+            {
+              "id": "forchetta",
+              "text": "la forchetta",
+              "pt": "o garfo",
+              "query": "fork cutlery"
+            },
+            {
+              "id": "coltello",
+              "text": "il coltello",
+              "pt": "a faca",
+              "query": "kitchen knife"
+            },
+            {
+              "id": "cucchiaio",
+              "text": "il cucchiaio",
+              "pt": "a colher",
+              "query": "teaspoon"
+            },
+            {
+              "id": "bicchiere",
+              "text": "il bicchiere",
+              "pt": "o copo",
+              "query": "tumbler glass"
+            },
+            {
+              "id": "tazza",
+              "text": "la tazza",
+              "pt": "a xícara",
+              "query": "coffee cup saucer"
+            },
+            {
+              "id": "tovagliolo",
+              "text": "il tovagliolo",
+              "pt": "o guardanapo",
+              "query": "folded napkin"
+            },
+            {
+              "id": "bottiglia",
+              "text": "la bottiglia",
+              "pt": "a garrafa",
+              "query": "bottle"
+            }
+          ]
+        },
+        {
+          "id": "u8l3",
+          "title": "No restaurante",
+          "concepts": [
+            {
+              "id": "porta-menu",
+              "text": "Il cameriere porta il menù.",
+              "pt": "O garçom traz o cardápio.",
+              "query": "waiter giving menu"
+            },
+            {
+              "id": "il-conto",
+              "text": "Il conto, per favore.",
+              "pt": "A conta, por favor.",
+              "query": "plain:intitle:restaurant bill"
+            },
+            {
+              "id": "famiglia-cena",
+              "text": "La famiglia cena insieme.",
+              "pt": "A família janta junta.",
+              "query": "family meal"
+            },
+            {
+              "id": "pizzaiolo",
+              "text": "Il pizzaiolo prepara la pizza.",
+              "pt": "O pizzaiolo prepara a pizza.",
+              "query": "pizza chef oven"
+            },
+            {
+              "id": "taglia-pane",
+              "text": "Lui taglia il pane.",
+              "pt": "Ele corta o pão.",
+              "query": "cutting bread knife"
+            },
+            {
+              "id": "versa-vino",
+              "text": "Lei versa il vino.",
+              "pt": "Ela serve o vinho.",
+              "query": "pouring wine glass"
+            },
+            {
+              "id": "bambino-gelato",
+              "text": "Il bambino mangia il gelato.",
+              "pt": "O menino toma sorvete.",
+              "query": "child eating ice cream"
+            },
+            {
+              "id": "lavano-piatti",
+              "text": "Lavano i piatti.",
+              "pt": "Lavam a louça.",
+              "query": "washing dishes sink"
+            }
+          ]
+        },
+        {
+          "id": "u8l4",
+          "title": "Férias",
+          "concepts": [
+            {
+              "id": "spiaggia",
+              "text": "la spiaggia",
+              "pt": "a praia",
+              "query": "beach"
+            },
+            {
+              "id": "ombrellone",
+              "text": "l'ombrellone",
+              "pt": "o guarda-sol",
+              "query": "beach umbrellas"
+            },
+            {
+              "id": "montagna",
+              "text": "la montagna",
+              "pt": "a montanha",
+              "query": "mountain peak"
+            },
+            {
+              "id": "lago",
+              "text": "il lago",
+              "pt": "o lago",
+              "query": "lake"
+            },
+            {
+              "id": "tenda",
+              "text": "la tenda",
+              "pt": "a barraca",
+              "query": "camping tent"
+            },
+            {
+              "id": "prende-il-sole",
+              "text": "Prende il sole.",
+              "pt": "Toma sol.",
+              "query": "sunbathing"
+            },
+            {
+              "id": "nuota-mare",
+              "text": "Nuota nel mare.",
+              "pt": "Nada no mar.",
+              "query": "swimming in the sea"
+            },
+            {
+              "id": "castello-sabbia",
+              "text": "il castello di sabbia",
+              "pt": "o castelo de areia",
+              "query": "sandcastle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "title": "Casa e saúde",
+      "color": "#6D9DC5",
+      "lessons": [
+        {
+          "id": "u9l1",
+          "title": "Cômodos",
+          "concepts": [
+            {
+              "id": "cucina",
+              "text": "la cucina",
+              "pt": "a cozinha",
+              "query": "modern kitchen"
+            },
+            {
+              "id": "bagno",
+              "text": "il bagno",
+              "pt": "o banheiro",
+              "query": "bathroom interior"
+            },
+            {
+              "id": "camera-letto",
+              "text": "la camera da letto",
+              "pt": "o quarto",
+              "query": "bedroom interior"
+            },
+            {
+              "id": "soggiorno",
+              "text": "il soggiorno",
+              "pt": "a sala de estar",
+              "query": "living room interior"
+            },
+            {
+              "id": "giardino",
+              "text": "il giardino",
+              "pt": "o jardim",
+              "query": "garden"
+            },
+            {
+              "id": "finestra",
+              "text": "la finestra",
+              "pt": "a janela",
+              "query": "window"
+            },
+            {
+              "id": "scale",
+              "text": "le scale",
+              "pt": "a escada",
+              "query": "staircase"
+            },
+            {
+              "id": "tetto",
+              "text": "il tetto",
+              "pt": "o telhado",
+              "query": "roof tiles"
+            }
+          ]
+        },
+        {
+          "id": "u9l2",
+          "title": "Móveis",
+          "concepts": [
+            {
+              "id": "letto",
+              "text": "il letto",
+              "pt": "a cama",
+              "query": "bed"
+            },
+            {
+              "id": "divano",
+              "text": "il divano",
+              "pt": "o sofá",
+              "query": "sofa"
+            },
+            {
+              "id": "sedia",
+              "text": "la sedia",
+              "pt": "a cadeira",
+              "query": "wooden chair"
+            },
+            {
+              "id": "tavolo",
+              "text": "il tavolo",
+              "pt": "a mesa",
+              "query": "dining table"
+            },
+            {
+              "id": "lampada",
+              "text": "la lampada",
+              "pt": "a luminária",
+              "query": "table lamp"
+            },
+            {
+              "id": "armadio",
+              "text": "l'armadio",
+              "pt": "o guarda-roupa",
+              "query": "wardrobe"
+            },
+            {
+              "id": "frigorifero",
+              "text": "il frigorifero",
+              "pt": "a geladeira",
+              "query": "refrigerator kitchen"
+            },
+            {
+              "id": "televisione",
+              "text": "la televisione",
+              "pt": "a televisão",
+              "query": "television"
+            }
+          ]
+        },
+        {
+          "id": "u9l3",
+          "title": "O corpo",
+          "concepts": [
+            {
+              "id": "testa",
+              "text": "la testa",
+              "pt": "a cabeça",
+              "query": "human head profile"
+            },
+            {
+              "id": "mano",
+              "text": "la mano",
+              "pt": "a mão",
+              "query": "human hand"
+            },
+            {
+              "id": "piede",
+              "text": "il piede",
+              "pt": "o pé",
+              "query": "human foot"
+            },
+            {
+              "id": "occhi",
+              "text": "gli occhi",
+              "pt": "os olhos",
+              "query": "human eyes close up"
+            },
+            {
+              "id": "bocca",
+              "text": "la bocca",
+              "pt": "a boca",
+              "query": "human mouth lips"
+            },
+            {
+              "id": "naso",
+              "text": "il naso",
+              "pt": "o nariz",
+              "query": "nose closeup face"
+            },
+            {
+              "id": "orecchio",
+              "text": "l'orecchio",
+              "pt": "a orelha",
+              "query": "plain:intitle:human ear"
+            },
+            {
+              "id": "capelli",
+              "text": "i capelli",
+              "pt": "o cabelo",
+              "query": "long hair woman"
+            }
+          ]
+        },
+        {
+          "id": "u9l4",
+          "title": "Saúde",
+          "concepts": [
+            {
+              "id": "mal-di-testa",
+              "text": "Ha mal di testa.",
+              "pt": "Está com dor de cabeça.",
+              "query": "headache woman"
+            },
+            {
+              "id": "febbre",
+              "text": "Ha la febbre.",
+              "pt": "Está com febre.",
+              "query": "thermometer fever"
+            },
+            {
+              "id": "ospedale",
+              "text": "l'ospedale",
+              "pt": "o hospital",
+              "query": "hospital building"
+            },
+            {
+              "id": "farmacia",
+              "text": "la farmacia",
+              "pt": "a farmácia",
+              "query": "pharmacy sign"
+            },
+            {
+              "id": "medicine",
+              "text": "le medicine",
+              "pt": "os remédios",
+              "query": "pills tablets"
+            },
+            {
+              "id": "dentista",
+              "text": "il dentista",
+              "pt": "o dentista",
+              "query": "dentist patient"
+            },
+            {
+              "id": "braccio-ingessato",
+              "text": "Ha il braccio ingessato.",
+              "pt": "Está com o braço engessado.",
+              "query": "plain:intitle:arm cast"
+            },
+            {
+              "id": "fa-ginnastica",
+              "text": "Fa ginnastica.",
+              "pt": "Faz exercício.",
+              "query": "woman exercising"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "title": "Vida e mundo",
+      "color": "#2A9D8F",
+      "lessons": [
+        {
+          "id": "u10l1",
+          "title": "Natureza",
+          "concepts": [
+            {
+              "id": "albero",
+              "text": "l'albero",
+              "pt": "a árvore",
+              "query": "single tree"
+            },
+            {
+              "id": "fiume",
+              "text": "il fiume",
+              "pt": "o rio",
+              "query": "river"
+            },
+            {
+              "id": "bosco",
+              "text": "il bosco",
+              "pt": "o bosque",
+              "query": "forest"
+            },
+            {
+              "id": "deserto",
+              "text": "il deserto",
+              "pt": "o deserto",
+              "query": "desert dunes"
+            },
+            {
+              "id": "vulcano",
+              "text": "il vulcano",
+              "pt": "o vulcão",
+              "query": "volcano"
+            },
+            {
+              "id": "cascata",
+              "text": "la cascata",
+              "pt": "a cachoeira",
+              "query": "waterfall"
+            },
+            {
+              "id": "isola",
+              "text": "l'isola",
+              "pt": "a ilha",
+              "query": "island"
+            },
+            {
+              "id": "cielo",
+              "text": "il cielo",
+              "pt": "o céu",
+              "query": "blue sky clouds"
+            }
+          ]
+        },
+        {
+          "id": "u10l2",
+          "title": "Animais selvagens",
+          "concepts": [
+            {
+              "id": "leone",
+              "text": "il leone",
+              "pt": "o leão",
+              "query": "lion"
+            },
+            {
+              "id": "elefante",
+              "text": "l'elefante",
+              "pt": "o elefante",
+              "query": "elephant"
+            },
+            {
+              "id": "giraffa",
+              "text": "la giraffa",
+              "pt": "a girafa",
+              "query": "giraffe"
+            },
+            {
+              "id": "scimmia",
+              "text": "la scimmia",
+              "pt": "o macaco",
+              "query": "monkey"
+            },
+            {
+              "id": "orso",
+              "text": "l'orso",
+              "pt": "o urso",
+              "query": "bear"
+            },
+            {
+              "id": "delfino",
+              "text": "il delfino",
+              "pt": "o golfinho",
+              "query": "dolphin"
+            },
+            {
+              "id": "serpente",
+              "text": "il serpente",
+              "pt": "a cobra",
+              "query": "snake"
+            },
+            {
+              "id": "farfalla",
+              "text": "la farfalla",
+              "pt": "a borboleta",
+              "query": "butterfly"
+            }
+          ]
+        },
+        {
+          "id": "u10l3",
+          "title": "O mundo",
+          "concepts": [
+            {
+              "id": "terra",
+              "text": "la Terra",
+              "pt": "a Terra",
+              "query": "Blue Marble earth"
+            },
+            {
+              "id": "mappamondo",
+              "text": "il mappamondo",
+              "pt": "o globo",
+              "query": "desk globe"
+            },
+            {
+              "id": "bandiera",
+              "text": "la bandiera italiana",
+              "pt": "a bandeira italiana",
+              "query": "Italian flag waving"
+            },
+            {
+              "id": "citta",
+              "text": "la città",
+              "pt": "a cidade",
+              "query": "city skyline"
+            },
+            {
+              "id": "villaggio",
+              "text": "il villaggio",
+              "pt": "a vila",
+              "query": "small village"
+            },
+            {
+              "id": "campagna",
+              "text": "la campagna",
+              "pt": "o campo",
+              "query": "countryside fields"
+            },
+            {
+              "id": "oceano",
+              "text": "l'oceano",
+              "pt": "o oceano",
+              "query": "ocean waves"
+            },
+            {
+              "id": "ghiacciaio",
+              "text": "il ghiacciaio",
+              "pt": "a geleira",
+              "query": "glacier"
+            }
+          ]
+        },
+        {
+          "id": "u10l4",
+          "title": "Ciclo da vida",
+          "concepts": [
+            {
+              "id": "neonato",
+              "text": "un neonato",
+              "pt": "um recém-nascido",
+              "query": "newborn baby"
+            },
+            {
+              "id": "anziano",
+              "text": "un anziano",
+              "pt": "um idoso",
+              "query": "elderly man portrait"
+            },
+            {
+              "id": "anziana",
+              "text": "un'anziana",
+              "pt": "uma idosa",
+              "query": "elderly woman portrait"
+            },
+            {
+              "id": "coppia-anziani",
+              "text": "una coppia di anziani",
+              "pt": "um casal de idosos",
+              "query": "elderly couple"
+            },
+            {
+              "id": "nonni-nipoti",
+              "text": "I nonni e i nipoti.",
+              "pt": "Os avós e os netos.",
+              "query": "grandparents with grandchildren"
+            },
+            {
+              "id": "seme",
+              "text": "il seme",
+              "pt": "a semente",
+              "query": "sunflower seeds"
+            },
+            {
+              "id": "pianta-cresce",
+              "text": "La pianta cresce.",
+              "pt": "A planta cresce.",
+              "query": "seedling sprout soil"
+            },
+            {
+              "id": "albero-frutti",
+              "text": "L'albero ha i frutti.",
+              "pt": "A árvore tem frutos.",
+              "query": "fruit tree apples"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u11",
+      "title": "Coisas do dia a dia",
+      "color": "#E76F51",
+      "lessons": [
+        {
+          "id": "u11l1",
+          "title": "De manhã",
+          "concepts": [
+            {
+              "id": "si-sveglia",
+              "text": "Si sveglia.",
+              "pt": "Acorda.",
+              "query": "alarm clock"
+            },
+            {
+              "id": "lava-denti",
+              "text": "Si lava i denti.",
+              "pt": "Escova os dentes.",
+              "query": "brushing teeth"
+            },
+            {
+              "id": "doccia",
+              "text": "Fa la doccia.",
+              "pt": "Toma banho.",
+              "query": "shower head water"
+            },
+            {
+              "id": "si-veste",
+              "text": "Si veste.",
+              "pt": "Se veste.",
+              "query": "man buttoning shirt"
+            },
+            {
+              "id": "colazione",
+              "text": "Fa colazione.",
+              "pt": "Toma café da manhã.",
+              "query": "breakfast table"
+            },
+            {
+              "id": "si-pettina",
+              "text": "Si pettina.",
+              "pt": "Penteia o cabelo.",
+              "query": "hairbrush brushing hair"
+            },
+            {
+              "id": "si-trucca",
+              "text": "Si trucca.",
+              "pt": "Se maquia.",
+              "query": "woman applying makeup"
+            },
+            {
+              "id": "esce-di-casa",
+              "text": "Esce di casa.",
+              "pt": "Sai de casa.",
+              "query": "front door house"
+            }
+          ]
+        },
+        {
+          "id": "u11l2",
+          "title": "Objetos do dia a dia",
+          "concepts": [
+            {
+              "id": "chiavi",
+              "text": "le chiavi",
+              "pt": "as chaves",
+              "query": "keys"
+            },
+            {
+              "id": "portafoglio",
+              "text": "il portafoglio",
+              "pt": "a carteira",
+              "query": "wallet"
+            },
+            {
+              "id": "cellulare",
+              "text": "il cellulare",
+              "pt": "o celular",
+              "query": "smartphone"
+            },
+            {
+              "id": "occhiali",
+              "text": "gli occhiali",
+              "pt": "os óculos",
+              "query": "eyeglasses"
+            },
+            {
+              "id": "ombrello",
+              "text": "l'ombrello",
+              "pt": "o guarda-chuva",
+              "query": "umbrella"
+            },
+            {
+              "id": "spazzolino",
+              "text": "lo spazzolino",
+              "pt": "a escova de dentes",
+              "query": "toothbrush"
+            },
+            {
+              "id": "asciugamano",
+              "text": "l'asciugamano",
+              "pt": "a toalha",
+              "query": "towel"
+            },
+            {
+              "id": "sapone",
+              "text": "il sapone",
+              "pt": "o sabonete",
+              "query": "soap bar"
+            }
+          ]
+        },
+        {
+          "id": "u11l3",
+          "title": "Tarefas de casa",
+          "concepts": [
+            {
+              "id": "pulisce-pavimento",
+              "text": "Pulisce il pavimento.",
+              "pt": "Limpa o chão.",
+              "query": "mopping floor"
+            },
+            {
+              "id": "stira",
+              "text": "Stira la camicia.",
+              "pt": "Passa a camisa.",
+              "query": "ironing shirt"
+            },
+            {
+              "id": "bucato",
+              "text": "Fa il bucato.",
+              "pt": "Lava a roupa.",
+              "query": "laundry clothesline"
+            },
+            {
+              "id": "spazzatura",
+              "text": "Porta fuori la spazzatura.",
+              "pt": "Leva o lixo para fora.",
+              "query": "garbage bags"
+            },
+            {
+              "id": "innaffia",
+              "text": "Innaffia le piante.",
+              "pt": "Rega as plantas.",
+              "query": "watering can"
+            },
+            {
+              "id": "fa-il-letto",
+              "text": "Fa il letto.",
+              "pt": "Arruma a cama.",
+              "query": "plain:intitle:bed sheets"
+            },
+            {
+              "id": "aspirapolvere",
+              "text": "Passa l'aspirapolvere.",
+              "pt": "Passa o aspirador.",
+              "query": "vacuum cleaning"
+            },
+            {
+              "id": "apparecchia",
+              "text": "Apparecchia la tavola.",
+              "pt": "Põe a mesa.",
+              "query": "setting the table"
+            }
+          ]
+        },
+        {
+          "id": "u11l4",
+          "title": "À noite",
+          "concepts": [
+            {
+              "id": "guarda-tv",
+              "text": "Guarda la televisione.",
+              "pt": "Assiste televisão.",
+              "query": "watching television sofa"
+            },
+            {
+              "id": "legge-a-letto",
+              "text": "Legge a letto.",
+              "pt": "Lê na cama.",
+              "query": "reading in bed"
+            },
+            {
+              "id": "spegne-luce",
+              "text": "Spegne la luce.",
+              "pt": "Apaga a luz.",
+              "query": "light switch"
+            },
+            {
+              "id": "dorme",
+              "text": "Dorme.",
+              "pt": "Dorme.",
+              "query": "person sleeping in bed"
+            },
+            {
+              "id": "ascolta-musica",
+              "text": "Ascolta la musica.",
+              "pt": "Escuta música.",
+              "query": "listening music headphones"
+            },
+            {
+              "id": "videogiochi",
+              "text": "Gioca ai videogiochi.",
+              "pt": "Joga videogame.",
+              "query": "child playing video game"
+            },
+            {
+              "id": "fa-il-bagno",
+              "text": "Fa il bagno.",
+              "pt": "Toma banho de banheira.",
+              "query": "bathtub bath"
+            },
+            {
+              "id": "scrive-messaggio",
+              "text": "Scrive un messaggio.",
+              "pt": "Escreve uma mensagem.",
+              "query": "texting smartphone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u12",
+      "title": "Lugares e eventos",
+      "color": "#8AB17D",
+      "lessons": [
+        {
+          "id": "u12l1",
+          "title": "Lugares da cidade",
+          "concepts": [
+            {
+              "id": "banca",
+              "text": "la banca",
+              "pt": "o banco",
+              "query": "bank building"
+            },
+            {
+              "id": "posta",
+              "text": "l'ufficio postale",
+              "pt": "os correios",
+              "query": "post office"
+            },
+            {
+              "id": "panetteria",
+              "text": "la panetteria",
+              "pt": "a padaria",
+              "query": "bakery shop"
+            },
+            {
+              "id": "municipio",
+              "text": "il municipio",
+              "pt": "a prefeitura",
+              "query": "town hall"
+            },
+            {
+              "id": "stadio",
+              "text": "lo stadio",
+              "pt": "o estádio",
+              "query": "football stadium"
+            },
+            {
+              "id": "libreria",
+              "text": "la libreria",
+              "pt": "a livraria",
+              "query": "bookshop"
+            },
+            {
+              "id": "benzinaio",
+              "text": "il benzinaio",
+              "pt": "o posto de gasolina",
+              "query": "gas station"
+            },
+            {
+              "id": "parcheggio",
+              "text": "il parcheggio",
+              "pt": "o estacionamento",
+              "query": "car park cars"
+            }
+          ]
+        },
+        {
+          "id": "u12l2",
+          "title": "Eventos",
+          "concepts": [
+            {
+              "id": "partita",
+              "text": "la partita",
+              "pt": "a partida",
+              "query": "stadium crowd football match"
+            },
+            {
+              "id": "mostra",
+              "text": "la mostra",
+              "pt": "a exposição",
+              "query": "art exhibition visitors"
+            },
+            {
+              "id": "sfilata",
+              "text": "la sfilata",
+              "pt": "o desfile",
+              "query": "fashion show runway"
+            },
+            {
+              "id": "conferenza",
+              "text": "la conferenza",
+              "pt": "a conferência",
+              "query": "conference audience speaker"
+            },
+            {
+              "id": "festival",
+              "text": "il festival",
+              "pt": "o festival",
+              "query": "music festival crowd"
+            },
+            {
+              "id": "laurea",
+              "text": "la laurea",
+              "pt": "a formatura",
+              "query": "graduates throwing caps"
+            },
+            {
+              "id": "circo",
+              "text": "il circo",
+              "pt": "o circo",
+              "query": "circus tent"
+            },
+            {
+              "id": "fiera",
+              "text": "la fiera",
+              "pt": "a feira de exposições",
+              "query": "trade fair hall"
+            }
+          ]
+        },
+        {
+          "id": "u12l3",
+          "title": "Onde está?",
+          "concepts": [
+            {
+              "id": "gatto-sul-tavolo",
+              "text": "Il gatto è sul tavolo.",
+              "pt": "O gato está sobre a mesa.",
+              "query": "cat on table"
+            },
+            {
+              "id": "cane-sotto",
+              "text": "Il cane è sul divano.",
+              "pt": "O cachorro está no sofá.",
+              "query": "plain:intitle:dog lying"
+            },
+            {
+              "id": "gatto-scatola",
+              "text": "Il gatto è nella scatola.",
+              "pt": "O gato está na caixa.",
+              "query": "cat in cardboard box"
+            },
+            {
+              "id": "dietro-albero",
+              "text": "Il bambino è dietro l'albero.",
+              "pt": "O menino está atrás da árvore.",
+              "query": "hide and seek"
+            },
+            {
+              "id": "davanti-casa",
+              "text": "La macchina è davanti alla casa.",
+              "pt": "O carro está na frente da casa.",
+              "query": "car parked in front of house"
+            },
+            {
+              "id": "libri-scaffale",
+              "text": "I libri sono sullo scaffale.",
+              "pt": "Os livros estão na estante.",
+              "query": "books on shelf"
+            },
+            {
+              "id": "quadro-muro",
+              "text": "Il quadro è sul muro.",
+              "pt": "O quadro está na parede.",
+              "query": "plain:intitle:paintings on wall"
+            },
+            {
+              "id": "tra-due",
+              "text": "La bambina è tra i genitori.",
+              "pt": "A menina está entre os pais.",
+              "query": "plain:intitle:parents with child"
+            }
+          ]
+        },
+        {
+          "id": "u12l4",
+          "title": "Banco e correios",
+          "concepts": [
+            {
+              "id": "spedisce-pacco",
+              "text": "Lui spedisce un pacco.",
+              "pt": "Ele envia um pacote.",
+              "query": "post office counter parcel"
+            },
+            {
+              "id": "francobollo",
+              "text": "il francobollo",
+              "pt": "o selo",
+              "query": "postage stamp"
+            },
+            {
+              "id": "cassetta-lettere",
+              "text": "la cassetta delle lettere",
+              "pt": "a caixa de correio",
+              "query": "mailbox"
+            },
+            {
+              "id": "bancomat",
+              "text": "il bancomat",
+              "pt": "o caixa eletrônico",
+              "query": "atm machine"
+            },
+            {
+              "id": "preleva",
+              "text": "Lei preleva i soldi.",
+              "pt": "Ela saca dinheiro.",
+              "query": "ATM withdrawal cash"
+            },
+            {
+              "id": "monete",
+              "text": "le monete",
+              "pt": "as moedas",
+              "query": "coins"
+            },
+            {
+              "id": "busta",
+              "text": "la busta",
+              "pt": "o envelope",
+              "query": "envelope"
+            },
+            {
+              "id": "pacco",
+              "text": "il pacco",
+              "pt": "o pacote",
+              "query": "plain:intitle:parcel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u13",
+      "title": "Turismo e recreação",
+      "color": "#D4A373",
+      "lessons": [
+        {
+          "id": "u13l1",
+          "title": "Pontos turísticos",
+          "concepts": [
+            {
+              "id": "colosseo",
+              "text": "il Colosseo",
+              "pt": "o Coliseu",
+              "query": "colosseum rome"
+            },
+            {
+              "id": "torre-pisa",
+              "text": "la Torre di Pisa",
+              "pt": "a Torre de Pisa",
+              "query": "leaning tower of pisa"
+            },
+            {
+              "id": "duomo",
+              "text": "il Duomo di Milano",
+              "pt": "a Catedral de Milão",
+              "query": "milan cathedral"
+            },
+            {
+              "id": "gondola",
+              "text": "la gondola",
+              "pt": "a gôndola",
+              "query": "gondola venice"
+            },
+            {
+              "id": "trevi",
+              "text": "la Fontana di Trevi",
+              "pt": "a Fontana di Trevi",
+              "query": "trevi fountain"
+            },
+            {
+              "id": "san-pietro",
+              "text": "la Basilica di San Pietro",
+              "pt": "a Basílica de São Pedro",
+              "query": "st peter's basilica"
+            },
+            {
+              "id": "pompei",
+              "text": "le rovine di Pompei",
+              "pt": "as ruínas de Pompeia",
+              "query": "pompeii ruins"
+            },
+            {
+              "id": "faro",
+              "text": "il faro",
+              "pt": "o farol",
+              "query": "lighthouse"
+            }
+          ]
+        },
+        {
+          "id": "u13l2",
+          "title": "Passeando",
+          "concepts": [
+            {
+              "id": "fanno-foto",
+              "text": "I turisti fanno una foto.",
+              "pt": "Os turistas tiram uma foto.",
+              "query": "plain:intitle:tourists photographing"
+            },
+            {
+              "id": "guida",
+              "text": "La guida spiega.",
+              "pt": "O guia explica.",
+              "query": "tour guide group"
+            },
+            {
+              "id": "souvenir",
+              "text": "Compra un souvenir.",
+              "pt": "Compra uma lembrança.",
+              "query": "souvenir shop"
+            },
+            {
+              "id": "visitano-museo",
+              "text": "Visitano il museo.",
+              "pt": "Visitam o museu.",
+              "query": "museum visitors paintings"
+            },
+            {
+              "id": "giro-barca",
+              "text": "Fanno un giro in barca.",
+              "pt": "Fazem um passeio de barco.",
+              "query": "boat tour tourists"
+            },
+            {
+              "id": "noleggio-bici",
+              "text": "Noleggiano le biciclette.",
+              "pt": "Alugam bicicletas.",
+              "query": "bicycle rental"
+            },
+            {
+              "id": "degustazione",
+              "text": "Assaggiano il vino.",
+              "pt": "Provam o vinho.",
+              "query": "wine tasting glasses"
+            },
+            {
+              "id": "cartolina",
+              "text": "Scrive una cartolina.",
+              "pt": "Escreve um cartão-postal.",
+              "query": "postcard"
+            }
+          ]
+        },
+        {
+          "id": "u13l3",
+          "title": "Lazer ao ar livre",
+          "concepts": [
+            {
+              "id": "altalena",
+              "text": "l'altalena",
+              "pt": "o balanço",
+              "query": "child on swing"
+            },
+            {
+              "id": "scivolo",
+              "text": "lo scivolo",
+              "pt": "o escorregador",
+              "query": "playground slide"
+            },
+            {
+              "id": "picnic",
+              "text": "il picnic",
+              "pt": "o piquenique",
+              "query": "picnic blanket"
+            },
+            {
+              "id": "aquilone",
+              "text": "l'aquilone",
+              "pt": "a pipa",
+              "query": "kite flying"
+            },
+            {
+              "id": "pesca",
+              "text": "Pesca nel lago.",
+              "pt": "Pesca no lago.",
+              "query": "fishing lake"
+            },
+            {
+              "id": "giostra",
+              "text": "la giostra",
+              "pt": "o carrossel",
+              "query": "carousel"
+            },
+            {
+              "id": "zoo",
+              "text": "lo zoo",
+              "pt": "o zoológico",
+              "query": "zoo giraffe"
+            },
+            {
+              "id": "acquario",
+              "text": "l'acquario",
+              "pt": "o aquário",
+              "query": "aquarium fish tank"
+            }
+          ]
+        },
+        {
+          "id": "u13l4",
+          "title": "No hotel",
+          "concepts": [
+            {
+              "id": "reception",
+              "text": "la reception",
+              "pt": "a recepção",
+              "query": "hotel reception desk"
+            },
+            {
+              "id": "camera-hotel",
+              "text": "la camera",
+              "pt": "o quarto de hotel",
+              "query": "hotel room bed"
+            },
+            {
+              "id": "piscina",
+              "text": "la piscina",
+              "pt": "a piscina",
+              "query": "swimming pool"
+            },
+            {
+              "id": "ascensore",
+              "text": "l'ascensore",
+              "pt": "o elevador",
+              "query": "elevator doors"
+            },
+            {
+              "id": "buffet",
+              "text": "la colazione a buffet",
+              "pt": "o café da manhã",
+              "query": "breakfast buffet"
+            },
+            {
+              "id": "facchino",
+              "text": "il facchino",
+              "pt": "o carregador",
+              "query": "hotel porter luggage"
+            },
+            {
+              "id": "balcone",
+              "text": "il balcone",
+              "pt": "a sacada",
+              "query": "balcony sea view"
+            },
+            {
+              "id": "chiave-camera",
+              "text": "la chiave della camera",
+              "pt": "a chave do quarto",
+              "query": "hotel room key card"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u14",
+      "title": "Profissões e passatempos",
+      "color": "#B5838D",
+      "lessons": [
+        {
+          "id": "u14l1",
+          "title": "Profissões",
+          "concepts": [
+            {
+              "id": "pompiere",
+              "text": "il pompiere",
+              "pt": "o bombeiro",
+              "query": "firefighter"
+            },
+            {
+              "id": "pilota",
+              "text": "il pilota",
+              "pt": "o piloto",
+              "query": "airline pilot cockpit"
+            },
+            {
+              "id": "infermiera",
+              "text": "l'infermiera",
+              "pt": "a enfermeira",
+              "query": "nurse hospital"
+            },
+            {
+              "id": "veterinario",
+              "text": "il veterinario",
+              "pt": "o veterinário",
+              "query": "veterinarian dog"
+            },
+            {
+              "id": "giardiniere",
+              "text": "il giardiniere",
+              "pt": "o jardineiro",
+              "query": "plain:intitle:gardening"
+            },
+            {
+              "id": "parrucchiere",
+              "text": "il parrucchiere",
+              "pt": "o cabeleireiro",
+              "query": "hairdresser cutting hair"
+            },
+            {
+              "id": "pescatore",
+              "text": "il pescatore",
+              "pt": "o pescador",
+              "query": "fisherman boat"
+            },
+            {
+              "id": "postino",
+              "text": "il postino",
+              "pt": "o carteiro",
+              "query": "mail carrier delivering"
+            }
+          ]
+        },
+        {
+          "id": "u14l2",
+          "title": "Mais profissões",
+          "concepts": [
+            {
+              "id": "scienziato",
+              "text": "lo scienziato",
+              "pt": "o cientista",
+              "query": "scientist laboratory"
+            },
+            {
+              "id": "architetto",
+              "text": "l'architetto",
+              "pt": "o arquiteto",
+              "query": "plain:intitle:architect"
+            },
+            {
+              "id": "giornalista",
+              "text": "la giornalista",
+              "pt": "a jornalista",
+              "query": "reporter microphone"
+            },
+            {
+              "id": "imbianchino",
+              "text": "l'imbianchino",
+              "pt": "o pintor de paredes",
+              "query": "painting wall roller"
+            },
+            {
+              "id": "falegname",
+              "text": "il falegname",
+              "pt": "o marceneiro",
+              "query": "carpenter woodworking"
+            },
+            {
+              "id": "sarta",
+              "text": "la sarta",
+              "pt": "a costureira",
+              "query": "seamstress sewing machine"
+            },
+            {
+              "id": "panettiere",
+              "text": "il panettiere",
+              "pt": "o padeiro",
+              "query": "baker bread oven"
+            },
+            {
+              "id": "poliziotto",
+              "text": "il poliziotto",
+              "pt": "o policial",
+              "query": "police officer"
+            }
+          ]
+        },
+        {
+          "id": "u14l3",
+          "title": "Passatempos",
+          "concepts": [
+            {
+              "id": "chitarra",
+              "text": "Suona la chitarra.",
+              "pt": "Toca violão.",
+              "query": "playing guitar"
+            },
+            {
+              "id": "pianoforte",
+              "text": "Suona il pianoforte.",
+              "pt": "Toca piano.",
+              "query": "playing piano"
+            },
+            {
+              "id": "giardinaggio",
+              "text": "Fa giardinaggio.",
+              "pt": "Faz jardinagem.",
+              "query": "woman gardening planting"
+            },
+            {
+              "id": "yoga",
+              "text": "Fa yoga.",
+              "pt": "Faz ioga.",
+              "query": "yoga"
+            },
+            {
+              "id": "maglia",
+              "text": "Lavora a maglia.",
+              "pt": "Faz tricô.",
+              "query": "knitting needles hands"
+            },
+            {
+              "id": "scacchi",
+              "text": "Gioca a scacchi.",
+              "pt": "Joga xadrez.",
+              "query": "playing chess"
+            },
+            {
+              "id": "equitazione",
+              "text": "Va a cavallo.",
+              "pt": "Anda a cavalo.",
+              "query": "horse riding"
+            },
+            {
+              "id": "puzzle",
+              "text": "Fa un puzzle.",
+              "pt": "Monta um quebra-cabeça.",
+              "query": "jigsaw puzzle"
+            }
+          ]
+        },
+        {
+          "id": "u14l4",
+          "title": "Música",
+          "concepts": [
+            {
+              "id": "violino",
+              "text": "il violino",
+              "pt": "o violino",
+              "query": "violin"
+            },
+            {
+              "id": "batteria",
+              "text": "la batteria",
+              "pt": "a bateria",
+              "query": "drum kit"
+            },
+            {
+              "id": "tromba",
+              "text": "la tromba",
+              "pt": "o trompete",
+              "query": "trumpet"
+            },
+            {
+              "id": "flauto",
+              "text": "il flauto",
+              "pt": "a flauta",
+              "query": "flute"
+            },
+            {
+              "id": "orchestra",
+              "text": "l'orchestra",
+              "pt": "a orquestra",
+              "query": "orchestra concert"
+            },
+            {
+              "id": "coro",
+              "text": "il coro",
+              "pt": "o coral",
+              "query": "choral singers concert"
+            },
+            {
+              "id": "microfono",
+              "text": "il microfono",
+              "pt": "o microfone",
+              "query": "microphone"
+            },
+            {
+              "id": "sassofono",
+              "text": "il sassofono",
+              "pt": "o saxofone",
+              "query": "saxophone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u15",
+      "title": "Em casa e na cidade",
+      "color": "#577590",
+      "lessons": [
+        {
+          "id": "u15l1",
+          "title": "A cidade",
+          "concepts": [
+            {
+              "id": "grattacielo",
+              "text": "il grattacielo",
+              "pt": "o arranha-céu",
+              "query": "skyscraper"
+            },
+            {
+              "id": "marciapiede",
+              "text": "il marciapiede",
+              "pt": "a calçada",
+              "query": "sidewalk pedestrians"
+            },
+            {
+              "id": "fermata",
+              "text": "la fermata dell'autobus",
+              "pt": "o ponto de ônibus",
+              "query": "bus stop"
+            },
+            {
+              "id": "condominio",
+              "text": "il condominio",
+              "pt": "o prédio",
+              "query": "apartment building"
+            },
+            {
+              "id": "traffico",
+              "text": "il traffico",
+              "pt": "o trânsito",
+              "query": "traffic jam"
+            },
+            {
+              "id": "strisce",
+              "text": "le strisce pedonali",
+              "pt": "a faixa de pedestres",
+              "query": "zebra crossing"
+            },
+            {
+              "id": "lampione",
+              "text": "il lampione",
+              "pt": "o poste de luz",
+              "query": "street lamp"
+            },
+            {
+              "id": "vicolo",
+              "text": "il vicolo",
+              "pt": "o beco",
+              "query": "narrow alley italy"
+            }
+          ]
+        },
+        {
+          "id": "u15l2",
+          "title": "No campo",
+          "concepts": [
+            {
+              "id": "fattoria",
+              "text": "la fattoria",
+              "pt": "a fazenda",
+              "query": "farm house"
+            },
+            {
+              "id": "mucca",
+              "text": "la mucca",
+              "pt": "a vaca",
+              "query": "cow"
+            },
+            {
+              "id": "pecora",
+              "text": "la pecora",
+              "pt": "a ovelha",
+              "query": "sheep"
+            },
+            {
+              "id": "maiale",
+              "text": "il maiale",
+              "pt": "o porco",
+              "query": "pig"
+            },
+            {
+              "id": "gallina",
+              "text": "la gallina",
+              "pt": "a galinha",
+              "query": "chicken hen"
+            },
+            {
+              "id": "trattore",
+              "text": "il trattore",
+              "pt": "o trator",
+              "query": "tractor"
+            },
+            {
+              "id": "fienile",
+              "text": "il fienile",
+              "pt": "o celeiro",
+              "query": "barn"
+            },
+            {
+              "id": "vigneto",
+              "text": "il vigneto",
+              "pt": "o vinhedo",
+              "query": "vineyard"
+            }
+          ]
+        },
+        {
+          "id": "u15l3",
+          "title": "Ferramentas e consertos",
+          "concepts": [
+            {
+              "id": "martello",
+              "text": "il martello",
+              "pt": "o martelo",
+              "query": "hammer tool"
+            },
+            {
+              "id": "cacciavite",
+              "text": "il cacciavite",
+              "pt": "a chave de fenda",
+              "query": "screwdriver"
+            },
+            {
+              "id": "scala",
+              "text": "la scala",
+              "pt": "a escada de mão",
+              "query": "plain:intitle:ladder wooden"
+            },
+            {
+              "id": "secchio",
+              "text": "il secchio",
+              "pt": "o balde",
+              "query": "bucket"
+            },
+            {
+              "id": "forbici",
+              "text": "le forbici",
+              "pt": "a tesoura",
+              "query": "scissors"
+            },
+            {
+              "id": "trapano",
+              "text": "il trapano",
+              "pt": "a furadeira",
+              "query": "power drill"
+            },
+            {
+              "id": "vernice",
+              "text": "la vernice",
+              "pt": "a tinta",
+              "query": "paint can brush"
+            },
+            {
+              "id": "ripara-rubinetto",
+              "text": "Ripara il rubinetto.",
+              "pt": "Conserta a torneira.",
+              "query": "plumber"
+            }
+          ]
+        },
+        {
+          "id": "u15l4",
+          "title": "Vizinhança",
+          "concepts": [
+            {
+              "id": "traslocano",
+              "text": "Traslocano.",
+              "pt": "Estão se mudando.",
+              "query": "moving boxes"
+            },
+            {
+              "id": "vicini-salutano",
+              "text": "I vicini si salutano.",
+              "pt": "Os vizinhos se cumprimentam.",
+              "query": "plain:intitle:handshake"
+            },
+            {
+              "id": "gioca-cortile",
+              "text": "Il bambino gioca in cortile.",
+              "pt": "O menino brinca no quintal.",
+              "query": "child playing backyard"
+            },
+            {
+              "id": "cane-abbaia",
+              "text": "Il cane abbaia.",
+              "pt": "O cachorro late.",
+              "query": "plain:intitle:barking dog"
+            },
+            {
+              "id": "apre-finestra",
+              "text": "Lei apre la finestra.",
+              "pt": "Ela abre a janela.",
+              "query": "opening window"
+            },
+            {
+              "id": "campanello",
+              "text": "Suona il campanello.",
+              "pt": "Toca a campainha.",
+              "query": "doorbell"
+            },
+            {
+              "id": "fiori-balcone",
+              "text": "I fiori sono sul balcone.",
+              "pt": "As flores estão na varanda.",
+              "query": "balcony flowers"
+            },
+            {
+              "id": "porta-cane",
+              "text": "Porta a spasso il cane.",
+              "pt": "Passeia com o cachorro.",
+              "query": "walking the dog leash"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u16",
+      "title": "Estilo e bem-estar pessoal",
+      "color": "#CDB4DB",
+      "lessons": [
+        {
+          "id": "u16l1",
+          "title": "Acessórios",
+          "concepts": [
+            {
+              "id": "collana",
+              "text": "la collana",
+              "pt": "o colar",
+              "query": "necklace"
+            },
+            {
+              "id": "anello",
+              "text": "l'anello",
+              "pt": "o anel",
+              "query": "gold ring jewelry"
+            },
+            {
+              "id": "orecchini",
+              "text": "gli orecchini",
+              "pt": "os brincos",
+              "query": "earrings"
+            },
+            {
+              "id": "cravatta",
+              "text": "la cravatta",
+              "pt": "a gravata",
+              "query": "tie necktie knot"
+            },
+            {
+              "id": "cintura",
+              "text": "la cintura",
+              "pt": "o cinto",
+              "query": "leather belt"
+            },
+            {
+              "id": "sciarpa",
+              "text": "la sciarpa",
+              "pt": "o cachecol",
+              "query": "knitted scarf"
+            },
+            {
+              "id": "guanti",
+              "text": "i guanti",
+              "pt": "as luvas",
+              "query": "gloves"
+            },
+            {
+              "id": "stivali",
+              "text": "gli stivali",
+              "pt": "as botas",
+              "query": "boots"
+            }
+          ]
+        },
+        {
+          "id": "u16l2",
+          "title": "Cuidados pessoais",
+          "concepts": [
+            {
+              "id": "barba",
+              "text": "Si fa la barba.",
+              "pt": "Faz a barba.",
+              "query": "plain:intitle:shaving man"
+            },
+            {
+              "id": "taglio-capelli",
+              "text": "Si taglia i capelli.",
+              "pt": "Corta o cabelo.",
+              "query": "barber cutting hair"
+            },
+            {
+              "id": "lava-mani",
+              "text": "Si lava le mani.",
+              "pt": "Lava as mãos.",
+              "query": "washing hands"
+            },
+            {
+              "id": "profumo",
+              "text": "il profumo",
+              "pt": "o perfume",
+              "query": "perfume bottle"
+            },
+            {
+              "id": "specchio",
+              "text": "lo specchio",
+              "pt": "o espelho",
+              "query": "plain:intitle:mirror"
+            },
+            {
+              "id": "pettine",
+              "text": "il pettine",
+              "pt": "o pente",
+              "query": "comb"
+            },
+            {
+              "id": "crema",
+              "text": "la crema",
+              "pt": "o creme",
+              "query": "cream jar"
+            },
+            {
+              "id": "smalto",
+              "text": "Si mette lo smalto.",
+              "pt": "Passa esmalte.",
+              "query": "painting nails"
+            }
+          ]
+        },
+        {
+          "id": "u16l3",
+          "title": "Bem-estar",
+          "concepts": [
+            {
+              "id": "passeggiata",
+              "text": "Fa una passeggiata.",
+              "pt": "Faz uma caminhada.",
+              "query": "walking in park"
+            },
+            {
+              "id": "medita",
+              "text": "Medita.",
+              "pt": "Medita.",
+              "query": "meditation"
+            },
+            {
+              "id": "corre-parco",
+              "text": "Corre nel parco.",
+              "pt": "Corre no parque.",
+              "query": "jogging runner park"
+            },
+            {
+              "id": "palestra",
+              "text": "Va in palestra.",
+              "pt": "Vai à academia.",
+              "query": "plain:intitle:fitness centre"
+            },
+            {
+              "id": "beve-acqua",
+              "text": "Beve molta acqua.",
+              "pt": "Bebe muita água.",
+              "query": "woman drinking glass of water"
+            },
+            {
+              "id": "stretching",
+              "text": "Fa stretching.",
+              "pt": "Faz alongamento.",
+              "query": "woman stretching legs"
+            },
+            {
+              "id": "massaggio",
+              "text": "il massaggio",
+              "pt": "a massagem",
+              "query": "massage"
+            },
+            {
+              "id": "sauna",
+              "text": "la sauna",
+              "pt": "a sauna",
+              "query": "sauna"
+            }
+          ]
+        },
+        {
+          "id": "u16l4",
+          "title": "Descrevendo pessoas",
+          "concepts": [
+            {
+              "id": "capelli-ricci",
+              "text": "Ha i capelli ricci.",
+              "pt": "Tem cabelo cacheado.",
+              "query": "curly hair girl"
+            },
+            {
+              "id": "capelli-biondi",
+              "text": "Ha i capelli biondi.",
+              "pt": "Tem cabelo loiro.",
+              "query": "blonde hair"
+            },
+            {
+              "id": "ha-la-barba",
+              "text": "Ha la barba.",
+              "pt": "Tem barba.",
+              "query": "bearded man"
+            },
+            {
+              "id": "porta-occhiali",
+              "text": "Porta gli occhiali.",
+              "pt": "Usa óculos.",
+              "query": "person wearing glasses"
+            },
+            {
+              "id": "occhi-azzurri",
+              "text": "Ha gli occhi azzurri.",
+              "pt": "Tem olhos azuis.",
+              "query": "blue eyes closeup"
+            },
+            {
+              "id": "calvo",
+              "text": "È calvo.",
+              "pt": "É careca.",
+              "query": "bald man"
+            },
+            {
+              "id": "capelli-lunghi",
+              "text": "Ha i capelli lunghi.",
+              "pt": "Tem cabelo comprido.",
+              "query": "long hair woman back"
+            },
+            {
+              "id": "lentiggini",
+              "text": "Ha le lentiggini.",
+              "pt": "Tem sardas.",
+              "query": "freckles face"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u17",
+      "title": "Comércio e indústria",
+      "color": "#6C757D",
+      "lessons": [
+        {
+          "id": "u17l1",
+          "title": "A indústria",
+          "concepts": [
+            {
+              "id": "fabbrica",
+              "text": "la fabbrica",
+              "pt": "a fábrica",
+              "query": "factory building chimney"
+            },
+            {
+              "id": "robot",
+              "text": "il robot",
+              "pt": "o robô",
+              "query": "industrial robot arm"
+            },
+            {
+              "id": "catena-montaggio",
+              "text": "la catena di montaggio",
+              "pt": "a linha de montagem",
+              "query": "assembly line"
+            },
+            {
+              "id": "magazzino",
+              "text": "il magazzino",
+              "pt": "o armazém",
+              "query": "warehouse shelves"
+            },
+            {
+              "id": "camion",
+              "text": "il camion",
+              "pt": "o caminhão",
+              "query": "truck"
+            },
+            {
+              "id": "gru",
+              "text": "la gru",
+              "pt": "o guindaste",
+              "query": "construction crane"
+            },
+            {
+              "id": "container",
+              "text": "il container",
+              "pt": "o contêiner",
+              "query": "shipping containers"
+            },
+            {
+              "id": "casco",
+              "text": "il casco",
+              "pt": "o capacete",
+              "query": "hard hat"
+            }
+          ]
+        },
+        {
+          "id": "u17l2",
+          "title": "Negócios",
+          "concepts": [
+            {
+              "id": "contratto",
+              "text": "Firmano il contratto.",
+              "pt": "Assinam o contrato.",
+              "query": "signing contract pen"
+            },
+            {
+              "id": "grafico",
+              "text": "il grafico",
+              "pt": "o gráfico",
+              "query": "chart presentation"
+            },
+            {
+              "id": "stampante",
+              "text": "la stampante",
+              "pt": "a impressora",
+              "query": "laser printer"
+            },
+            {
+              "id": "biglietto-visita",
+              "text": "il biglietto da visita",
+              "pt": "o cartão de visita",
+              "query": "business card"
+            },
+            {
+              "id": "presentazione",
+              "text": "la presentazione",
+              "pt": "a apresentação",
+              "query": "business presentation"
+            },
+            {
+              "id": "colloquio",
+              "text": "il colloquio di lavoro",
+              "pt": "a entrevista de emprego",
+              "query": "job interview"
+            },
+            {
+              "id": "valigetta",
+              "text": "la valigetta",
+              "pt": "a maleta",
+              "query": "briefcase"
+            },
+            {
+              "id": "videochiamata",
+              "text": "la videochiamata",
+              "pt": "a videochamada",
+              "query": "video call laptop"
+            }
+          ]
+        },
+        {
+          "id": "u17l3",
+          "title": "Agricultura e energia",
+          "concepts": [
+            {
+              "id": "raccolto",
+              "text": "il raccolto",
+              "pt": "a colheita",
+              "query": "harvest combine"
+            },
+            {
+              "id": "grano",
+              "text": "il grano",
+              "pt": "o trigo",
+              "query": "wheat field"
+            },
+            {
+              "id": "pale-eoliche",
+              "text": "le pale eoliche",
+              "pt": "as turbinas eólicas",
+              "query": "wind turbines"
+            },
+            {
+              "id": "pannelli-solari",
+              "text": "i pannelli solari",
+              "pt": "os painéis solares",
+              "query": "solar panels"
+            },
+            {
+              "id": "miniera",
+              "text": "la miniera",
+              "pt": "a mina",
+              "query": "mine tunnel"
+            },
+            {
+              "id": "petrolio",
+              "text": "il pozzo di petrolio",
+              "pt": "o poço de petróleo",
+              "query": "oil pump jack"
+            },
+            {
+              "id": "diga",
+              "text": "la diga",
+              "pt": "a represa",
+              "query": "dam"
+            },
+            {
+              "id": "centrale",
+              "text": "la centrale elettrica",
+              "pt": "a usina",
+              "query": "power plant"
+            }
+          ]
+        },
+        {
+          "id": "u17l4",
+          "title": "Comércio",
+          "concepts": [
+            {
+              "id": "porto",
+              "text": "il porto",
+              "pt": "o porto",
+              "query": "harbour boats pier"
+            },
+            {
+              "id": "nave-carico",
+              "text": "la nave da carico",
+              "pt": "o navio cargueiro",
+              "query": "cargo ship"
+            },
+            {
+              "id": "caricano",
+              "text": "Caricano il camion.",
+              "pt": "Carregam o caminhão.",
+              "query": "loading truck"
+            },
+            {
+              "id": "merci",
+              "text": "le merci",
+              "pt": "as mercadorias",
+              "query": "goods pallets"
+            },
+            {
+              "id": "consegna",
+              "text": "la consegna",
+              "pt": "a entrega",
+              "query": "delivery man package"
+            },
+            {
+              "id": "codice-barre",
+              "text": "il codice a barre",
+              "pt": "o código de barras",
+              "query": "barcode label"
+            },
+            {
+              "id": "bilancia",
+              "text": "la bilancia",
+              "pt": "a balança",
+              "query": "weighing scale"
+            },
+            {
+              "id": "vetrina",
+              "text": "la vetrina",
+              "pt": "a vitrine",
+              "query": "shop window display"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u18",
+      "title": "Artes e estudos acadêmicos",
+      "color": "#9A8C98",
+      "lessons": [
+        {
+          "id": "u18l1",
+          "title": "Artes visuais",
+          "concepts": [
+            {
+              "id": "quadro",
+              "text": "il quadro",
+              "pt": "o quadro",
+              "query": "painting in frame"
+            },
+            {
+              "id": "scultura",
+              "text": "la scultura",
+              "pt": "a escultura",
+              "query": "marble statue sculpture"
+            },
+            {
+              "id": "dipinge",
+              "text": "Dipinge.",
+              "pt": "Pinta.",
+              "query": "artist painting easel"
+            },
+            {
+              "id": "pennello",
+              "text": "il pennello",
+              "pt": "o pincel",
+              "query": "paintbrush"
+            },
+            {
+              "id": "tavolozza",
+              "text": "la tavolozza",
+              "pt": "a paleta",
+              "query": "paint palette"
+            },
+            {
+              "id": "ceramica",
+              "text": "la ceramica",
+              "pt": "a cerâmica",
+              "query": "pottery wheel"
+            },
+            {
+              "id": "mosaico",
+              "text": "il mosaico",
+              "pt": "o mosaico",
+              "query": "mosaic"
+            },
+            {
+              "id": "affresco",
+              "text": "l'affresco",
+              "pt": "o afresco",
+              "query": "fresco ceiling"
+            }
+          ]
+        },
+        {
+          "id": "u18l2",
+          "title": "Ciências",
+          "concepts": [
+            {
+              "id": "microscopio",
+              "text": "il microscopio",
+              "pt": "o microscópio",
+              "query": "microscope laboratory"
+            },
+            {
+              "id": "telescopio",
+              "text": "il telescopio",
+              "pt": "o telescópio",
+              "query": "telescope"
+            },
+            {
+              "id": "provetta",
+              "text": "la provetta",
+              "pt": "o tubo de ensaio",
+              "query": "test tubes"
+            },
+            {
+              "id": "esperimento",
+              "text": "l'esperimento",
+              "pt": "o experimento",
+              "query": "chemistry experiment lab"
+            },
+            {
+              "id": "scheletro",
+              "text": "lo scheletro",
+              "pt": "o esqueleto",
+              "query": "plain:intitle:skeleton"
+            },
+            {
+              "id": "magnete",
+              "text": "la calamita",
+              "pt": "o ímã",
+              "query": "horseshoe magnet"
+            },
+            {
+              "id": "calcolatrice",
+              "text": "la calcolatrice",
+              "pt": "a calculadora",
+              "query": "calculator"
+            },
+            {
+              "id": "pianeta",
+              "text": "il pianeta",
+              "pt": "o planeta",
+              "query": "saturn planet"
+            }
+          ]
+        },
+        {
+          "id": "u18l3",
+          "title": "Universidade",
+          "concepts": [
+            {
+              "id": "universita",
+              "text": "l'università",
+              "pt": "a universidade",
+              "query": "university building"
+            },
+            {
+              "id": "aula-magna",
+              "text": "l'aula magna",
+              "pt": "o auditório",
+              "query": "lecture hall students"
+            },
+            {
+              "id": "esame",
+              "text": "l'esame",
+              "pt": "a prova",
+              "query": "exam students writing"
+            },
+            {
+              "id": "professore",
+              "text": "il professore",
+              "pt": "o professor",
+              "query": "professor lecturing"
+            },
+            {
+              "id": "dizionario",
+              "text": "il dizionario",
+              "pt": "o dicionário",
+              "query": "dictionary"
+            },
+            {
+              "id": "storia",
+              "text": "la storia",
+              "pt": "a história",
+              "query": "ancient manuscript"
+            },
+            {
+              "id": "formula",
+              "text": "la formula",
+              "pt": "a fórmula",
+              "query": "math equations blackboard"
+            },
+            {
+              "id": "atlante",
+              "text": "l'atlante",
+              "pt": "o atlas",
+              "query": "world atlas book"
+            }
+          ]
+        },
+        {
+          "id": "u18l4",
+          "title": "Palco e letras",
+          "concepts": [
+            {
+              "id": "balletto",
+              "text": "il balletto",
+              "pt": "o balé",
+              "query": "ballet dancers"
+            },
+            {
+              "id": "opera",
+              "text": "l'opera",
+              "pt": "a ópera",
+              "query": "opera singer stage"
+            },
+            {
+              "id": "sipario",
+              "text": "il sipario",
+              "pt": "a cortina do teatro",
+              "query": "red theatre curtain stage"
+            },
+            {
+              "id": "attore",
+              "text": "l'attore",
+              "pt": "o ator",
+              "query": "actor stage"
+            },
+            {
+              "id": "maschera",
+              "text": "la maschera",
+              "pt": "a máscara",
+              "query": "venetian mask"
+            },
+            {
+              "id": "burattino",
+              "text": "il burattino",
+              "pt": "o fantoche",
+              "query": "marionette puppet"
+            },
+            {
+              "id": "poesia",
+              "text": "Legge una poesia.",
+              "pt": "Lê um poema.",
+              "query": "poetry reading"
+            },
+            {
+              "id": "applauso",
+              "text": "L'applauso.",
+              "pt": "Os aplausos.",
+              "query": "audience applauding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u19",
+      "title": "Situações de emergência",
+      "color": "#C0392B",
+      "lessons": [
+        {
+          "id": "u19l1",
+          "title": "Emergências",
+          "concepts": [
+            {
+              "id": "ambulanza",
+              "text": "l'ambulanza",
+              "pt": "a ambulância",
+              "query": "ambulance"
+            },
+            {
+              "id": "autopompa",
+              "text": "il camion dei pompieri",
+              "pt": "o caminhão de bombeiros",
+              "query": "fire engine"
+            },
+            {
+              "id": "polizia",
+              "text": "la polizia",
+              "pt": "a polícia",
+              "query": "police car"
+            },
+            {
+              "id": "incendio",
+              "text": "l'incendio",
+              "pt": "o incêndio",
+              "query": "plain:intitle:house fire"
+            },
+            {
+              "id": "incidente",
+              "text": "l'incidente",
+              "pt": "o acidente",
+              "query": "car accident"
+            },
+            {
+              "id": "estintore",
+              "text": "l'estintore",
+              "pt": "o extintor",
+              "query": "fire extinguisher"
+            },
+            {
+              "id": "pronto-soccorso",
+              "text": "il pronto soccorso",
+              "pt": "o pronto-socorro",
+              "query": "ambulance emergency department"
+            },
+            {
+              "id": "uscita",
+              "text": "l'uscita di sicurezza",
+              "pt": "a saída de emergência",
+              "query": "emergency exit sign"
+            }
+          ]
+        },
+        {
+          "id": "u19l2",
+          "title": "Primeiros socorros",
+          "concepts": [
+            {
+              "id": "cerotto",
+              "text": "il cerotto",
+              "pt": "o curativo",
+              "query": "adhesive bandage plaster"
+            },
+            {
+              "id": "benda",
+              "text": "la benda",
+              "pt": "a atadura",
+              "query": "bandage wrapped arm"
+            },
+            {
+              "id": "stampella",
+              "text": "le stampelle",
+              "pt": "as muletas",
+              "query": "crutches"
+            },
+            {
+              "id": "sedia-rotelle",
+              "text": "la sedia a rotelle",
+              "pt": "a cadeira de rodas",
+              "query": "wheelchair"
+            },
+            {
+              "id": "kit-soccorso",
+              "text": "la cassetta del pronto soccorso",
+              "pt": "o kit de primeiros socorros",
+              "query": "first aid kit"
+            },
+            {
+              "id": "termometro",
+              "text": "il termometro",
+              "pt": "o termômetro",
+              "query": "thermometer"
+            },
+            {
+              "id": "barella",
+              "text": "la barella",
+              "pt": "a maca",
+              "query": "stretcher"
+            },
+            {
+              "id": "siringa",
+              "text": "la siringa",
+              "pt": "a seringa",
+              "query": "syringe"
+            }
+          ]
+        },
+        {
+          "id": "u19l3",
+          "title": "Clima extremo",
+          "concepts": [
+            {
+              "id": "temporale",
+              "text": "il temporale",
+              "pt": "a tempestade",
+              "query": "thunderstorm lightning"
+            },
+            {
+              "id": "alluvione",
+              "text": "l'alluvione",
+              "pt": "a enchente",
+              "query": "flood street"
+            },
+            {
+              "id": "terremoto",
+              "text": "il terremoto",
+              "pt": "o terremoto",
+              "query": "earthquake damage"
+            },
+            {
+              "id": "bufera",
+              "text": "la bufera di neve",
+              "pt": "a nevasca",
+              "query": "blizzard"
+            },
+            {
+              "id": "uragano",
+              "text": "l'uragano",
+              "pt": "o furacão",
+              "query": "hurricane damage"
+            },
+            {
+              "id": "siccita",
+              "text": "la siccità",
+              "pt": "a seca",
+              "query": "drought cracked earth"
+            },
+            {
+              "id": "frana",
+              "text": "la frana",
+              "pt": "o deslizamento",
+              "query": "landslide"
+            },
+            {
+              "id": "nebbia",
+              "text": "la nebbia",
+              "pt": "a neblina",
+              "query": "fog"
+            }
+          ]
+        },
+        {
+          "id": "u19l4",
+          "title": "Pedindo ajuda",
+          "concepts": [
+            {
+              "id": "chiama-aiuto",
+              "text": "Chiama aiuto.",
+              "pt": "Pede ajuda.",
+              "query": "person calling emergency phone"
+            },
+            {
+              "id": "poliziotto-aiuta",
+              "text": "Il poliziotto aiuta il turista.",
+              "pt": "O policial ajuda o turista.",
+              "query": "police officer helping"
+            },
+            {
+              "id": "bagnino",
+              "text": "Il bagnino salva un nuotatore.",
+              "pt": "O salva-vidas resgata um nadador.",
+              "query": "lifeguard rescue"
+            },
+            {
+              "id": "spengono-fuoco",
+              "text": "I pompieri spengono il fuoco.",
+              "pt": "Os bombeiros apagam o fogo.",
+              "query": "firefighters hose"
+            },
+            {
+              "id": "evacuano",
+              "text": "Evacuano l'edificio.",
+              "pt": "Evacuam o prédio.",
+              "query": "building evacuation"
+            },
+            {
+              "id": "allarme",
+              "text": "l'allarme antincendio",
+              "pt": "o alarme de incêndio",
+              "query": "fire alarm"
+            },
+            {
+              "id": "salvagente",
+              "text": "il salvagente",
+              "pt": "a boia salva-vidas",
+              "query": "life buoy"
+            },
+            {
+              "id": "medico-soccorre",
+              "text": "Il medico soccorre un uomo.",
+              "pt": "O médico socorre um homem.",
+              "query": "paramedic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u20",
+      "title": "Família e comunidade",
+      "color": "#E5989B",
+      "lessons": [
+        {
+          "id": "u20l1",
+          "title": "A família",
+          "concepts": [
+            {
+              "id": "madre-figlio",
+              "text": "la madre e il figlio",
+              "pt": "a mãe e o filho",
+              "query": "mother and son"
+            },
+            {
+              "id": "padre-figlia",
+              "text": "il padre e la figlia",
+              "pt": "o pai e a filha",
+              "query": "father and daughter"
+            },
+            {
+              "id": "fratelli",
+              "text": "i fratelli",
+              "pt": "os irmãos",
+              "query": "two brothers boys"
+            },
+            {
+              "id": "sorelle",
+              "text": "le sorelle",
+              "pt": "as irmãs",
+              "query": "two sisters girls"
+            },
+            {
+              "id": "nonno",
+              "text": "il nonno",
+              "pt": "o avô",
+              "query": "grandfather portrait"
+            },
+            {
+              "id": "nonna",
+              "text": "la nonna",
+              "pt": "a avó",
+              "query": "grandmother smiling"
+            },
+            {
+              "id": "gemelli",
+              "text": "i gemelli",
+              "pt": "os gêmeos",
+              "query": "twin babies"
+            },
+            {
+              "id": "marito-moglie",
+              "text": "marito e moglie",
+              "pt": "marido e mulher",
+              "query": "married couple portrait"
+            }
+          ]
+        },
+        {
+          "id": "u20l2",
+          "title": "Comunidade",
+          "concepts": [
+            {
+              "id": "volontari",
+              "text": "i volontari",
+              "pt": "os voluntários",
+              "query": "volunteers cleaning park"
+            },
+            {
+              "id": "riciclaggio",
+              "text": "la raccolta differenziata",
+              "pt": "a reciclagem",
+              "query": "recycling bins"
+            },
+            {
+              "id": "donazione",
+              "text": "la donazione di cibo",
+              "pt": "a doação de alimentos",
+              "query": "food donation"
+            },
+            {
+              "id": "orto",
+              "text": "l'orto comunitario",
+              "pt": "a horta comunitária",
+              "query": "community garden"
+            },
+            {
+              "id": "messa",
+              "text": "la messa",
+              "pt": "a missa",
+              "query": "church service"
+            },
+            {
+              "id": "bocce",
+              "text": "le bocce",
+              "pt": "a bocha",
+              "query": "bocce balls game"
+            },
+            {
+              "id": "sagra",
+              "text": "la sagra di paese",
+              "pt": "a festa da cidade",
+              "query": "village festival"
+            },
+            {
+              "id": "voto",
+              "text": "il voto",
+              "pt": "a votação",
+              "query": "ballot box voting"
+            }
+          ]
+        },
+        {
+          "id": "u20l3",
+          "title": "Momentos em família",
+          "concepts": [
+            {
+              "id": "battesimo",
+              "text": "il battesimo",
+              "pt": "o batismo",
+              "query": "baptism"
+            },
+            {
+              "id": "pranzo-domenica",
+              "text": "il pranzo della domenica",
+              "pt": "o almoço de domingo",
+              "query": "plain:intitle:family lunch"
+            },
+            {
+              "id": "anniversario",
+              "text": "l'anniversario",
+              "pt": "o aniversário de casamento",
+              "query": "anniversary cake"
+            },
+            {
+              "id": "album",
+              "text": "l'album di famiglia",
+              "pt": "o álbum de família",
+              "query": "plain:intitle:photo album"
+            },
+            {
+              "id": "riunione-famiglia",
+              "text": "la riunione di famiglia",
+              "pt": "a reunião de família",
+              "query": "family reunion"
+            },
+            {
+              "id": "gioca-nonno",
+              "text": "Gioca con il nonno.",
+              "pt": "Brinca com o avô.",
+              "query": "grandfather playing with child"
+            },
+            {
+              "id": "nonna-cucina",
+              "text": "La nonna cucina.",
+              "pt": "A avó cozinha.",
+              "query": "grandmother cooking"
+            },
+            {
+              "id": "primo-giorno",
+              "text": "il primo giorno di scuola",
+              "pt": "o primeiro dia de aula",
+              "query": "children school backpack"
+            }
+          ]
+        },
+        {
+          "id": "u20l4",
+          "title": "Animais de estimação",
+          "concepts": [
+            {
+              "id": "da-mangiare-gatto",
+              "text": "Dà da mangiare al gatto.",
+              "pt": "Dá comida ao gato.",
+              "query": "feeding cat"
+            },
+            {
+              "id": "criceto",
+              "text": "il criceto",
+              "pt": "o hamster",
+              "query": "hamster"
+            },
+            {
+              "id": "coniglio",
+              "text": "il coniglio",
+              "pt": "o coelho",
+              "query": "rabbit"
+            },
+            {
+              "id": "pesce-rosso",
+              "text": "il pesce rosso",
+              "pt": "o peixinho-dourado",
+              "query": "goldfish"
+            },
+            {
+              "id": "pappagallo",
+              "text": "il pappagallo",
+              "pt": "o papagaio",
+              "query": "parrot"
+            },
+            {
+              "id": "cuccia",
+              "text": "la cuccia",
+              "pt": "a casinha de cachorro",
+              "query": "dog house"
+            },
+            {
+              "id": "accarezza",
+              "text": "Accarezza il cane.",
+              "pt": "Faz carinho no cachorro.",
+              "query": "petting a dog hand"
+            },
+            {
+              "id": "tartaruga",
+              "text": "la tartaruga",
+              "pt": "a tartaruga",
+              "query": "tortoise"
             }
           ]
         }

@@ -6,7 +6,7 @@
 picks-<lang>.json maps concept id -> candidate index (int). Missing ids default to 0.
 Change a concept's "query" in content/<lang>.json and rerun candidates to search again.
 """
-import io, json, re, sys, time, urllib.parse, urllib.request
+import io, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -17,49 +17,87 @@ N_CANDIDATES = 8
 OUT_W, OUT_H = 960, 720  # 4:3, like the lesson cards
 
 
-def get(url, tries=5):
+def get(url, tries=8):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=40) as r:
                 return r.read()
-        except Exception as e:  # rate limits / flaky hosts
+        except urllib.error.HTTPError as e:  # 429: Wikimedia asks us to slow down
+            if e.code == 429 and "GHai" in (e.read() or b"").decode("utf-8", "ignore"):
+                raise  # non-standard thumbnail size: retrying won't help
+            if i == tries - 1 or e.code not in (429, 500, 502, 503, 504):
+                raise
+            wait = int(e.headers.get("Retry-After") or 0) or 5 * (i + 1)
+            time.sleep(min(wait, 30))
+        except Exception:  # flaky network
             if i == tries - 1:
                 raise
             time.sleep(3 * (i + 1))
 
 
+_last_api = [0.0]
+
+
+def api(params):
+    """Commons API call, spaced out (>= 1.5 s apart) and patient with rate limits."""
+    for i in range(10):
+        time.sleep(max(0, _last_api[0] + 1.5 - time.time()))
+        _last_api[0] = time.time()
+        try:
+            data = json.loads(get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params), tries=1))
+            if "error" not in data:
+                return data
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+        print("  api busy, waiting", 20 * (i + 1), "s", flush=True)
+        time.sleep(20 * (i + 1))
+    raise RuntimeError("Commons API kept refusing")
+
+
 def commons(query, limit):
-    q = urllib.parse.urlencode({
+    q = ({
         "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
         "gsrsearch": f"filetype:bitmap {query}", "gsrlimit": limit,
-        "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1280,
+        "prop": "imageinfo", "iiprop": "url|size", "iiurlwidth": 120,  # category-page size: almost always already cached; licenses are fetched at build
     })
-    data = json.loads(get(f"https://commons.wikimedia.org/w/api.php?{q}"))
+    data = api(q)
     pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
     out = []
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]
         if (ii.get("width") or 0) < 900 or ii.get("height", 0) > ii.get("width", 0) * 1.25:
             continue
-        md = ii.get("extmetadata", {})
-        strip = lambda v: re.sub(r"<[^>]+>", "", (md.get(v, {}) or {}).get("value", "")).strip()
+        thumb = ii.get("thumburl") or ii["url"]
+        # Wikimedia only serves standard thumbnail widths (330, 1280...); smaller originals: use the original.
+        big = thumb.replace("/120px-", "/1280px-") if ii.get("width", 0) >= 1280 and "/120px-" in thumb else ii["url"]
         out.append({
-            "url": ii.get("thumburl") or ii["url"],
-            "thumbnail": ii.get("thumburl", "").replace("/1280px-", "/330px-") or ii["url"],
-            "foreign_landing_url": ii.get("descriptionurl"), "creator": strip("Artist")[:120],
-            "license": strip("LicenseShortName"), "license_version": "", "source": "wikimedia",
+            "url": big,
+            "thumbnail": thumb,
+            "foreign_landing_url": ii.get("descriptionurl"), "creator": "", "license": "", "license_version": "", "source": "wikimedia",
             "title": p.get("title"), "width": ii.get("width"), "height": ii.get("height"),
         })
     return out
 
 
+def license_of(title):
+    """Author and license of one Commons file (asked only for the photos actually used)."""
+    pages = api({"action": "query", "format": "json", "titles": title, "prop": "imageinfo", "iiprop": "extmetadata"}).get("query", {}).get("pages", {})
+    md = ((next(iter(pages.values()), {}).get("imageinfo") or [{}])[0]).get("extmetadata", {})
+    strip = lambda v: re.sub(r"<[^>]+>", "", (md.get(v, {}) or {}).get("value", "")).strip()
+    return {"creator": strip("Artist")[:120], "license": strip("LicenseShortName")}
+
+
 def search(query):
-    """Commons 'Quality images' first (reviewed photos), topped up with a plain search."""
-    res = commons(f'{query} incategory:"Quality_images"', 20)
+    """Commons 'Quality images' first (reviewed photos), topped up with a plain search.
+    A query starting with "plain:" skips the quality filter (e.g. "plain:intitle:shaving")."""
+    if query.startswith("plain:"):
+        return commons(query[6:], 24)[:N_CANDIDATES]
+    res = commons(f'{query} incategory:"Quality_images"', 12)
     seen = {r["url"] for r in res}
     if len(res) < N_CANDIDATES:
-        res += [r for r in commons(query, 30) if r["url"] not in seen]
+        res += [r for r in commons(query, 16) if r["url"] not in seen]
     return res[:N_CANDIDATES]
 
 
@@ -79,8 +117,9 @@ def fetch_concept(c, base):
     d = base / c["id"]
     d.mkdir(parents=True, exist_ok=True)
     meta_path = d / "meta.json"
-    if meta_path.exists() and json.loads(meta_path.read_text("utf-8")).get("query") == c["query"]:
-        meta = json.loads(meta_path.read_text("utf-8"))
+    old = json.loads(meta_path.read_text("utf-8")) if meta_path.exists() else {}
+    if old.get("query") == c["query"] and old.get("raw"):
+        meta = old
         for i, r in enumerate(meta.get("raw", [])):  # retry thumbnails a rate limit made us skip
             if not (d / f"{i}.jpg").exists():
                 try:
@@ -101,7 +140,7 @@ def fetch_concept(c, base):
             except Exception as e:
                 print("  skip", c["id"], i, e)
                 meta["results"].append(None)
-            time.sleep(0.4)
+            time.sleep(0.2)
     meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False), "utf-8")
     print(f"{c['id']}: {sum(1 for r in meta['results'] if r)} candidates", flush=True)
     return meta
@@ -112,10 +151,17 @@ def cmd_candidates(lang):
     base = ROOT / "media-src" / "candidates"
     font = ImageFont.load_default(size=22) if hasattr(ImageFont, "load_default") else None
     lessons = list(concepts(lang))
-    with ThreadPoolExecutor(4) as pool:  # polite to Wikimedia, ~4x faster than one by one
+    def safe(c):
+        try:
+            return fetch_concept(c, base)
+        except Exception as e:  # one failure must not stop the others; rerun to retry
+            print("! failed", c["id"], e, flush=True)
+            return {"results": []}
+
+    with ThreadPoolExecutor(1) as pool:  # one at a time: the API rate-limits bursts (HTTP 429)
         metas = dict(zip(
             [c["id"] for _, cs in lessons for c in cs],
-            pool.map(lambda c: fetch_concept(c, base), [c for _, cs in lessons for c in cs]),
+            pool.map(safe, [c for _, cs in lessons for c in cs]),
         ))
     for lesson, cs in lessons:
         rows = [(c, base / c["id"], metas[c["id"]]) for c in cs]
@@ -155,14 +201,26 @@ def cmd_build(lang):
             orig_url = r["url"]
             r["url"] = re.sub(r"/\d+px-", "/1280px-", r["url"])
             target = out_dir / f"{c['id']}.jpg"
+            if not r.get("license") and r.get("title"):
+                r.update(license_of(r["title"]))
             credits[c["id"]] = {"page": r["foreign_landing_url"], "creator": r["creator"], "license": r["license"], "source": r["source"]}
             stamp = out_dir / f".{c['id']}.src"
             if target.exists() and stamp.exists() and stamp.read_text() == r["url"]:
                 continue
-            try:
-                raw = get(r["url"])
-            except Exception:  # smaller than 1280px: Wikimedia has no such thumb, use what search returned
-                raw = get(orig_url)
+            # 1280px thumb first; if Wikimedia has none, the original file (thumb/x/xy/Name/NNNpx-Name -> x/xy/Name)
+            original = re.sub(r"/thumb(/\w/\w\w/[^/]+)/\d+px-[^/?]+", r"\1", r["url"]).split("?")[0]
+            raw = None
+            for u in dict.fromkeys([r["url"], orig_url, original, orig_url.split("?")[0]]):
+                try:
+                    raw = get(u)
+                    break
+                except Exception as e:
+                    print("  retry", c["id"], str(e)[:60])
+                    time.sleep(3)
+            if raw is None:
+                print("! download failed for", c["id"])
+                continue
+            time.sleep(0.5)
             img = cover(Image.open(io.BytesIO(raw)))
             img.save(target, quality=82, optimize=True, progressive=True)
             stamp.write_text(r["url"])
