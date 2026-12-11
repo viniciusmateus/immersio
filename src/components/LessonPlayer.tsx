@@ -5,6 +5,7 @@ import { preload, sfx, stop } from '../lib/audio';
 import { findLesson, imageUrl, coverId } from '../lib/course';
 import { buildPlan, MODES } from '../lib/plan';
 import { addAttempt, clearRun, loadRun, runKey, saveRun } from '../lib/progress';
+import { useSettings } from '../lib/settings';
 import { micState, requestMic, setMicState, speechSupported } from '../lib/speech';
 import type { LessonMode, ScreenResult } from '../types';
 import SettingsPanel, { GearIcon } from './SettingsPanel';
@@ -14,6 +15,10 @@ function resume(key: string, length: number) {
   const run = loadRun(key, length);
   return run && !run.results.every(Boolean) ? run : null;
 }
+
+const KIND_LABEL: Record<string, string> = {
+  intro: 'apresentação', 'pick-image': 'escolher imagem', 'pick-text': 'escolher frase', speak: 'falar', write: 'escrever',
+};
 
 export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: string; mode: LessonMode; onExit: () => void }) {
   const found = findLesson(lessonId)!;
@@ -73,6 +78,15 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
     },
     [index, key, plan, results, lesson.id, mode],
   );
+
+  // After a correct answer, move on by itself (the "Continuar" button fills up meanwhile); pausing holds it.
+  const { advanceDelay } = useSettings();
+  const autoAdvance = !!pending && pending.correct > 0 && !pending.skipped && advanceDelay > 0 && !paused && !settingsOpen;
+  useEffect(() => {
+    if (!autoAdvance || !pending) return;
+    const t = setTimeout(() => record(pending), advanceDelay * 1000);
+    return () => clearTimeout(t);
+  }, [autoAdvance, pending, advanceDelay, record]);
 
   const onDone = useCallback((r: ScreenResult) => (plan[index]?.kind === 'intro' ? record(r) : setPending(r)), [plan, index, record]);
 
@@ -136,15 +150,35 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
               <button className="btn btn--primary" onClick={onExit}>Voltar ao curso</button>
             </div>
           </div>
-        ) : Exercise && screen ? (
-          <div className={`player__screen ${paused ? 'is-paused' : ''}`}>
+        ) : null}
+        {paused && !finished && !needsMicAsk && (
+          <div className="pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+            <h2 id="pause-title">Pausado</h2>
+            <p className="pause__hint">Escolha uma tela para ir até ela, ou continue de onde parou.</p>
+            <ol className="pause__grid" aria-label="Telas da lição">
+              {plan.map((sc, i) => {
+                const r = results[i];
+                const st = i === index ? 'current' : !r ? 'todo' : r.skipped || r.wrong > 0 ? (r.correct ? 'mixed' : 'bad') : 'ok';
+                const label = `Tela ${i + 1} · ${KIND_LABEL[sc.kind]}${st === 'ok' ? ' · certo de primeira' : st === 'mixed' ? ' · certo depois de errar' : st === 'bad' ? ' · errado/pulado' : st === 'current' ? ' · atual' : ''}`;
+                return (
+                  <li key={i}>
+                    <button className={`step step--${st}`} title={label} aria-label={label} aria-current={st === 'current' ? 'step' : undefined}
+                      onClick={() => { setIndex(i); setPending(null); setNonce((n) => n + 1); setPaused(false); }}>
+                      {i + 1}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            <div className="pause__legend" aria-hidden>
+              <span><i className="step--ok" />certo</span><span><i className="step--mixed" />depois de errar</span><span><i className="step--bad" />errado/pulado</span>
+            </div>
+            <button className="btn btn--primary" onClick={() => setPaused(false)}>Continuar <kbd>P</kbd></button>
+          </div>
+        )}
+        {!needsMicAsk && !finished && Exercise && screen ? (
+          <div className="player__screen" hidden={paused}>
             <Exercise key={`${index}-${nonce}`} screen={screen} showText={showText} paused={paused || settingsOpen} onDone={onDone} />
-            {paused && (
-              <button className="paused" onClick={() => setPaused(false)}>
-                <span>Pausado</span>
-                <small>clique ou aperte P para continuar</small>
-              </button>
-            )}
           </div>
         ) : null}
       </main>
@@ -161,24 +195,12 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="3" />{!showText && <path d="M4 20L20 4" strokeLinecap="round" />}</svg>
           </button>
         </div>
-        <div className="track">
-          <ol className="track__bar" aria-label="Progresso da lição">
-            {plan.map((sc, i) => {
-              const r = results[i];
-              const st = i === index && !finished ? 'current' : !r ? 'todo' : r.skipped || r.wrong > 0 ? (r.correct ? 'mixed' : 'bad') : 'ok';
-              const label = `Tela ${i + 1}${sc.kind === 'intro' ? ' · apresentação' : ''}${st === 'ok' ? ' · certo de primeira' : st === 'mixed' ? ' · certo depois de errar' : st === 'bad' ? ' · errado/pulado' : ''}`;
-              return (
-                <li key={i} className={`seg seg--${st} ${sc.kind === 'intro' ? 'seg--intro' : ''}`}>
-                  <button title={label} aria-label={label} aria-current={st === 'current' ? 'step' : undefined} onClick={() => { setIndex(i); setPending(null); setNonce((n) => n + 1); setPaused(false); }} />
-                </li>
-              );
-            })}
-          </ol>
-          <span className="track__count">{Math.min(index + 1, plan.length)}<small>/{plan.length}</small></span>
-        </div>
+        <span className="counter" aria-label={`Tela ${Math.min(index + 1, plan.length)} de ${plan.length}`}>
+          {Math.min(index + 1, plan.length)}<small>/{plan.length}</small>
+        </span>
         {pending
-          ? <button className="btn btn--primary" onClick={() => record(pending)}>Continuar <kbd>Enter</kbd></button>
-          : <button className="link-btn" disabled={finished || needsMicAsk} onClick={() => record({ correct: 0, wrong: 0, skipped: true })}>Pular →</button>}
+          ? <button className={`btn btn--primary btn--advance ${autoAdvance ? 'is-auto' : ''}`} style={{ '--advance': `${advanceDelay}s` } as React.CSSProperties} onClick={() => record(pending)}>Continuar <kbd>Enter</kbd></button>
+          : <button className="link-btn" disabled={finished || needsMicAsk || paused} onClick={() => record({ correct: 0, wrong: 0, skipped: true })}>Pular →</button>}
       </footer>
     </div>
   );

@@ -74,31 +74,31 @@ kbd {
 .player__main { overflow: auto; display: grid; place-items: center; padding: clamp(12px, 3vw, 32px); }
 .player__screen { position: relative; width: 100%; max-width: 980px; animation: enter .35s var(--ease); }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
-.player__screen.is-paused .stage { filter: blur(6px); pointer-events: none; }
-.paused {
-  position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; border: 0; background: rgba(245, 242, 234, .5);
-  font: 600 28px Fraunces, serif; color: var(--brand); text-align: center;
-}
-.paused small { font: 500 14px Figtree, sans-serif; color: var(--ink-2); }
+.player__screen[hidden] { display: none; }
 
 .player__bar { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px clamp(12px, 3vw, 24px); background: var(--paper); border-top: 1px solid var(--line); }
 .player__tools { display: flex; gap: 2px; }
-/* progress track: one segment per screen, always one line */
-.track { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.track__bar { list-style: none; margin: 0; padding: 0; display: flex; gap: 3px; flex: 1; min-width: 0; height: 22px; align-items: center; }
-.seg { flex: 1 1 0; min-width: 3px; height: 100%; display: flex; align-items: center; }
-.seg button {
-  width: 100%; height: 8px; padding: 0; border: 0; border-radius: 99px; background: var(--line);
-  transition: height .15s var(--ease), background .2s;
+.counter { justify-self: center; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.counter small { color: var(--ink-3); font-weight: 600; font-size: 14px; }
+
+/* pause menu: hides the exercise and lets you jump to any screen */
+.pause { width: 100%; max-width: 640px; display: grid; gap: 14px; justify-items: center; text-align: center; animation: enter .25s var(--ease); }
+.pause h2 { margin: 0; font: 600 30px Fraunces, serif; color: var(--brand); }
+.pause__hint { margin: 0; color: var(--ink-2); }
+.pause__grid { list-style: none; margin: 0; padding: 4px; width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; max-height: 52dvh; overflow: auto; }
+.step {
+  width: 100%; aspect-ratio: 1; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper);
+  font: 700 15px Figtree, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink-2); cursor: pointer;
+  transition: transform .12s var(--ease);
 }
-.seg button:hover { height: 14px; }
-.seg--intro button { background: #ece7db; }
-.seg--ok button { background: var(--ok); }
-.seg--mixed button { background: var(--accent); }
-.seg--bad button { background: var(--bad); }
-.seg--current button { height: 16px; background: var(--brand); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px rgba(242, 193, 78, .8); }
-.track__count { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
-.track__count small { color: var(--ink-3); font-weight: 600; }
+.step:active { transform: scale(.94); }
+.step--ok { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+.step--mixed { background: #fbeed0; border-color: transparent; color: #9a6a00; }
+.step--bad { background: var(--bad-soft); border-color: transparent; color: var(--bad); }
+.step--current { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 0 0 3px rgba(242, 193, 78, .8); }
+.pause__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 13px; color: var(--ink-3); }
+.pause__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.pause__legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
 
 /* ---------- stage ---------- */
 .stage { display: grid; gap: 18px; justify-items: center; }
@@ -434,3 +434,13 @@ kbd {
 .slider__ticks .is-on { color: var(--brand); }
 .slider__hint { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); line-height: 1.4; }
 .slider__hint b { color: var(--ink); }
+
+/* Continuar fills up while the lesson moves on by itself */
+.btn--advance { position: relative; overflow: hidden; isolation: isolate; }
+.btn--advance.is-auto::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: rgba(255, 255, 255, 0.28); transform-origin: left; transform: scaleX(0);
+  animation: advance-fill var(--advance, 2s) linear forwards;
+}
+@keyframes advance-fill { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .btn--advance.is-auto::before { animation: none; } }

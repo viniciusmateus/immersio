@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { resetProgress } from '../lib/progress';
 import { sfx } from '../lib/audio';
 import { LEVELS, type Difficulty } from '../lib/score';
-import { STUDY_GOALS, updateSettings, useSettings } from '../lib/settings';
+import { ADVANCE_DELAYS, STUDY_GOALS, updateSettings, useSettings } from '../lib/settings';
 import { speechSupported } from '../lib/speech';
 
 export const GearIcon = () => (
@@ -74,6 +74,19 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
             />
             <span className="toggle__track" aria-hidden><span /></span>
           </label>
+        </section>
+
+        <section className="settings__group">
+          <h3>Avançar depois de acertar</h3>
+          <p className="settings__hint">Quanto tempo esperar antes de ir para a próxima tela sozinho. Errou? Aí sempre espera você.</p>
+          <div className="levels" role="radiogroup" aria-label="Avançar depois de acertar">
+            {ADVANCE_DELAYS.map((d) => (
+              <button key={d.s} role="radio" aria-checked={s.advanceDelay === d.s} className={`level ${s.advanceDelay === d.s ? 'is-on' : ''}`} onClick={() => updateSettings({ advanceDelay: d.s })}>
+                <b>{d.label}</b>
+                <small>{d.hint}</small>
+              </button>
+            ))}
+          </div>
         </section>
 
         <section className="settings__group">
