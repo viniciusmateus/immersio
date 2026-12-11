@@ -68,3 +68,9 @@ export function addAttempt(lessonId: string, mode: LessonMode, results: (ScreenR
   h[k] = [...(h[k] ?? []), { at: Date.now(), pct: Math.round((ok / Math.max(1, rs.length)) * 100), wrong: rs.length - ok, ms }].slice(-20);
   localStorage.setItem(profileKey(HISTORY), JSON.stringify(h));
 }
+
+/** Erases this learner's progress and attempt history (settings and profile stay). */
+export function resetProgress() {
+  localStorage.removeItem(profileKey('progress'));
+  localStorage.removeItem(profileKey(HISTORY));
+}

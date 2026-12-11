@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { resetProgress } from '../lib/progress';
 import { sfx } from '../lib/audio';
 import { LEVELS, type Difficulty } from '../lib/score';
 import { updateSettings, useSettings } from '../lib/settings';
@@ -15,6 +16,7 @@ const ORDER: Difficulty[] = ['easy', 'normal', 'hard', 'perfect'];
 
 export default function SettingsPanel({ onClose }: { onClose: () => void }) {
   const s = useSettings();
+  const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
@@ -75,6 +77,21 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
             />
             <span className="toggle__track" aria-hidden><span /></span>
           </label>
+        </section>
+
+        <section className="settings__group">
+          <h3>Progresso</h3>
+          {confirmReset ? (
+            <div className="reset">
+              <p>Apagar todo o progresso e o histórico de tentativas deste perfil? Isso não pode ser desfeito.</p>
+              <div>
+                <button className="btn" onClick={() => setConfirmReset(false)}>Cancelar</button>
+                <button className="btn btn--danger" onClick={() => { resetProgress(); location.hash = '#/'; location.reload(); }}>Apagar tudo</button>
+              </div>
+            </div>
+          ) : (
+            <button className="btn btn--danger" onClick={() => setConfirmReset(true)}>Resetar progresso…</button>
+          )}
         </section>
 
         <div className="settings__foot">
