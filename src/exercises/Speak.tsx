@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { say, sfx, stop as stopAudio } from '../lib/audio';
 import { COURSE } from '../lib/course';
 import { grade, type Grade } from '../lib/score';
-import { listen, speechSupported, type Listening } from '../lib/speech';
+import { listen, micExclusive, setMicExclusive, speechSupported, type Listening } from '../lib/speech';
 import type { SpeakScreen } from '../types';
 import { MicIcon, PhotoCard, SpeakerButton, text, type ExerciseProps } from './shared';
 
@@ -54,6 +54,12 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
     if (recording) setMine(URL.createObjectURL(recording));
     if (!alternatives.length) {
       setPhase('idle');
+      // Our meter heard sound but the recognizer got silence: the mic can't be shared on this device.
+      if (error === 'no-speech' && peak > 0.15 && !micExclusive()) {
+        setMicExclusive();
+        setMessage('Ajustei o microfone para o seu aparelho. Toque no microfone e fale de novo.');
+        return;
+      }
       setMessage(
         error === 'not-allowed' || error === 'service-not-allowed' ? 'O microfone está bloqueado. Libere-o no cadeado da barra de endereço.'
         : error === 'network' ? 'Sem conexão com o serviço de reconhecimento de voz (use Chrome ou Edge; o Brave não tem).'

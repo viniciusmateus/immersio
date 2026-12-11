@@ -15,6 +15,8 @@ type Rec = {
   onerror: ((e: any) => void) | null;
   onend: (() => void) | null;
   onaudiostart: (() => void) | null;
+  onsoundstart: (() => void) | null;
+  onsoundend: (() => void) | null;
 };
 
 const Ctor: (new () => Rec) | undefined = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -24,6 +26,16 @@ const MIC_KEY = 'immersio.mic';
 export type MicState = 'unknown' | 'granted' | 'off';
 export const micState = (): MicState => (localStorage.getItem(MIC_KEY) as MicState) || 'unknown';
 export const setMicState = (s: MicState) => localStorage.setItem(MIC_KEY, s);
+
+/**
+ * Phones (and some desktops) give the mic to one capture at a time: if we open our own stream for the
+ * level meter / recording, the recognizer gets silence. In "exclusive" mode only the recognizer uses the mic.
+ */
+const EXCLUSIVE_KEY = 'immersio.mic.exclusive';
+const isMobile = (): boolean =>
+  (navigator as any).userAgentData?.mobile ?? /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+export const micExclusive = (): boolean => localStorage.getItem(EXCLUSIVE_KEY) === '1' || isMobile();
+export const setMicExclusive = () => localStorage.setItem(EXCLUSIVE_KEY, '1');
 
 /** Ask for the mic once; remembers the answer. */
 export async function requestMic(): Promise<boolean> {
@@ -54,6 +66,7 @@ export interface Listening {
 }
 
 export function listen(lang: string, onLevel: (v: number) => void, onInterim: (t: string) => void): Listening {
+  const exclusive = micExclusive();
   const rec = new Ctor!();
   rec.lang = lang;
   rec.interimResults = true;
@@ -80,6 +93,7 @@ export function listen(lang: string, onLevel: (v: number) => void, onInterim: (t
         interim = Array.from(e.results as ArrayLike<any>).map((x) => x[0].transcript).join(' ').trim();
         onInterim(interim);
       }
+      if (exclusive) onLevel(0.35 + Math.random() * 0.45); // no meter: pulse with what the recognizer hears
     };
     rec.onerror = (e) => {
       error = e.error; // 'no-speech' | 'not-allowed' | 'network' | 'aborted' | 'audio-capture' ...
@@ -139,8 +153,13 @@ export function listen(lang: string, onLevel: (v: number) => void, onInterim: (t
     meterOpened = true;
     openMeter();
   };
-  rec.onaudiostart = once;
-  setTimeout(once, 800); // fallback if audiostart never fires
+  if (exclusive) {
+    rec.onsoundstart = () => onLevel(0.4);
+    rec.onsoundend = () => onLevel(0);
+  } else {
+    rec.onaudiostart = once;
+    setTimeout(once, 800); // fallback if audiostart never fires
+  }
 
   try {
     rec.start();
