@@ -102,3 +102,13 @@ test('study queue: redo first, then reprise, then new steps', async () => {
   const q = buildQueue(['a', 'b', 'c'], ['main', 'read'], info as never, now);
   assert.deepEqual(q.map((x) => `${x.kind}:${x.lessonId}:${x.mode}`), ['redo:a:main', 'redo:a:read', 'review:b:read', 'new:c:main', 'new:c:read']);
 });
+
+test('study queue grows with the goal and caps redo/reprise at a third', async () => {
+  const { buildQueue } = await import('../src/lib/study.ts');
+  const ids = Array.from({ length: 12 }, (_, i) => `l${i}`);
+  const info = () => ({ done: false });
+  assert.equal(buildQueue(ids, ['main', 'read'], info as never, 0, 3).length, 3);
+  assert.equal(buildQueue(ids, ['main', 'read'], info as never, 0, 16).length, 16);
+  const bad = () => ({ done: true, last: { pct: 10, at: 0 } });
+  assert.equal(buildQueue(ids, ['main'], bad as never, 0, 6).filter((x) => x.kind === 'redo').length, 2);
+});

@@ -7,14 +7,24 @@ export interface Settings {
   difficulty: Difficulty;
   /** After the native speaker finishes, start listening on its own (and again after a miss). */
   autoMic: boolean;
+  /** Lesson steps per day suggested on the Estudar screen. */
+  studyGoal: number;
 }
 
-const DEFAULTS: Settings = { difficulty: 'normal', autoMic: true };
+export const STUDY_GOALS = [
+  { steps: 3, label: 'Leve', hint: '3 passos · cerca de 30 min' },
+  { steps: 6, label: 'Normal', hint: '6 passos · cerca de 1 h' },
+  { steps: 10, label: 'Intenso', hint: '10 passos · cerca de 1h40' },
+  { steps: 16, label: 'Maratona', hint: '16 passos · cerca de 2h40' },
+];
+
+const DEFAULTS: Settings = { difficulty: 'normal', autoMic: true, studyGoal: 6 };
 
 function load(): Settings {
   try {
     const s = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(profileKey('settings')) || '{}') };
     if (!(s.difficulty in LEVELS)) s.difficulty = DEFAULTS.difficulty;
+    if (!STUDY_GOALS.some((g) => g.steps === s.studyGoal)) s.studyGoal = DEFAULTS.studyGoal;
     return s;
   } catch {
     return DEFAULTS;

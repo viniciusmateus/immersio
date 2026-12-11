@@ -74,3 +74,9 @@ export function resetProgress() {
   localStorage.removeItem(profileKey('progress'));
   localStorage.removeItem(profileKey(HISTORY));
 }
+
+/** Steps finished since midnight, across every lesson: progress toward the daily goal. */
+export function doneToday(): number {
+  const start = new Date().setHours(0, 0, 0, 0);
+  return Object.values(readHistory()).reduce((n, list) => n + list.filter((a) => a.at >= start).length, 0);
+}

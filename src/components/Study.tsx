@@ -1,70 +1,107 @@
-import { COURSE, imageUrl, coverId } from '../lib/course';
+import { useState } from 'react';
+import { COURSE, coverId, imageUrl } from '../lib/course';
 import { MODES } from '../lib/plan';
-import { attempts } from '../lib/progress';
-import { attemptsText } from '../lib/score';
 import type { Profile } from '../lib/profiles';
+import { attempts, doneToday } from '../lib/progress';
+import { attemptsText } from '../lib/score';
+import { useSettings } from '../lib/settings';
+import { availableModes, stepInfo } from '../lib/steps';
+import { buildQueue, type StudyItem } from '../lib/study';
+import type { LessonMode } from '../types';
 import BottomNav from './BottomNav';
 import Topbar from './Topbar';
-import { availableModes, stepInfo } from '../lib/steps';
-import { buildQueue } from '../lib/study';
-import type { LessonMode } from '../types';
 
-const LESSONS = COURSE.units.flatMap((u) => u.lessons.map((l) => ({ ...l, unit: u.title })));
-const KIND = { redo: 'Refazer', review: 'Reprise', new: 'Novo' } as const;
+const LESSONS = COURSE.units.flatMap((u) => u.lessons);
+const GROUPS: { kind: StudyItem['kind']; title: string; hint: string }[] = [
+  { kind: 'redo', title: 'Refazer', hint: 'Foram abaixo de 70% de acertos de primeira' },
+  { kind: 'review', title: 'Reprise', hint: 'Feitas há alguns dias: fixam melhor com uma revisão' },
+  { kind: 'new', title: 'Novo', hint: 'Próximos passos do curso' },
+];
 
 export default function Study({ open, profile, onSwitchProfile }: { open: (lessonId: string, mode: LessonMode) => void; profile: Profile; onSwitchProfile: () => void }) {
-  const info = stepInfo;
-  const queue = buildQueue(LESSONS.map((l) => l.id), availableModes(), info);
+  const { studyGoal } = useSettings();
+  const [extra, setExtra] = useState(0); // "keep going" after the goal is met
+  const done = doneToday();
+  const left = Math.max(0, studyGoal - done) + extra;
+  const queue = buildQueue(LESSONS.map((l) => l.id), availableModes(), stepInfo, Date.now(), Math.max(left, 0));
+  const [closed, setClosed] = useState<string[]>([]);
   const label = (m: LessonMode) => MODES.find((x) => x.id === m)!.label;
 
-  // Progress: for everything done more than once, first attempt vs latest.
   const repeated = LESSONS.flatMap((l) => MODES.map((m) => attempts(l.id, m.id))).filter((a) => a.length > 1);
   const avg = (f: (a: ReturnType<typeof attempts>) => number) => Math.round(repeated.reduce((n, a) => n + f(a), 0) / repeated.length);
-  const doneMain = LESSONS.filter((l) => info(l.id, 'main').done).length;
+  const doneMain = LESSONS.filter((l) => stepInfo(l.id, 'main').done).length;
+  const pct = Math.min(100, Math.round((done / studyGoal) * 100));
+  let n = 0;
 
   return (
     <>
-    <Topbar profile={profile} onSwitchProfile={onSwitchProfile} />
-    <div className="study">
-      <div className="study__head">
-        <div>
-          <small>Estudar</small>
-          <h1>Sua sessão de hoje</h1>
-          <p>Sugestões em ordem: o que precisa de reforço, uma reprise e os próximos passos. Você pode seguir a ordem ou escolher.</p>
-        </div>
-        {queue[0] && <button className="btn btn--primary" onClick={() => open(queue[0].lessonId, queue[0].mode)}>Começar</button>}
-      </div>
+      <Topbar profile={profile} onSwitchProfile={onSwitchProfile} />
+      <main className="lessons study" style={{ ['--unit' as string]: '#2f6f62' }}>
+        <div className="lessons__bar"><span><small>Estudar</small><b>Sessão de hoje</b></span></div>
 
-      {queue.length === 0 ? <p className="study__empty">Curso todo concluído. Parabéns!</p> : (
-        <ol className="study__list">
-          {queue.map((q, i) => {
-            const l = LESSONS.find((x) => x.id === q.lessonId)!;
-            const meta = q.kind === 'redo' ? `Acertou ${q.pct}% de primeira. Vale refazer antes de avançar.` : q.kind === 'review' ? `Feito há ${q.days} dias. Uma reprise rápida fixa melhor.` : 'Próximo passo do curso.';
-            return (
-              <li key={`${q.lessonId}:${q.mode}`} className={`study__item study__item--${q.kind}`}>
-                <img src={imageUrl(coverId(l))} alt="" />
-                <div>
-                  <b>{i + 1}. {l.title} · {label(q.mode)} <span className="tag">{KIND[q.kind]}</span></b>
-                  <small>{l.unit}</small>
-                  <span>{meta}</span>
-                </div>
-                <button className={`btn ${i === 0 ? 'btn--primary' : ''}`} onClick={() => open(q.lessonId, q.mode)}>{q.kind === 'redo' ? 'Refazer' : 'Abrir'}</button>
-              </li>
-            );
-          })}
-        </ol>
-      )}
+        <section className="lsn">
+          <div className="goal">
+            <div className="goal__row"><b>Meta de hoje</b><span>{done}/{studyGoal} passos</span></div>
+            <div className="bar"><div style={{ width: `${pct}%` }} /></div>
+            <small>{done >= studyGoal ? 'Meta concluída! Bom trabalho.' : 'Ajuste o tamanho da meta em Configurações (engrenagem).'}</small>
+          </div>
+        </section>
 
-      <div className="study__stats">
-        <div><b>{doneMain}<small>/{LESSONS.length}</small></b><span>lições principais concluídas</span></div>
-        <div>
-          <b>{repeated.length ? `${avg((a) => a[0].pct)}% → ${avg((a) => a[a.length - 1].pct)}%` : '—'}</b>
-          <span>{repeated.length ? `acertos de primeira: 1ª vez → última vez (${repeated.length} passos repetidos)` : 'repita um passo para ver sua evolução'}</span>
-        </div>
-      </div>
-      <p className="study__trend">{(() => { const t = repeated.map((a) => attemptsText(a)).slice(0, 3); return t.length ? `Exemplos: ${t.join('  ·  ')}` : ''; })()}</p>
+        {queue.length === 0 && (
+          <section className="lsn">
+            <div className="goal">
+              <p>{done >= studyGoal ? 'Você bateu a meta de hoje. Quer continuar mesmo assim?' : 'Curso todo concluído. Parabéns!'}</p>
+              {done >= studyGoal && <button className="btn btn--primary" onClick={() => setExtra(extra + studyGoal)}>Estudar mais {studyGoal} passos</button>}
+            </div>
+          </section>
+        )}
+
+        {GROUPS.map((g) => {
+          const items = queue.filter((q) => q.kind === g.kind);
+          if (!items.length) return null;
+          const isOpen = !closed.includes(g.kind);
+          return (
+            <section key={g.kind} className="lsn">
+              <button className={`lsn__head ${isOpen ? 'is-open' : ''}`} aria-expanded={isOpen} onClick={() => setClosed(isOpen ? [...closed, g.kind] : closed.filter((k) => k !== g.kind))}>
+                <span>{g.title} · {items.length}<small>{g.hint}</small></span>
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              <div className={`lsn__body ${isOpen ? 'is-open' : ''}`} inert={!isOpen}>
+                <ul className="mcards">
+                  {items.map((q, i) => {
+                    const l = LESSONS.find((x) => x.id === q.lessonId)!;
+                    const hist = attemptsText(attempts(q.lessonId, q.mode));
+                    const why = q.kind === 'redo' ? `Acertou ${q.pct}% de primeira${hist ? ` · ${hist}` : ''}` : q.kind === 'review' ? `Feito há ${q.days} dias` : `${MODES.find((m) => m.id === q.mode)!.hint} · ~10 min`;
+                    return (
+                      <li key={`${q.lessonId}:${q.mode}`} style={{ ['--i' as string]: i }}>
+                        <button className={`mcard ${++n === 1 ? 'is-next' : ''}`} onClick={() => open(q.lessonId, q.mode)}>
+                          <span className="mcard__icon mcard__icon--photo"><img src={imageUrl(coverId(l))} alt="" /></span>
+                          <span className="mcard__text">
+                            {n === 1 && <em>Comece por aqui</em>}
+                            <b>{l.title} · {label(q.mode)}</b>
+                            <small>{why}</small>
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </section>
+          );
+        })}
+
+        <section className="lsn">
+          <div className="goal goal--stats">
+            <div><b>{doneMain}<small>/{LESSONS.length}</small></b><span>lições principais concluídas</span></div>
+            <div>
+              <b>{repeated.length ? `${avg((a) => a[0].pct)}% → ${avg((a) => a[a.length - 1].pct)}%` : '—'}</b>
+              <span>{repeated.length ? `acertos de primeira, 1ª vez → última (${repeated.length} passos repetidos)` : 'repita um passo para ver sua evolução'}</span>
+            </div>
+          </div>
+        </section>
+      </main>
       <BottomNav active="study" />
-    </div>
     </>
   );
 }

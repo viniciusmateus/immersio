@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { resetProgress } from '../lib/progress';
 import { sfx } from '../lib/audio';
 import { LEVELS, type Difficulty } from '../lib/score';
-import { updateSettings, useSettings } from '../lib/settings';
+import { STUDY_GOALS, updateSettings, useSettings } from '../lib/settings';
 import { speechSupported } from '../lib/speech';
 
 export const GearIcon = () => (
@@ -77,6 +77,19 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
             />
             <span className="toggle__track" aria-hidden><span /></span>
           </label>
+        </section>
+
+        <section className="settings__group">
+          <h3>Meta de estudo por dia</h3>
+          <p className="settings__hint">Quantos passos de lição a aba Estudar sugere para você hoje.</p>
+          <div className="levels" role="radiogroup" aria-label="Meta de estudo por dia">
+            {STUDY_GOALS.map((g) => (
+              <button key={g.steps} role="radio" aria-checked={s.studyGoal === g.steps} className={`level ${s.studyGoal === g.steps ? 'is-on' : ''}`} onClick={() => updateSettings({ studyGoal: g.steps })}>
+                <b>{g.label}</b>
+                <small>{g.hint}</small>
+              </button>
+            ))}
+          </div>
         </section>
 
         <section className="settings__group">

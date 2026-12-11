@@ -337,36 +337,10 @@ kbd {
 
 .tag { display: inline-block; margin: 0 0 3px; padding: 2px 9px; border-radius: 99px; background: var(--brand); color: #fff; font-size: 12px; font-weight: 600; }
 
-.study { max-width: 860px; margin: 0 auto; padding: 16px clamp(16px, 4vw, 40px) 48px; box-sizing: border-box; }
-.study__head { margin: 8px 0 20px; }
-.study__head small { color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
-.study__head h1 { margin: 2px 0 6px; font-size: 30px; }
-.study__head p { margin: 0 0 14px; color: var(--ink-2); max-width: 52ch; }
-.study__list { list-style: none; margin: 0; padding: 0; background: var(--paper); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
-.study__item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 20px; border-top: 1px solid var(--line); }
-.study__item:first-child { border-top: 0; }
-.study__item img { width: 64px; height: 64px; object-fit: cover; border-radius: 14px; }
-.study__item b { display: block; font-size: 17px; overflow-wrap: anywhere; }
-.study__item small { display: block; color: var(--ink-3); }
-.study__item > div > span { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14px; }
-.study__item--redo .tag { background: #c2563c; }
-.study__item--review .tag { background: #3d8fb3; }
-.study__empty { padding: 28px; background: var(--paper); border-radius: 22px; text-align: center; }
-.study__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
-.study__stats > div { background: var(--paper); border-radius: 18px; padding: 16px 20px; box-shadow: var(--shadow); min-width: 0; }
-.study__stats b { display: block; font-size: 26px; }
-.study__stats b small { font-size: 15px; color: var(--ink-3); }
-.study__stats span { color: var(--ink-2); font-size: 14px; }
-.study__trend { color: var(--ink-3); font-size: 13px; overflow-wrap: anywhere; }
 @media (max-width: 640px) {
-  .study__item { grid-template-columns: 52px minmax(0, 1fr); }
-  .study__item img { width: 52px; height: 52px; }
-  .study__item .btn { grid-column: 1 / -1; }
-  .study__stats { grid-template-columns: 1fr; }
-}
+        }
 
-.home, .study, .page { padding-bottom: 92px; }
-.bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0, 0, 0, .06); padding-bottom: env(safe-area-inset-bottom); }
+.home, .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0, 0, 0, .06); padding-bottom: env(safe-area-inset-bottom); }
 .bnav a { display: grid; justify-items: center; gap: 2px; padding: 10px 0 9px; color: var(--ink-3); text-decoration: none; font-size: 12px; font-weight: 600; }
 .bnav a.is-active { color: var(--brand); }
 .bnav a.is-active svg { background: var(--accent); border-radius: 12px; padding: 4px 14px; box-sizing: content-box; width: 24px; }
@@ -439,3 +413,17 @@ kbd {
 .reset p { margin: 0 0 10px; color: var(--ink); font-size: 14px; }
 .reset > div { display: flex; gap: 8px; }
 .reset .btn { padding: 8px 14px; font-size: 14px; }
+
+.study.lessons { padding-bottom: 92px; }
+.goal { margin: 16px clamp(16px, 4vw, 40px) 0; padding: 16px 18px; border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: 0 2px 6px rgba(0, 0, 0, .18); display: grid; gap: 8px; }
+.goal p { margin: 0; }
+.goal__row { display: flex; justify-content: space-between; align-items: baseline; }
+.goal__row b { font-size: 18px; }
+.goal small { color: var(--ink-3); }
+.goal--stats { grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 8px; }
+.goal--stats b { display: block; font-size: 24px; }
+.goal--stats b small { font-size: 14px; }
+.goal--stats span { color: var(--ink-2); font-size: 13px; }
+.mcard__icon--photo { padding: 0; overflow: hidden; background: none; }
+.mcard__icon--photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 480px) { .goal--stats { grid-template-columns: 1fr; } }
