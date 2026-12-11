@@ -14,6 +14,7 @@ type Rec = {
   onresult: ((e: any) => void) | null;
   onerror: ((e: any) => void) | null;
   onend: (() => void) | null;
+  onaudiostart: (() => void) | null;
 };
 
 const Ctor: (new () => Rec) | undefined = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -37,9 +38,17 @@ export async function requestMic(): Promise<boolean> {
   }
 }
 
+export interface ListenResult {
+  alternatives: string[];
+  recording: Blob | null;
+  error?: string;
+  /** Loudest mic level seen (0–1): sound reached the meter even if the recognizer heard nothing. */
+  peak: number;
+}
+
 export interface Listening {
   /** Resolves with the recognizer's alternatives (best first) and a blob of what was said. */
-  result: Promise<{ alternatives: string[]; recording: Blob | null; error?: string }>;
+  result: Promise<ListenResult>;
   stop(): void;
   cancel(): void;
 }
@@ -57,20 +66,24 @@ export function listen(lang: string, onLevel: (v: number) => void, onInterim: (t
   let recorder: MediaRecorder | null = null;
   const chunks: Blob[] = [];
   let cancelled = false;
+  let peak = 0;
 
-  const result = new Promise<{ alternatives: string[]; recording: Blob | null; error?: string }>((resolve) => {
+  const result = new Promise<ListenResult>((resolve) => {
     let alternatives: string[] = [];
+    let interim = '';
     let error: string | undefined;
     rec.onresult = (e) => {
       const r = e.results[e.results.length - 1];
       if (r.isFinal) {
-        alternatives = Array.from(r as ArrayLike<{ transcript: string }>).map((a) => a.transcript.trim());
+        alternatives = Array.from(r as ArrayLike<{ transcript: string }>).map((a) => a.transcript.trim()).filter(Boolean);
       } else {
-        onInterim(Array.from(e.results as ArrayLike<any>).map((x) => x[0].transcript).join(' '));
+        interim = Array.from(e.results as ArrayLike<any>).map((x) => x[0].transcript).join(' ').trim();
+        onInterim(interim);
       }
     };
     rec.onerror = (e) => {
-      error = e.error; // 'no-speech' | 'not-allowed' | 'network' | 'aborted' ...
+      error = e.error; // 'no-speech' | 'not-allowed' | 'network' | 'aborted' | 'audio-capture' ...
+      console.warn('[immersio] speech recognition error:', e.error, e.message ?? '');
     };
     rec.onend = () => {
       cancelAnimationFrame(raf);
@@ -78,7 +91,9 @@ export function listen(lang: string, onLevel: (v: number) => void, onInterim: (t
         stream?.getTracks().forEach((t) => t.stop());
         ctx?.close();
         onLevel(0);
-        resolve({ alternatives: cancelled ? [] : alternatives, recording: chunks.length ? new Blob(chunks, { type: recorder?.mimeType }) : null, error });
+        // Stopped before Chrome finalized the phrase: grade what it had heard so far.
+        const heard = alternatives.length ? alternatives : interim ? [interim] : [];
+        resolve({ alternatives: cancelled ? [] : heard, recording: chunks.length ? new Blob(chunks, { type: recorder?.mimeType }) : null, error: heard.length ? undefined : error, peak });
       };
       if (recorder && recorder.state !== 'inactive') {
         recorder.onstop = finish;
@@ -87,8 +102,9 @@ export function listen(lang: string, onLevel: (v: number) => void, onInterim: (t
     };
   });
 
-  navigator.mediaDevices
-    .getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+  // Open the meter/recorder only once the recognizer has the mic, so they never race for the device.
+  const openMeter = () => navigator.mediaDevices
+    .getUserMedia({ audio: true })
     .then((s) => {
       if (cancelled) return s.getTracks().forEach((t) => t.stop());
       stream = s;
@@ -101,7 +117,9 @@ export function listen(lang: string, onLevel: (v: number) => void, onInterim: (t
         an.getByteTimeDomainData(buf);
         let sum = 0;
         for (const v of buf) sum += ((v - 128) / 128) ** 2;
-        onLevel(Math.min(1, Math.sqrt(sum / buf.length) * 4));
+        const v = Math.min(1, Math.sqrt(sum / buf.length) * 4);
+        if (v > peak) peak = v;
+        onLevel(v);
         raf = requestAnimationFrame(tick);
       };
       tick();
@@ -115,7 +133,20 @@ export function listen(lang: string, onLevel: (v: number) => void, onInterim: (t
     })
     .catch(() => {});
 
-  rec.start();
+  let meterOpened = false;
+  const once = () => {
+    if (meterOpened || cancelled) return;
+    meterOpened = true;
+    openMeter();
+  };
+  rec.onaudiostart = once;
+  setTimeout(once, 800); // fallback if audiostart never fires
+
+  try {
+    rec.start();
+  } catch (e) {
+    console.warn('[immersio] could not start recognition', e);
+  }
   return {
     result,
     stop: () => rec.stop(),

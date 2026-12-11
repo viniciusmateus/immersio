@@ -49,14 +49,17 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
     setPhase('listening');
     const s = listen(COURSE.locale, setLevel, setInterim);
     session.current = s;
-    const { alternatives, recording, error } = await s.result;
+    const { alternatives, recording, error, peak } = await s.result;
     session.current = null;
     if (recording) setMine(URL.createObjectURL(recording));
     if (!alternatives.length) {
       setPhase('idle');
       setMessage(
-        error === 'not-allowed' ? 'O microfone está bloqueado. Libere-o no cadeado da barra de endereço.'
-        : error === 'network' ? 'Sem conexão com o reconhecimento de voz.'
+        error === 'not-allowed' || error === 'service-not-allowed' ? 'O microfone está bloqueado. Libere-o no cadeado da barra de endereço.'
+        : error === 'network' ? 'Sem conexão com o serviço de reconhecimento de voz (use Chrome ou Edge; o Brave não tem).'
+        : error === 'audio-capture' ? 'Não consegui acessar o microfone. Verifique se outro app está usando.'
+        : error === 'aborted' ? 'O reconhecimento foi interrompido. Toque no microfone e tente de novo.'
+        : peak > 0.15 ? 'Captei som, mas o reconhecimento não entendeu. Confira se o microfone padrão do sistema/navegador é o mesmo que você está usando, fale perto e devagar.'
         : 'Não ouvi nada. Toque no microfone e fale a frase.',
       );
       return;
