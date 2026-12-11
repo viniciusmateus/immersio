@@ -9,6 +9,12 @@ import { micState, requestMic, setMicState, speechSupported } from '../lib/speec
 import type { LessonMode, ScreenResult } from '../types';
 import SettingsPanel, { GearIcon } from './SettingsPanel';
 
+/** Saved run to resume; a finished run starts over (opening "Refazer"/"Revisar" must not land on a full run). */
+function resume(key: string, length: number) {
+  const run = loadRun(key, length);
+  return run && !run.results.every(Boolean) ? run : null;
+}
+
 export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: string; mode: LessonMode; onExit: () => void }) {
   const found = findLesson(lessonId)!;
   const { lesson } = found;
@@ -22,7 +28,7 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
   }, [lesson, mode, speech]);
   const key = runKey(lesson.id, mode) + (speech ? '' : ':nomic');
 
-  const [results, setResults] = useState<(ScreenResult | null)[]>(() => loadRun(key, plan.length)?.results ?? Array(plan.length).fill(null));
+  const [results, setResults] = useState<(ScreenResult | null)[]>(() => resume(key, plan.length)?.results ?? Array(plan.length).fill(null));
   const [index, setIndex] = useState(() => Math.max(0, results.findIndex((r) => !r)));
   const [paused, setPaused] = useState(false);
   const [showText, setShowText] = useState(true);
@@ -30,11 +36,11 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
   const [nonce, setNonce] = useState(0); // remounts a screen when revisited
   // The learner confirms before moving on: a finished screen waits here for "Continuar".
   const [pending, setPending] = useState<ScreenResult | null>(null);
-  const ms = useRef(loadRun(key, plan.length)?.ms ?? 0);
+  const ms = useRef(resume(key, plan.length)?.ms ?? 0);
   const lastTick = useRef(Date.now());
 
   useEffect(() => {
-    const r = loadRun(key, plan.length)?.results ?? Array(plan.length).fill(null);
+    const r = resume(key, plan.length)?.results ?? Array(plan.length).fill(null);
     setResults(r);
     setIndex(Math.max(0, r.findIndex((x) => !x)));
   }, [key, plan.length]);
