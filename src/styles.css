@@ -340,7 +340,8 @@ kbd {
 @media (max-width: 640px) {
         }
 
-.home, .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0, 0, 0, .06); padding-bottom: env(safe-area-inset-bottom); }
+.home { padding-bottom: 92px; }
+.bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0, 0, 0, .06); padding-bottom: env(safe-area-inset-bottom); }
 .bnav a { display: grid; justify-items: center; gap: 2px; padding: 10px 0 9px; color: var(--ink-3); text-decoration: none; font-size: 12px; font-weight: 600; }
 .bnav a.is-active { color: var(--brand); }
 .bnav a.is-active svg { background: var(--accent); border-radius: 12px; padding: 4px 14px; box-sizing: content-box; width: 24px; }
