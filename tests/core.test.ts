@@ -93,3 +93,12 @@ test('attemptsText shows the last three results and the time change', () => {
   assert.equal(attemptsText([{ pct: 60, ms: 300000 }, { pct: 85, ms: 120000 }]), '60% → 85% · 3 min mais rápido');
   assert.equal(attemptsText([]), '');
 });
+
+test('study queue: redo first, then reprise, then new steps', async () => {
+  const { buildQueue } = await import('../src/lib/study.ts');
+  const now = 10 * 86400000;
+  const info = (l: string, m: string) =>
+    l === 'a' ? { done: true, last: { pct: 50, at: now } } : l === 'b' ? { done: true, last: { pct: 95, at: now - 5 * 86400000 } } : { done: false };
+  const q = buildQueue(['a', 'b', 'c'], ['main', 'read'], info as never, now);
+  assert.deepEqual(q.map((x) => `${x.kind}:${x.lessonId}:${x.mode}`), ['redo:a:main', 'redo:a:read', 'review:b:read', 'new:c:main', 'new:c:read']);
+});

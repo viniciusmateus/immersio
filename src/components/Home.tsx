@@ -7,6 +7,7 @@ import { attemptsText } from '../lib/score';
 import { micState, speechSupported } from '../lib/speech';
 import type { LessonMode, Unit } from '../types';
 import { Avatar } from './Profiles';
+import Study from './Study';
 import SettingsPanel, { GearIcon } from './SettingsPanel';
 
 const ICONS: Record<LessonMode, React.ReactElement> = {
@@ -51,9 +52,12 @@ function trailStep(lessonId: string): { id: LessonMode; redo: boolean } | null {
 }
 
 const SEL = 'immersio.ui.unit';
+const VIEW = 'immersio.ui.view';
 
 export default function Home({ profile, open, onSwitchProfile }: { profile: Profile; open: (lessonId: string, mode: LessonMode) => void; onSwitchProfile: () => void }) {
   const next = nextLesson();
+  const [view, setView] = useState<'course' | 'study'>(() => (sessionStorage.getItem(VIEW) === 'study' ? 'study' : 'course'));
+  const pickView = (v: 'course' | 'study') => (sessionStorage.setItem(VIEW, v), setView(v));
   const [ui, setUi] = useState(() => {
     const saved = Number(sessionStorage.getItem(SEL));
     return Number.isInteger(saved) && saved >= 0 && saved < COURSE.units.length && sessionStorage.getItem(SEL) !== null ? saved : next.ui;
@@ -82,6 +86,10 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
     <div className="home">
       <header className="topbar">
         <div className="brand"><span className="brand__mark" />Immersio</div>
+        <nav className="topbar__tabs" aria-label="Seções">
+          <button className={view === 'course' ? 'is-active' : ''} onClick={() => pickView('course')}>Curso</button>
+          <button className={view === 'study' ? 'is-active' : ''} onClick={() => pickView('study')}>Estudar</button>
+        </nav>
         <div className="topbar__right">
           <div className="topbar__lang">{COURSE.name}</div>
           <button className="icon-btn" title="Configurações" aria-label="Configurações" onClick={() => setSettingsOpen(true)}><GearIcon /></button>
@@ -89,6 +97,13 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
         </div>
       </header>
 
+      {view === 'study' ? (
+        <Study
+          open={open}
+          modes={MODES.filter((m) => !(m.needsMic && !speechSupported)).map((m) => m.id)}
+          info={(id, m) => { const list = attempts(id, m); return { done: lessonSummary(id, m).done, last: list[list.length - 1] }; }}
+        />
+      ) : (
       <div className="home__body">
         <nav className="units" aria-label="Unidades do curso">
           <button className="continue" onClick={() => open(nextL.id, 'main')}>
@@ -169,6 +184,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
           </footer>
         </section>
       </div>
+      )}
       {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} />}
     </div>
   );

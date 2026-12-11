@@ -401,3 +401,30 @@ kbd {
 .trail-hint { margin: 0; padding: 12px 24px; background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
 .mode.is-next { background: color-mix(in srgb, var(--brand) 7%, var(--paper)); box-shadow: inset 4px 0 0 var(--brand); }
 .tag { margin-left: 10px; padding: 2px 9px; border-radius: 99px; background: var(--brand); color: #fff; font-size: 12px; font-weight: 600; vertical-align: 2px; }
+
+.topbar__tabs { display: flex; gap: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+.topbar__tabs button { border: 0; background: none; padding: 7px 18px; border-radius: 999px; font: inherit; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.topbar__tabs button.is-active { background: var(--brand); color: #fff; }
+.study { max-width: 860px; margin: 0 auto; padding: 8px clamp(16px, 4vw, 40px) 48px; }
+.study__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 20px; }
+.study__head small { color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.study__head h1 { margin: 2px 0 6px; font-size: 30px; }
+.study__head p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+.study__list { list-style: none; margin: 0; padding: 0; background: var(--paper); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
+.study__item { display: grid; grid-template-columns: 64px 1fr auto auto; gap: 16px; align-items: center; padding: 14px 20px; border-top: 1px solid var(--line); }
+.study__item:first-child { border-top: 0; }
+.study__item img { width: 64px; height: 64px; object-fit: cover; border-radius: 14px; }
+.study__item b { display: block; font-size: 17px; }
+.study__item small { display: block; color: var(--ink-3); }
+.study__item > div > span { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14px; }
+.study__item--redo .tag { background: #c2563c; }
+.study__item--review .tag { background: #3d8fb3; }
+.study__item .tag { margin: 0; }
+.study__empty { padding: 28px; background: var(--paper); border-radius: 22px; text-align: center; }
+.study__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.study__stats > div { background: var(--paper); border-radius: 18px; padding: 16px 20px; box-shadow: var(--shadow); }
+.study__stats b { display: block; font-size: 26px; }
+.study__stats b small { font-size: 15px; color: var(--ink-3); }
+.study__stats span { color: var(--ink-2); font-size: 14px; }
+.study__trend { color: var(--ink-3); font-size: 13px; }
+@media (max-width: 640px) { .study__item { grid-template-columns: 52px 1fr auto; } .study__item .tag { display: none; } .study__head { flex-direction: column; align-items: stretch; } .topbar__tabs button { padding: 7px 12px; } }
