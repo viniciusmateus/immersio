@@ -1,0 +1,46 @@
+export interface Concept {
+  id: string;
+  text: string; // target-language phrase
+  pt: string; // translation (only shown on demand)
+  query?: string; // image search term (build scripts only)
+  voice?: string;
+}
+
+export interface Lesson {
+  id: string;
+  title: string;
+  concepts: Concept[];
+}
+
+export interface Unit {
+  id: string;
+  title: string;
+  color: string;
+  lessons: Lesson[];
+}
+
+export interface Course {
+  language: string;
+  locale: string; // BCP-47, used by speech recognition
+  name: string;
+  units: Unit[];
+}
+
+/* ---------- Screens: one per step of a lesson. Add a new kind here + in exercises/registry.ts ---------- */
+
+/** Pictures with captions; the learner just listens (and may repeat). */
+export interface IntroScreen { kind: 'intro'; items: string[] }
+/** Hear (and maybe read) a phrase, click the matching picture. */
+export interface PickImageScreen { kind: 'pick-image'; target: string; options: string[]; hideText?: boolean }
+/** See one picture, click the matching phrase. */
+export interface PickTextScreen { kind: 'pick-text'; target: string; options: string[] }
+/** See a picture + phrase, say it out loud. */
+export interface SpeakScreen { kind: 'speak'; target: string }
+
+export type Screen = IntroScreen | PickImageScreen | PickTextScreen | SpeakScreen;
+export type ScreenKind = Screen['kind'];
+
+/** Result of one screen: null = not done yet. Intro screens are always "correct". */
+export interface ScreenResult { correct: number; wrong: number; skipped?: boolean }
+
+export type LessonMode = 'main' | 'listen' | 'speak' | 'read';

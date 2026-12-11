@@ -1,0 +1,188 @@
+{
+ "ragazzo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Happy_Young_Smiling_Teenage_Boy.jpg",
+  "creator": "ProperAndPolite",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "ragazza": {
+  "page": "https://commons.wikimedia.org/wiki/File:Lao_little_girl_smiling_on_the_island_of_Don_Som.jpg",
+  "creator": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "uomo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Outdoors-man-portrait_(cropped).jpg",
+  "creator": "Abhi Puthenpurackal",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "donna": {
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_smiling_on_dead_wood_in_Bois_de_Roly,_Belgium_(DSC04730).jpg",
+  "creator": "Trougnouf (Benoit Brummer)",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "ragazzo-corre": {
+  "page": "https://commons.wikimedia.org/wiki/File:Running_boy_in_joyous_mood_2.jpg",
+  "creator": "Sasin Tipchai",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "ragazza-legge": {
+  "page": "https://commons.wikimedia.org/wiki/File:Girl_reading_a_book_(15072194361).jpg",
+  "creator": "Personal Creations",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "uomo-beve": {
+  "page": "https://commons.wikimedia.org/wiki/File:Groom_drinking_from_bottle_during_Chinese_wedding_door_game.jpg",
+  "creator": "elfgoh",
+  "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
+ "donna-mangia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Elderly_woman_with_curly_blonde_hair_smiling_while_eating_a_donut_with_pink_frosting.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "donna-corre": {
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_jogging_in_the_park_during_daytime_with_trees_in_the_background.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "uomo-legge": {
+  "page": "https://commons.wikimedia.org/wiki/File:Old_man_reading_newspaper_early_in_the_morning_at_Basantapur-IMG_6800_(cropped).png",
+  "creator": "Phlsph7",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "mela": {
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+  "creator": "Abhijit Tembhekar from Mumbai, India",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "pane": {
+  "page": "https://commons.wikimedia.org/wiki/File:Breads_of_Moskovskaya_Oblast._img_008.jpg",
+  "creator": "Dmitry Makeev",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "acqua": {
+  "page": "https://commons.wikimedia.org/wiki/File:Fasting_4-Fasting-a-glass-of-water-on-an-empty-plate.jpg",
+  "creator": "Dr Jean Fortunet",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "latte": {
+  "page": "https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_and_milk.jpg",
+  "creator": "Mw570",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "uovo": {
+  "page": "https://commons.wikimedia.org/wiki/File:6-Pack-Chicken-Eggs.jpg",
+  "creator": "Evan-Amos",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "formaggio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cheese.jpg",
+  "creator": "Renee Comet (Photographer)",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "ragazza-mela": {
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_eating_an_apple.jpg",
+  "creator": "Alex",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "uomo-pane": {
+  "page": "https://commons.wikimedia.org/wiki/File:Man_eating_bacon_roll_Sclater_Street_Yard_Brick_Lane_Market_Tower_Hamlets_London_England.jpg",
+  "creator": "Acabashi",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "gatto": {
+  "page": "https://commons.wikimedia.org/wiki/File:20231125_housecat_south_meadows_PD100306.jpg",
+  "creator": "Paul Danese",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "cane": {
+  "page": "https://commons.wikimedia.org/wiki/File:20110425_German_Shepherd_Dog_8505.jpg",
+  "creator": "Jakub Hałun",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "cavallo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Domestic_horse_at_Suryachaur_and_the_mountains_in_the_back1.jpg",
+  "creator": "Shadow Ayush",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "uccello": {
+  "page": "https://commons.wikimedia.org/wiki/File:Common_kingfisher_on_a_branch_01.jpg",
+  "creator": "Alexis LOURS",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "macchina-rossa": {
+  "page": "https://commons.wikimedia.org/wiki/File:VW_Golf_R_Oettinger,_Berlin_(1X7A3947).jpg",
+  "creator": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "fiore-giallo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Yellow_flower_with_critters.jpg",
+  "creator": "Alvesgaspar",
+  "license": "CC BY 2.5",
+  "source": "wikimedia"
+ },
+ "mela-verde": {
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%88%D0%B0%D0%B1%D0%BE%D0%BB%D0%BA%D0%B0_%D0%B2%D0%BE_%D0%9F%D1%80%D0%B5%D1%81%D0%BF%D0%B0.jpg",
+  "creator": "Kiril Simeonovski",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "porta-blu": {
+  "page": "https://commons.wikimedia.org/wiki/File:Dorfkirche_Sanitz_(main_door),_2025-04-20.jpg",
+  "creator": "Radomianin",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "ciao": {
+  "page": "https://commons.wikimedia.org/wiki/File:An_African_child_without_a_school_uniform_is_an_endangered_child.jpg",
+  "creator": "The humanitarianJ",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "buongiorno": {
+  "page": "https://commons.wikimedia.org/wiki/File:Have_a_cup_of_Sunrise_(23092262593).jpg",
+  "creator": "Chad Sparkes from Kissimmee,Florida, United States",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "buonanotte": {
+  "page": "https://commons.wikimedia.org/wiki/File:Newborn_infant,_Newborn_baby_girl,_Moscow,_Russia.jpg",
+  "creator": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "grazie": {
+  "page": "https://commons.wikimedia.org/wiki/File:Florist_delivers_a_floral_gift.jpg",
+  "creator": "direct2Florist",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "piacere": {
+  "page": "https://commons.wikimedia.org/wiki/File:US_Army_Corps_of_Engineers_West_Shore_Lake_Pontchartrain_meeting_S_John_the_Baptist_Parish_Louisiana_15_November_2023_-_1.jpg",
+  "creator": "Team New Orleans, US Army Corps of Engineers",
+  "license": "Public domain",
+  "source": "wikimedia"
+ }
+}

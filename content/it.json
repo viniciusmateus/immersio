@@ -1,0 +1,230 @@
+{
+  "language": "it",
+  "locale": "it-IT",
+  "name": "Italiano",
+  "voices": [
+    "it-IT-ElsaNeural",
+    "it-IT-DiegoNeural",
+    "it-IT-IsabellaNeural",
+    "it-IT-GiuseppeMultilingualNeural"
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "title": "Primeiros passos",
+      "color": "#E9B949",
+      "lessons": [
+        {
+          "id": "u1l1",
+          "title": "Pessoas e ações",
+          "concepts": [
+            {
+              "id": "ragazzo",
+              "text": "un ragazzo",
+              "pt": "um menino",
+              "query": "boy portrait smiling"
+            },
+            {
+              "id": "ragazza",
+              "text": "una ragazza",
+              "pt": "uma menina",
+              "query": "girl portrait smiling"
+            },
+            {
+              "id": "uomo",
+              "text": "un uomo",
+              "pt": "um homem",
+              "query": "man portrait outdoors"
+            },
+            {
+              "id": "donna",
+              "text": "una donna",
+              "pt": "uma mulher",
+              "query": "\"portrait of a woman\" smiling photograph"
+            },
+            {
+              "id": "ragazzo-corre",
+              "text": "Il ragazzo corre.",
+              "pt": "O menino corre.",
+              "query": "boy running"
+            },
+            {
+              "id": "ragazza-legge",
+              "text": "La ragazza legge.",
+              "pt": "A menina lê.",
+              "query": "girl reading book"
+            },
+            {
+              "id": "uomo-beve",
+              "text": "L'uomo beve.",
+              "pt": "O homem bebe.",
+              "query": "man drinking from bottle"
+            },
+            {
+              "id": "donna-mangia",
+              "text": "La donna mangia.",
+              "pt": "A mulher come.",
+              "query": "woman eating"
+            },
+            {
+              "id": "donna-corre",
+              "text": "La donna corre.",
+              "pt": "A mulher corre.",
+              "query": "woman jogging"
+            },
+            {
+              "id": "uomo-legge",
+              "text": "L'uomo legge.",
+              "pt": "O homem lê.",
+              "query": "man reading newspaper"
+            }
+          ]
+        },
+        {
+          "id": "u1l2",
+          "title": "Comida e bebida",
+          "concepts": [
+            {
+              "id": "mela",
+              "text": "una mela",
+              "pt": "uma maçã",
+              "query": "\"red apple\" fruit"
+            },
+            {
+              "id": "pane",
+              "text": "il pane",
+              "pt": "o pão",
+              "query": "bread loaf"
+            },
+            {
+              "id": "acqua",
+              "text": "l'acqua",
+              "pt": "a água",
+              "query": "\"glass of water\""
+            },
+            {
+              "id": "latte",
+              "text": "il latte",
+              "pt": "o leite",
+              "query": "\"glass of milk\""
+            },
+            {
+              "id": "uovo",
+              "text": "un uovo",
+              "pt": "um ovo",
+              "query": "egg food white background"
+            },
+            {
+              "id": "formaggio",
+              "text": "il formaggio",
+              "pt": "o queijo",
+              "query": "cheese wedge food"
+            },
+            {
+              "id": "ragazza-mela",
+              "text": "La ragazza mangia una mela.",
+              "pt": "A menina come uma maçã.",
+              "query": "\"eating an apple\" girl"
+            },
+            {
+              "id": "uomo-pane",
+              "text": "L'uomo mangia il pane.",
+              "pt": "O homem come o pão.",
+              "query": "\"man eating\" sandwich"
+            }
+          ]
+        },
+        {
+          "id": "u1l3",
+          "title": "Animais e cores",
+          "concepts": [
+            {
+              "id": "gatto",
+              "text": "un gatto",
+              "pt": "um gato",
+              "query": "cat"
+            },
+            {
+              "id": "cane",
+              "text": "un cane",
+              "pt": "um cachorro",
+              "query": "dog"
+            },
+            {
+              "id": "cavallo",
+              "text": "un cavallo",
+              "pt": "um cavalo",
+              "query": "horse"
+            },
+            {
+              "id": "uccello",
+              "text": "un uccello",
+              "pt": "um pássaro",
+              "query": "bird on branch"
+            },
+            {
+              "id": "macchina-rossa",
+              "text": "una macchina rossa",
+              "pt": "um carro vermelho",
+              "query": "red car"
+            },
+            {
+              "id": "fiore-giallo",
+              "text": "un fiore giallo",
+              "pt": "uma flor amarela",
+              "query": "yellow flower"
+            },
+            {
+              "id": "mela-verde",
+              "text": "una mela verde",
+              "pt": "uma maçã verde",
+              "query": "green apple"
+            },
+            {
+              "id": "porta-blu",
+              "text": "una porta blu",
+              "pt": "uma porta azul",
+              "query": "blue door"
+            }
+          ]
+        },
+        {
+          "id": "u1l4",
+          "title": "Cumprimentos",
+          "concepts": [
+            {
+              "id": "ciao",
+              "text": "Ciao!",
+              "pt": "Oi! / Tchau!",
+              "query": "child waving hand"
+            },
+            {
+              "id": "buongiorno",
+              "text": "Buongiorno!",
+              "pt": "Bom dia!",
+              "query": "sunrise morning coffee"
+            },
+            {
+              "id": "buonanotte",
+              "text": "Buonanotte!",
+              "pt": "Boa noite! (ao dormir)",
+              "query": "baby sleeping"
+            },
+            {
+              "id": "grazie",
+              "text": "Grazie!",
+              "pt": "Obrigado!",
+              "query": "woman receiving flowers"
+            },
+            {
+              "id": "piacere",
+              "text": "Piacere!",
+              "pt": "Prazer!",
+              "query": "handshake meeting smiling"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

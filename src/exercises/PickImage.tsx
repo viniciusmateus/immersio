@@ -1,0 +1,57 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { say, sfx } from '../lib/audio';
+import type { PickImageScreen } from '../types';
+import { PhotoCard, SpeakerButton, text, useNumberKeys, type ExerciseProps, type Mark } from './shared';
+
+/** Hear the phrase, click its picture. A wrong click is marked and counts, but the learner keeps trying. */
+export default function PickImage({ screen, showText, paused, onDone }: ExerciseProps<PickImageScreen>) {
+  const [marks, setMarks] = useState<Record<string, Mark>>({});
+  const [solved, setSolved] = useState(false);
+  const wrong = useRef(0);
+
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => say(screen.target), 350);
+    return () => clearTimeout(t);
+  }, [screen, paused]);
+
+  const pick = useCallback(
+    (i: number) => {
+      const id = screen.options[i];
+      if (solved || marks[id]) return;
+      if (id === screen.target) {
+        sfx.right();
+        setSolved(true);
+        setMarks((m) => {
+          const all: Record<string, Mark> = {};
+          screen.options.forEach((o) => (all[o] = o === id ? 'right' : m[o] ? 'wrong' : 'dim'));
+          return all;
+        });
+        say(id);
+        setTimeout(() => onDone({ correct: 1, wrong: wrong.current }), 1300);
+      } else {
+        sfx.wrong();
+        wrong.current++;
+        setMarks((m) => ({ ...m, [id]: 'wrong' }));
+      }
+    },
+    [screen, solved, marks, onDone],
+  );
+  useNumberKeys(screen.options.length, pick, !paused);
+
+  const hide = screen.hideText || !showText;
+  return (
+    <div className="stage">
+      <div className="prompt-bar">
+        <SpeakerButton id={screen.target} />
+        <span className={`prompt-bar__text ${hide && !solved ? 'is-hidden' : ''}`}>{hide && !solved ? 'Escute e escolha' : text(screen.target)}</span>
+        <SpeakerButton id={screen.target} slow />
+      </div>
+      <div className={`grid grid--${screen.options.length}`}>
+        {screen.options.map((id, i) => (
+          <PhotoCard key={id} id={id} index={i} mark={marks[id]} onClick={() => pick(i)} caption={null} />
+        ))}
+      </div>
+    </div>
+  );
+}

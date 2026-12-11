@@ -1,0 +1,48 @@
+import { useCallback, useRef, useState } from 'react';
+import { say, sfx } from '../lib/audio';
+import type { PickTextScreen } from '../types';
+import { PhotoCard, text, useNumberKeys, type ExerciseProps } from './shared';
+
+/** One picture, four phrases: choose the one that describes it. */
+export default function PickText({ screen, paused, onDone }: ExerciseProps<PickTextScreen>) {
+  const [wrongIds, setWrongIds] = useState<string[]>([]);
+  const [solved, setSolved] = useState(false);
+  const wrong = useRef(0);
+
+  const pick = useCallback(
+    (i: number) => {
+      const id = screen.options[i];
+      if (solved || wrongIds.includes(id)) return;
+      if (id === screen.target) {
+        sfx.right();
+        setSolved(true);
+        say(id);
+        setTimeout(() => onDone({ correct: 1, wrong: wrong.current }), 1400);
+      } else {
+        sfx.wrong();
+        wrong.current++;
+        setWrongIds((w) => [...w, id]);
+      }
+    },
+    [screen, solved, wrongIds, onDone],
+  );
+  useNumberKeys(screen.options.length, pick, !paused);
+
+  return (
+    <div className="stage stage--split">
+      <PhotoCard id={screen.target} big caption={null} mark={solved ? 'right' : null} />
+      <div className="choices">
+        <p className="stage__prompt">Qual frase descreve a imagem?</p>
+        {screen.options.map((id, i) => {
+          const state = solved && id === screen.target ? 'right' : wrongIds.includes(id) ? 'wrong' : solved ? 'dim' : '';
+          return (
+            <button key={id} className={`choice ${state && `choice--${state}`}`} onClick={() => pick(i)}>
+              <kbd>{i + 1}</kbd>
+              <span>{text(id)}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
