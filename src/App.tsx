@@ -1,25 +1,48 @@
 import { useEffect, useState } from 'react';
 import Home from './components/Home';
 import LessonPlayer from './components/LessonPlayer';
+import Profiles from './components/Profiles';
+import { currentProfile, switchProfile, type Profile } from './lib/profiles';
+import { reloadSettings } from './lib/settings';
 import type { LessonMode } from './types';
 
 /** Hash routes: #/  and  #/lesson/<lessonId>/<mode> */
 function parse(): { lessonId: string; mode: LessonMode } | null {
-  const m = location.hash.match(/^#\/lesson\/([^/]+)\/(main|listen|read|speak)$/);
+  const m = location.hash.match(/^#\/lesson\/([^/]+)\/(main|listen|read|write|speak)$/);
   return m ? { lessonId: m[1], mode: m[2] as LessonMode } : null;
 }
 
 export default function App() {
   const [route, setRoute] = useState(parse);
+  const [profile, setProfile] = useState<Profile | null>(currentProfile);
   useEffect(() => {
     const h = () => setRoute(parse());
     addEventListener('hashchange', h);
     return () => removeEventListener('hashchange', h);
   }, []);
 
+  if (!profile) {
+    return (
+      <Profiles
+        onEnter={(p) => {
+          reloadSettings();
+          setProfile(p);
+        }}
+      />
+    );
+  }
+
   return route ? (
-    <LessonPlayer key={`${route.lessonId}/${route.mode}`} lessonId={route.lessonId} mode={route.mode} onExit={() => (location.hash = '#/')} />
+    <LessonPlayer key={`${profile.id}/${route.lessonId}/${route.mode}`} lessonId={route.lessonId} mode={route.mode} onExit={() => (location.hash = '#/')} />
   ) : (
-    <Home open={(id, mode) => (location.hash = `#/lesson/${id}/${mode}`)} />
+    <Home
+      key={profile.id}
+      profile={profile}
+      open={(id, mode) => (location.hash = `#/lesson/${id}/${mode}`)}
+      onSwitchProfile={() => {
+        switchProfile(null);
+        setProfile(null);
+      }}
+    />
   );
 }

@@ -74,42 +74,51 @@ def cover(img):
     return ImageOps.fit(img.convert("RGB"), (OUT_W, OUT_H), Image.LANCZOS, centering=(0.5, 0.4))
 
 
+def fetch_concept(c, base):
+    """Downloads (or completes) the candidate thumbnails of one concept. Returns its meta."""
+    d = base / c["id"]
+    d.mkdir(parents=True, exist_ok=True)
+    meta_path = d / "meta.json"
+    if meta_path.exists() and json.loads(meta_path.read_text("utf-8")).get("query") == c["query"]:
+        meta = json.loads(meta_path.read_text("utf-8"))
+        for i, r in enumerate(meta.get("raw", [])):  # retry thumbnails a rate limit made us skip
+            if not (d / f"{i}.jpg").exists():
+                try:
+                    Image.open(io.BytesIO(get(r["thumbnail"]))).convert("RGB").save(d / f"{i}.jpg", quality=85)
+                    meta["results"][i] = {k: r.get(k) for k in ("url", "foreign_landing_url", "creator", "license", "license_version", "source", "title", "width", "height")}
+                except Exception as e:
+                    print("  skip", c["id"], i, e)
+    else:
+        for f in d.glob("*.jpg"):  # thumbnails from an older query must not linger
+            f.unlink()
+        results = search(c["query"])
+        meta = {"query": c["query"], "results": [], "raw": results}
+        for i, r in enumerate(results):
+            try:
+                raw = get(r.get("thumbnail") or r["url"])
+                Image.open(io.BytesIO(raw)).convert("RGB").save(d / f"{i}.jpg", quality=85)
+                meta["results"].append({k: r.get(k) for k in ("url", "foreign_landing_url", "creator", "license", "license_version", "source", "title", "width", "height")})
+            except Exception as e:
+                print("  skip", c["id"], i, e)
+                meta["results"].append(None)
+            time.sleep(0.4)
+    meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False), "utf-8")
+    print(f"{c['id']}: {sum(1 for r in meta['results'] if r)} candidates", flush=True)
+    return meta
+
+
 def cmd_candidates(lang):
+    from concurrent.futures import ThreadPoolExecutor
     base = ROOT / "media-src" / "candidates"
     font = ImageFont.load_default(size=22) if hasattr(ImageFont, "load_default") else None
-    for lesson, cs in concepts(lang):
-        rows = []
-        for c in cs:
-            d = base / c["id"]
-            d.mkdir(parents=True, exist_ok=True)
-            meta_path = d / "meta.json"
-            if meta_path.exists() and json.loads(meta_path.read_text("utf-8")).get("query") == c["query"]:
-                meta = json.loads(meta_path.read_text("utf-8"))
-                for i, r in enumerate(meta.get("raw", [])):  # retry thumbnails a rate limit made us skip
-                    if not (d / f"{i}.jpg").exists():
-                        try:
-                            Image.open(io.BytesIO(get(r["thumbnail"]))).convert("RGB").save(d / f"{i}.jpg", quality=85)
-                            meta["results"][i] = {k: r.get(k) for k in ("url", "foreign_landing_url", "creator", "license", "license_version", "source", "title", "width", "height")}
-                        except Exception as e:
-                            print("  skip", c["id"], i, e)
-                meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False), "utf-8")
-            else:
-                for f in d.glob("*.jpg"):  # thumbnails from an older query must not linger
-                    f.unlink()
-                results = search(c["query"])
-                meta = {"query": c["query"], "results": [], "raw": results}
-                for i, r in enumerate(results):
-                    try:
-                        raw = get(r.get("thumbnail") or r["url"])
-                        Image.open(io.BytesIO(raw)).convert("RGB").save(d / f"{i}.jpg", quality=85)
-                        meta["results"].append({k: r.get(k) for k in ("url", "foreign_landing_url", "creator", "license", "license_version", "source", "title", "width", "height")})
-                    except Exception as e:
-                        print("  skip", c["id"], i, e)
-                        meta["results"].append(None)
-                    time.sleep(1.5)
-                meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False), "utf-8")
-            print(f"{c['id']}: {sum(1 for r in meta['results'] if r)} candidates")
-            rows.append((c, d, meta))
+    lessons = list(concepts(lang))
+    with ThreadPoolExecutor(4) as pool:  # polite to Wikimedia, ~4x faster than one by one
+        metas = dict(zip(
+            [c["id"] for _, cs in lessons for c in cs],
+            pool.map(lambda c: fetch_concept(c, base), [c for _, cs in lessons for c in cs]),
+        ))
+    for lesson, cs in lessons:
+        rows = [(c, base / c["id"], metas[c["id"]]) for c in cs]
         # contact sheet: one row per concept, columns = candidate index
         tw, th, lw = 200, 150, 190
         sheet = Image.new("RGB", (lw + tw * N_CANDIDATES, th * len(rows)), "white")
@@ -125,7 +134,7 @@ def cmd_candidates(lang):
                     dr.text((lw + i * tw + 8, y * th + 3), str(i), fill="white", font=font)
         out = ROOT / "media-src" / f"sheet-{lesson['id']}.jpg"
         sheet.save(out, quality=80)
-        print("sheet ->", out)
+    print("sheets ->", ROOT / "media-src")
 
 
 def cmd_build(lang):

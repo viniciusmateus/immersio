@@ -81,3 +81,33 @@ export function grade(target: string, alternatives: string[], level: Level = LEV
   const pass = best.score >= level.pass && (!level.allWords || words.every((w) => w.ok));
   return { score: best.score, heard: best.heard, words, pass };
 }
+
+/* ---------- writing ---------- */
+
+/** Lowercase, straight apostrophes, no punctuation, single spaces. Keeps accents. */
+export const tidy = (s: string) =>
+  s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,!?¡¿;:"«»]/g, ' ').replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').trim();
+export const stripAccents = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+export type WriteStatus = 'ok' | 'accents' | 'wrong';
+export interface WriteCheck { status: WriteStatus; words: WordMark[] }
+
+/**
+ * Checks a typed answer. Case and punctuation never matter; a missing/wrong accent is "accents"
+ * (shown as a warning) unless `strictAccents`, then it is wrong. Words of the target are marked.
+ */
+export function checkWritten(target: string, typed: string, strictAccents = false): WriteCheck {
+  const t = tidy(target), y = tidy(typed);
+  const shown = target.replace(/[.!?¡¿]/g, '').split(/\s+/).filter(Boolean);
+  const typedWords = y.split(' ');
+  const words = shown.map((w, i) => {
+    const a = tidy(w), b = typedWords[i] ?? '';
+    return { word: w, ok: strictAccents ? a === b : stripAccents(a) === stripAccents(b) };
+  });
+  const status: WriteStatus = t === y ? 'ok' : !strictAccents && stripAccents(t) === stripAccents(y) ? 'accents' : 'wrong';
+  return { status, words: status === 'wrong' ? words : words.map((w) => ({ ...w, ok: true })) };
+}
+
+/** Same letter, accents optional unless strict. */
+export const sameLetter = (a: string, b: string, strict = false) =>
+  strict ? a.toLowerCase() === b.toLowerCase() : stripAccents(a.toLowerCase()) === stripAccents(b.toLowerCase());

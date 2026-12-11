@@ -1,0 +1,98 @@
+/**
+ * Learner profiles. Everything a learner owns (progress, settings) lives under `immersio.p.<id>.*`
+ * in localStorage. The site is static (GitHub Pages), so profiles stay in this browser; export/import
+ * moves them between devices. To sync through a server later, replace the functions in this file.
+ */
+
+export interface Profile {
+  id: string;
+  name: string;
+  color: string;
+  created: number;
+}
+
+const LIST = 'immersio.profiles';
+const CURRENT = 'immersio.profile';
+export const COLORS = ['#1f3a34', '#E07A5F', '#3D8FB3', '#81B29A', '#9C6ADE', '#F4A261', '#E5989B', '#577590'];
+
+const readList = (): Profile[] => {
+  try {
+    return JSON.parse(localStorage.getItem(LIST) || '[]');
+  } catch {
+    return [];
+  }
+};
+const writeList = (l: Profile[]) => localStorage.setItem(LIST, JSON.stringify(l));
+
+export const listProfiles = readList;
+
+export function currentProfile(): Profile | null {
+  const id = localStorage.getItem(CURRENT);
+  return readList().find((p) => p.id === id) ?? null;
+}
+
+/** Storage key that belongs to the current learner. */
+export function profileKey(name: string): string {
+  const id = localStorage.getItem(CURRENT) || 'guest';
+  return `immersio.p.${id}.${name}`;
+}
+
+/** Data saved before profiles existed: handed to the first profile created. */
+const LEGACY: Record<string, string> = { 'immersio.progress.v1': 'progress', 'immersio.settings.v1': 'settings' };
+
+export function createProfile(name: string, color: string): Profile {
+  const list = readList();
+  const p: Profile = { id: Math.random().toString(36).slice(2, 10), name: name.trim().slice(0, 30), color, created: Date.now() };
+  if (!list.length) {
+    for (const [old, key] of Object.entries(LEGACY)) {
+      const v = localStorage.getItem(old);
+      if (v) localStorage.setItem(`immersio.p.${p.id}.${key}`, v), localStorage.removeItem(old);
+    }
+  }
+  writeList([...list, p]);
+  localStorage.setItem(CURRENT, p.id);
+  return p;
+}
+
+export function switchProfile(id: string | null) {
+  if (id) localStorage.setItem(CURRENT, id);
+  else localStorage.removeItem(CURRENT);
+}
+
+const keysOf = (id: string) => Object.keys(localStorage).filter((k) => k.startsWith(`immersio.p.${id}.`));
+
+export function deleteProfile(id: string) {
+  keysOf(id).forEach((k) => localStorage.removeItem(k));
+  writeList(readList().filter((p) => p.id !== id));
+  if (localStorage.getItem(CURRENT) === id) localStorage.removeItem(CURRENT);
+}
+
+export function renameProfile(id: string, name: string, color: string) {
+  writeList(readList().map((p) => (p.id === id ? { ...p, name: name.trim().slice(0, 30) || p.name, color } : p)));
+}
+
+/* ---------- backup ---------- */
+
+interface Backup { app: 'immersio'; version: 1; profile: Profile; data: Record<string, string> }
+
+export function exportProfile(id: string): Blob {
+  const profile = readList().find((p) => p.id === id)!;
+  const prefix = `immersio.p.${id}.`;
+  const data: Record<string, string> = {};
+  for (const k of keysOf(id)) data[k.slice(prefix.length)] = localStorage.getItem(k)!;
+  const b: Backup = { app: 'immersio', version: 1, profile, data };
+  return new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' });
+}
+
+/** Restores a backup as a profile (replacing the one with the same id) and makes it current. */
+export function importProfile(json: string): Profile {
+  const b = JSON.parse(json) as Backup;
+  if (b?.app !== 'immersio' || !b.profile?.id || typeof b.data !== 'object') throw new Error('Arquivo não é um backup do Immersio.');
+  const id = String(b.profile.id).replace(/[^a-z0-9]/gi, '').slice(0, 20) || Math.random().toString(36).slice(2, 10);
+  const profile: Profile = { id, name: String(b.profile.name || 'Aluno').slice(0, 30), color: COLORS.includes(b.profile.color) ? b.profile.color : COLORS[0], created: Number(b.profile.created) || Date.now() };
+  keysOf(id).forEach((k) => localStorage.removeItem(k));
+  for (const [k, v] of Object.entries(b.data)) if (/^[a-z0-9.]+$/i.test(k) && typeof v === 'string') localStorage.setItem(`immersio.p.${id}.${k}`, v);
+  writeList([...readList().filter((p) => p.id !== id), profile]);
+  localStorage.setItem(CURRENT, id);
+  return profile;
+}

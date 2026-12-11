@@ -6,16 +6,33 @@
 
 Curso de italiano por imersão: nada de tradução. Você vê fotos reais, ouve uma voz nativa e associa, depois repete em voz alta e recebe uma nota de pronúncia palavra por palavra.
 
-## Conteúdo atual
+## Curso
 
-Unidade **Primeiros passos** — 4 lições, 33 conceitos:
+Lição introdutória + 20 unidades × 4 lições · **652 conceitos**, cada um com foto real e voz nativa (normal e lenta).
 
-| Lição | Conceitos |
-|---|---|
-| Pessoas e ações | 12 |
-| Comida e bebida | 8 |
-| Animais e cores | 8 |
-| Cumprimentos | 5 |
+| | Unidade | Lições |
+|---|---|---|
+| Introdução | Lição introdutória | Pessoas e ações |
+| Unidade 1 | Conceitos básicos do idioma | Comida e bebida · Animais e cores · Números e quantidades · Grande, pequeno e como está |
+| Unidade 2 | Cumprimentos e apresentações | Cumprimentos · Quem é quem · Sim, não e como me sinto · Dia, noite e datas |
+| Unidade 3 | Trabalho e escola | Na escola · Estudando · No trabalho · Trabalhando |
+| Unidade 4 | Compras | Roupas · Na loja · Frutas e verduras · Comprando |
+| Unidade 5 | Viagem | Transportes · Aeroporto e estação · Pela cidade · Viajando |
+| Unidade 6 | Passado e futuro | O que já aconteceu · O que vai acontecer · Estações e clima · Festas e datas |
+| Unidade 7 | Amigos e vida social | Com os amigos · Programas · Esportes · Emoções |
+| Unidade 8 | Refeições e férias | Pratos · À mesa · No restaurante · Férias |
+| Unidade 9 | Casa e saúde | Cômodos · Móveis · O corpo · Saúde |
+| Unidade 10 | Vida e mundo | Natureza · Animais selvagens · O mundo · Ciclo da vida |
+| Unidade 11 | Coisas do dia a dia | De manhã · Objetos do dia a dia · Tarefas de casa · À noite |
+| Unidade 12 | Lugares e eventos | Lugares da cidade · Eventos · Onde está? · Banco e correios |
+| Unidade 13 | Turismo e recreação | Pontos turísticos · Passeando · Lazer ao ar livre · No hotel |
+| Unidade 14 | Profissões e passatempos | Profissões · Mais profissões · Passatempos · Música |
+| Unidade 15 | Em casa e na cidade | A cidade · No campo · Ferramentas e consertos · Vizinhança |
+| Unidade 16 | Estilo e bem-estar pessoal | Acessórios · Cuidados pessoais · Bem-estar · Descrevendo pessoas |
+| Unidade 17 | Comércio e indústria | A indústria · Negócios · Agricultura e energia · Comércio |
+| Unidade 18 | Artes e estudos acadêmicos | Artes visuais · Ciências · Universidade · Palco e letras |
+| Unidade 19 | Situações de emergência | Emergências · Primeiros socorros · Clima extremo · Pedindo ajuda |
+| Unidade 20 | Família e comunidade | A família · Comunidade · Momentos em família · Animais de estimação |
 
 ## Stack
 
@@ -36,18 +53,23 @@ Todo push na `main` roda testes, build e publica no GitHub Pages via `.github/wo
 
 ## Como uma lição funciona
 
-Cada lição tem ~8–10 **conceitos** (foto + frase + áudio) e quatro modos:
+Cada lição tem 8 **conceitos** (foto + frase + áudio) e cinco modos:
 
 | Modo | O que faz |
 |---|---|
-| **Lição principal** | Apresenta 2 fotos novas narradas → você repete cada uma → escolhe a foto certa entre as já vistas. No fim, revisão mista (só áudio, leitura, fala). |
+| **Lição principal** | Blocos de 4: apresenta 2 + 2 fotos narradas → você repete cada uma → escolhe a foto de **cada uma das 4** → perguntas mistas com blocos anteriores. No fim, revisão mista (só áudio, leitura, escrita, fala). |
 | **Escutar** | Só áudio, texto escondido: escolha a foto. |
 | **Ler** | Uma foto, quatro frases: escolha a certa; depois o inverso. |
+| **Escrita** | Cada frase sobe 4 degraus — completar letras (foto + áudio) → ver e ouvir → só ver → só ouvir (ditado) — intercalados com as outras frases. Botões para à è é ì ò ù; acento faltando vira aviso (erro no Perfeccionista). |
 | **Pronúncia** | Só fala, frase por frase. |
 
-Erro conta no placar mas você continua tentando até acertar (o certo sempre aparece). Barra de bolinhas embaixo: verde = de primeira, amarelo = acertou depois de errar, vermelho = pulou/falhou; clique para voltar a qualquer tela. O progresso fica no navegador.
+Erro conta no placar mas você continua tentando até acertar (o certo sempre aparece). Barra de progresso embaixo (um segmento por tela, sempre numa linha): verde = de primeira, amarelo = acertou depois de errar, vermelho = pulou/falhou; clique para voltar a qualquer tela.
 
 **Teclado:** `1–4` escolhem · `Espaço` fala · `Enter` continua · `P` pausa · `Esc` sai.
+
+## Perfis
+
+Na primeira visita você cria um perfil (nome + cor). Cada perfil tem seu próprio progresso e configurações, guardados **neste navegador** (o site é estático, sem servidor). No menu do avatar: trocar de perfil, **exportar progresso** (arquivo .json) e excluir; na tela de perfis, **restaurar de um arquivo** — é assim que se leva o progresso para outro aparelho. Para sincronizar pela nuvem, troque a implementação de `src/lib/profiles.ts`.
 
 ## Fala e pronúncia
 
@@ -99,9 +121,10 @@ O player (progresso, pausa, pular, placar, retomar) funciona igual para qualquer
 content/          curso (it.json) e escolha de fotos (picks-it.json)
 public/           imagens e áudios gerados, servidos estáticos
 scripts/          geração de mídia (Python)
-src/components/   Home e LessonPlayer
-src/exercises/    tipos de tela (Intro, PickImage, PickText, Speak) + registry
-src/lib/          plano da lição, nota de pronúncia, fala, áudio, progresso
+src/components/   Home (unidades), LessonPlayer, Profiles, SettingsPanel
+src/exercises/    tipos de tela (Intro, PickImage, PickText, Speak, Write) + registry
+src/lib/          plano da lição, notas de pronúncia/escrita, fala, áudio, progresso, perfis
+docs/             design do curso
 tests/            testes de núcleo
 ```
 

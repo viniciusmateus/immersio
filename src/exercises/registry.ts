@@ -4,6 +4,7 @@ import Intro from './Intro';
 import PickImage from './PickImage';
 import PickText from './PickText';
 import Speak from './Speak';
+import Write from './Write';
 import type { ExerciseProps } from './shared';
 
 /**
@@ -16,6 +17,7 @@ export const EXERCISES: { [K in ScreenKind]: ComponentType<ExerciseProps<Extract
   'pick-image': PickImage,
   'pick-text': PickText,
   speak: Speak,
+  write: Write,
 };
 
 /** Screens that need a microphone (dropped when the learner continues without speech). */

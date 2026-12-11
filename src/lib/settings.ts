@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { profileKey } from './profiles';
 import { LEVELS, type Difficulty } from './score';
 
 export interface Settings {
@@ -8,12 +9,11 @@ export interface Settings {
   autoMic: boolean;
 }
 
-const KEY = 'immersio.settings.v1';
 const DEFAULTS: Settings = { difficulty: 'normal', autoMic: true };
 
 function load(): Settings {
   try {
-    const s = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+    const s = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(profileKey('settings')) || '{}') };
     if (!(s.difficulty in LEVELS)) s.difficulty = DEFAULTS.difficulty;
     return s;
   } catch {
@@ -22,13 +22,19 @@ function load(): Settings {
 }
 
 let current = load();
+
+/** Re-read after switching profile. */
+export function reloadSettings() {
+  current = load();
+  listeners.forEach((l) => l());
+}
 const listeners = new Set<() => void>();
 
 export const getSettings = () => current;
 
 export function updateSettings(patch: Partial<Settings>) {
   current = { ...current, ...patch };
-  localStorage.setItem(KEY, JSON.stringify(current));
+  localStorage.setItem(profileKey('settings'), JSON.stringify(current));
   listeners.forEach((l) => l());
 }
 

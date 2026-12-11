@@ -1,6 +1,6 @@
 import type { LessonMode, ScreenResult } from '../types';
+import { profileKey } from './profiles';
 
-const KEY = 'immersio.progress.v1';
 
 export interface Run {
   results: (ScreenResult | null)[];
@@ -10,7 +10,7 @@ type Store = Record<string, Run>; // key: `${lessonId}:${mode}`
 
 const read = (): Store => {
   try {
-    return JSON.parse(localStorage.getItem(KEY) || '{}');
+    return JSON.parse(localStorage.getItem(profileKey('progress')) || '{}');
   } catch {
     return {};
   }
@@ -26,13 +26,13 @@ export function loadRun(key: string, length: number): Run | null {
 export function saveRun(key: string, results: (ScreenResult | null)[]) {
   const s = read();
   s[key] = { results, updated: Date.now() };
-  localStorage.setItem(KEY, JSON.stringify(s));
+  localStorage.setItem(profileKey('progress'), JSON.stringify(s));
 }
 
 export function clearRun(key: string) {
   const s = read();
   delete s[key];
-  localStorage.setItem(KEY, JSON.stringify(s));
+  localStorage.setItem(profileKey('progress'), JSON.stringify(s));
 }
 
 export function summary(key: string) {

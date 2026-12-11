@@ -37,10 +37,17 @@ export interface PickTextScreen { kind: 'pick-text'; target: string; options: st
 /** See a picture + phrase, say it out loud. */
 export interface SpeakScreen { kind: 'speak'; target: string }
 
-export type Screen = IntroScreen | PickImageScreen | PickTextScreen | SpeakScreen;
+/**
+ * Type the phrase. Stages get harder: fill in missing letters (picture + audio) -> picture + audio ->
+ * picture only -> audio only (dictation).
+ */
+export type WriteStage = 'fill' | 'see-hear' | 'see' | 'hear';
+export interface WriteScreen { kind: 'write'; target: string; stage: WriteStage }
+
+export type Screen = IntroScreen | PickImageScreen | PickTextScreen | SpeakScreen | WriteScreen;
 export type ScreenKind = Screen['kind'];
 
 /** Result of one screen: null = not done yet. Intro screens are always "correct". */
 export interface ScreenResult { correct: number; wrong: number; skipped?: boolean }
 
-export type LessonMode = 'main' | 'listen' | 'speak' | 'read';
+export type LessonMode = 'main' | 'listen' | 'read' | 'write' | 'speak';

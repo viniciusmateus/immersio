@@ -63,6 +63,7 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
     const h = (e: KeyboardEvent) => {
       if (settingsOpen) return;
       if (e.key === 'Escape') onExit();
+      if (e.target instanceof HTMLInputElement) return; // typing in a writing exercise
       if (e.key.toLowerCase() === 'p' && !finished) setPaused((p) => !p);
     };
     window.addEventListener('keydown', h);
@@ -142,23 +143,21 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="3" />{!showText && <path d="M4 20L20 4" strokeLinecap="round" />}</svg>
           </button>
         </div>
-        <ol className="dots" aria-label="Progresso da lição">
-          {plan.map((s, i) => {
-            const r = results[i];
-            const st = i === index && !finished ? 'current' : !r ? '' : r.skipped || r.wrong > 0 ? (r.correct ? 'mixed' : 'bad') : 'ok';
-            return (
-              <li key={i}>
-                <button
-                  className={`dot dot--${st || 'todo'}`}
-                  title={`Tela ${i + 1}`}
-                  onClick={() => { setIndex(i); setNonce((n) => n + 1); setPaused(false); }}
-                >
-                  {st === 'ok' ? <CheckIcon /> : st === 'bad' ? <CrossIcon /> : st === 'current' ? i + 1 : null}
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+        <div className="track">
+          <ol className="track__bar" aria-label="Progresso da lição">
+            {plan.map((sc, i) => {
+              const r = results[i];
+              const st = i === index && !finished ? 'current' : !r ? 'todo' : r.skipped || r.wrong > 0 ? (r.correct ? 'mixed' : 'bad') : 'ok';
+              const label = `Tela ${i + 1}${sc.kind === 'intro' ? ' · apresentação' : ''}${st === 'ok' ? ' · certo de primeira' : st === 'mixed' ? ' · certo depois de errar' : st === 'bad' ? ' · errado/pulado' : ''}`;
+              return (
+                <li key={i} className={`seg seg--${st} ${sc.kind === 'intro' ? 'seg--intro' : ''}`}>
+                  <button title={label} aria-label={label} aria-current={st === 'current' ? 'step' : undefined} onClick={() => { setIndex(i); setNonce((n) => n + 1); setPaused(false); }} />
+                </li>
+              );
+            })}
+          </ol>
+          <span className="track__count">{Math.min(index + 1, plan.length)}<small>/{plan.length}</small></span>
+        </div>
         <button className="link-btn" disabled={finished || needsMicAsk} onClick={() => record({ correct: 0, wrong: 0, skipped: true })}>Pular →</button>
       </footer>
     </div>

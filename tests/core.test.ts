@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { grade, LEVELS, normalize } from '../src/lib/score.ts';
-import { buildPlan } from '../src/lib/plan.ts';
+import { checkWritten, grade, LEVELS, normalize } from '../src/lib/score.ts';
+import { buildPlan, writePlan, rng, WRITE_STAGES } from '../src/lib/plan.ts';
 
 test('normalize drops case, accents and apostrophes', () => {
   assert.equal(normalize("L'uomo BEVE, perché!"), 'l uomo beve perche');
@@ -56,4 +56,34 @@ test('main plan introduces before testing and options always contain the target'
 test('plans are deterministic per lesson+mode', () => {
   assert.deepEqual(buildPlan('L', concepts, 'listen', true), buildPlan('L', concepts, 'listen', true));
   assert.ok(buildPlan('L', concepts, 'listen', true).every((s) => s.kind === 'pick-image' && s.hideText));
+});
+
+test('main plan quizzes every concept of each block of 4 right after presenting it', () => {
+  const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+  const plan = buildPlan('L', ids.map((id) => ({ id, text: id, pt: id })), 'main', false);
+  // first block: 2 intros, then a pick for each of a..d with the block as options
+  const firstPicks = plan.slice(2, 6);
+  assert.deepEqual(firstPicks.map((s) => s.kind), ['pick-image', 'pick-image', 'pick-image', 'pick-image']);
+  assert.deepEqual(new Set(firstPicks.map((s: any) => s.target)), new Set(['a', 'b', 'c', 'd']));
+  for (const s of firstPicks as any[]) assert.deepEqual(new Set(s.options), new Set(['a', 'b', 'c', 'd']));
+});
+
+test('write plan: every concept climbs all stages in order, stages interleave', () => {
+  const ids = ['a', 'b', 'c', 'd', 'e', 'f'];
+  for (const seed of ['x', 'y', 'z', 'w', 'q', 'L1', 'u3l2:write']) {
+  const plan = writePlan(ids, rng(seed)) as any[];
+  assert.equal(plan.length, ids.length * WRITE_STAGES.length);
+  for (const id of ids) assert.deepEqual(plan.filter((s) => s.target === id).map((s) => s.stage), WRITE_STAGES);
+  for (let i = 1; i < plan.length; i++) assert.notEqual(plan[i].target, plan[i - 1].target);
+  }
+});
+
+test('written answers: case/punctuation free, accents warned, strict mode', () => {
+  assert.equal(checkWritten("L'uomo beve.", "l'uomo beve").status, 'ok');
+  assert.equal(checkWritten("L'uomo beve.", "l’uomo  beve!").status, 'ok');
+  assert.equal(checkWritten('Pioverà.', 'piovera').status, 'accents');
+  assert.equal(checkWritten('Pioverà.', 'piovera', true).status, 'wrong');
+  const w = checkWritten('La donna mangia.', 'la dona mangia');
+  assert.equal(w.status, 'wrong');
+  assert.deepEqual(w.words.map((x) => x.ok), [true, false, true]);
 });
