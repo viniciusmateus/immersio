@@ -1,16 +1,13 @@
-import { useEffect, useRef } from 'react';
 import { COURSE, imageUrl } from '../lib/course';
 import { SEL_UNIT, unitDone, unitLabel, unitPct } from '../lib/steps';
 import BottomNav from './BottomNav';
 
 export default function Units() {
   const current = Number(sessionStorage.getItem(SEL_UNIT));
-  const list = useRef<HTMLUListElement>(null);
-  useEffect(() => { (list.current?.children[current] as HTMLElement | undefined)?.scrollIntoView({ inline: 'start', block: 'nearest' }); }, [current]);
   return (
     <div className="page page--units">
       <h1 className="page__title">Unidades</h1>
-      <ul className="ucards" ref={list}>
+      <ul className="ucards">
         {COURSE.units.map((u, i) => {
           const pct = unitPct(u);
           return (
