@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { COURSE, imageUrl } from '../lib/course';
+import { COURSE } from '../lib/course';
 import { MODES } from '../lib/plan';
 import { deleteProfile, exportProfile, type Profile } from '../lib/profiles';
 import { attempts } from '../lib/progress';
@@ -27,16 +27,6 @@ function nextLesson(): { ui: number; li: number } {
   return { ui: 0, li: 0 };
 }
 
-/** Suggestion, not a lock: if the last finished lesson went badly (<70% right first try), offer to redo it before moving on. */
-function reviewSuggestion(next: { ui: number; li: number }): { lessonId: string; pct: number } | null {
-  const all = COURSE.units.flatMap((u) => u.lessons);
-  const at = all.findIndex((l) => l.id === COURSE.units[next.ui].lessons[next.li].id);
-  const prev = all.slice(0, at).reverse().find((l) => lessonSummary(l.id, 'main').done);
-  const list = prev ? attempts(prev.id, 'main') : [];
-  const last = list[list.length - 1];
-  return prev && last && last.pct < 70 ? { lessonId: prev.id, pct: last.pct } : null;
-}
-
 /** Where the suggested path points in a lesson: first step not done, or a done one that went under 70%. */
 function trailStep(lessonId: string): { id: LessonMode; redo: boolean } | null {
   for (const m of MODES) {
@@ -56,16 +46,8 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
     return Number.isInteger(saved) && saved >= 0 && saved < COURSE.units.length && sessionStorage.getItem(SEL) !== null ? saved : next.ui;
   });
   const unit = COURSE.units[ui];
-  const [tab, setTab] = useState(() => (ui === next.ui ? next.li : 0));
-  const lesson = unit.lessons[Math.min(tab, unit.lessons.length - 1)];
+  const [openLesson, setOpenLesson] = useState(() => (ui === next.ui ? next.li : 0));
   const [settingsOpen, setSettingsOpen] = useState(false);
-
-  useEffect(() => {
-    sessionStorage.setItem(SEL, String(ui));
-  }, [ui]);
-
-  const review = reviewSuggestion(next);
-  const nextL = review ? COURSE.units.flatMap((u) => u.lessons).find((l) => l.id === review.lessonId)! : COURSE.units[next.ui].lessons[next.li];
 
   return (
     <div className="home">
@@ -78,68 +60,51 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
         </div>
       </header>
 
-      <div className="home__body">
-          <button className="continue" onClick={() => open(nextL.id, 'main')}>
-            <img src={imageUrl(nextL.concepts[0].id)} alt="" />
-            <span>
-              <small>{review ? `Revisar antes de avançar · acertou ${review.pct}% de primeira` : 'Continuar'}</small>
-              <b>{review ? nextL.title : `${unitLabel(next.ui)} · ${nextL.title}`}</b>
-            </span>
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </button>
-
-        <section className="unit">
-          <div className="unit__hero" style={{ ['--unit' as string]: unit.color }}>
-            <div>
-              <small>{unitLabel(ui)}</small>
-              <h1>{unit.title}</h1>
-              <p>{lesson.title}</p>
-            </div>
-            <div className="unit__collage">
-              {lesson.concepts.slice(0, 3).map((c) => <img key={c.id} src={imageUrl(c.id)} alt="" />)}
-            </div>
-          </div>
-          {unit.lessons.length > 1 && (
-            <nav className="unit__tabs">
-              {unit.lessons.map((l, i) => (
-                <button key={l.id} className={l.id === lesson.id ? 'is-active' : ''} onClick={() => setTab(i)}>
-                  Lição {i + 1}{lessonSummary(l.id, 'main').done ? ' ✓' : ''}
-                </button>
-              ))}
-            </nav>
-          )}
-          <p className="trail-hint"><b>Trilha sugerida:</b> siga os passos na ordem. Quem erra bastante é levado a revisar antes de avançar, mas você pode abrir qualquer passo.</p>
-          <ul className="modes">
-            {MODES.map((m, n) => {
-              const step = trailStep(lesson.id);
-              const isNext = step?.id === m.id;
-              const disabled = m.needsMic && !speechSupported;
-              const s = lessonSummary(lesson.id, m.id);
-              return (
-                <li key={m.id} className={`mode ${s.done ? 'is-done' : ''} ${isNext ? 'is-next' : ''} ${disabled ? 'is-disabled' : ''}`}>
-                  <span className="mode__icon">{ICONS[m.id]}</span>
-                  <div className="mode__name">
-                    {isNext && <span className="tag">{step!.redo ? 'Revisar' : 'Próximo passo'}</span>}
-                    <b>{n + 1}. {m.label}</b>
-                    <small>{m.hint}</small>
-                  </div>
-                  <div className="mode__progress">
-                    <div className="mode__meta">{s.started ? <><b>{s.pct}%</b> · {s.done ? 'Concluído' : 'Em andamento'}</> : <span>~10 min</span>}</div>
-                    <div className="bar"><div style={{ width: `${s.pct}%` }} /></div>
-                    {attempts(lesson.id, m.id).length > 0 && <div className="mode__hist">{attemptsText(attempts(lesson.id, m.id))}</div>}
-                  </div>
-                  <button className={`btn ${isNext || (s.started && !s.done) ? 'btn--primary' : s.done ? 'btn--ghost' : ''}`} disabled={disabled} onClick={() => open(lesson.id, m.id)}>
-                    {isNext && step!.redo ? 'Refazer' : s.done ? 'Revisar' : s.started ? 'Continuar' : 'Iniciar'}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          <footer className="home__foot">
-            Fotos: Wikimedia Commons (licenças livres) · <a href={`${import.meta.env.BASE_URL}img/${COURSE.language}/credits.json`} target="_blank" rel="noreferrer">créditos</a> · Vozes neurais geradas
-          </footer>
-        </section>
-      </div>
+      <main className="lessons" style={{ ['--unit' as string]: unit.color }}>
+        <div className="lessons__bar">
+          <a href="#/units" aria-label="Voltar às unidades"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></a>
+          <span><small>{unitLabel(ui)}</small><b>{unit.title}</b></span>
+        </div>
+        {unit.lessons.map((lesson, li) => {
+          const isOpen = li === openLesson;
+          const step = trailStep(lesson.id);
+          return (
+            <section key={lesson.id} className="lsn">
+              <button className={`lsn__head ${isOpen ? 'is-open' : ''}`} aria-expanded={isOpen} onClick={() => setOpenLesson(isOpen ? -1 : li)}>
+                <span>Lição {li + 1}{lessonSummary(lesson.id, 'main').done ? ' ✓' : ''}<small>{lesson.title}</small></span>
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              {isOpen && (
+                <ul className="mcards">
+                  {MODES.map((m, n) => {
+                    const disabled = m.needsMic && !speechSupported;
+                    const sm = lessonSummary(lesson.id, m.id);
+                    const isNext = step?.id === m.id;
+                    const hist = attemptsText(attempts(lesson.id, m.id));
+                    return (
+                      <li key={m.id}>
+                        <button className={`mcard ${sm.done ? 'is-done' : ''} ${isNext ? 'is-next' : ''}`} disabled={disabled} onClick={() => open(lesson.id, m.id)}>
+                          <span className="mcard__icon">{ICONS[m.id]}</span>
+                          <span className="mcard__text">
+                            {isNext && <em>{step!.redo ? 'Revisar' : 'Próximo passo'}</em>}
+                            <b>{n + 1}. {m.label}</b>
+                            <small>{sm.started && !sm.done ? `${sm.pct}% · em andamento` : sm.done ? `Concluído${hist ? ` · ${hist}` : ''}` : `${m.hint} · ~10 min`}</small>
+                            {sm.started && !sm.done && <span className="bar"><span style={{ width: `${sm.pct}%` }} /></span>}
+                          </span>
+                          {sm.done && <span className="mcard__check"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg></span>}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+          );
+        })}
+        <footer className="home__foot">
+          Fotos: Wikimedia Commons (licenças livres) · <a href={`${import.meta.env.BASE_URL}img/${COURSE.language}/credits.json`} target="_blank" rel="noreferrer">créditos</a> · Vozes neurais geradas
+        </footer>
+      </main>
       {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} />}
       <BottomNav active="lesson" />
     </div>
