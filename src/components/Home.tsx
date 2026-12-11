@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { COURSE, imageUrl } from '../lib/course';
 import { MODES } from '../lib/plan';
 import { deleteProfile, exportProfile, type Profile } from '../lib/profiles';
-import { attempts, runKey, summary } from '../lib/progress';
+import { attempts } from '../lib/progress';
+import { lessonSummary, stepInfo, availableModes } from '../lib/steps';
+import { buildQueue } from '../lib/study';
 import { attemptsText } from '../lib/score';
-import { micState, speechSupported } from '../lib/speech';
+import { speechSupported } from '../lib/speech';
 import type { LessonMode, Unit } from '../types';
 import { Avatar } from './Profiles';
-import Study from './Study';
 import SettingsPanel, { GearIcon } from './SettingsPanel';
 
 const ICONS: Record<LessonMode, React.ReactElement> = {
@@ -18,8 +19,6 @@ const ICONS: Record<LessonMode, React.ReactElement> = {
   speak: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>,
 };
 
-const noMic = () => !speechSupported || micState() === 'off';
-const lessonSummary = (lessonId: string, mode: LessonMode) => summary(runKey(lessonId, mode) + (noMic() && mode === 'main' ? ':nomic' : ''));
 const unitPct = (u: Unit) => Math.round(u.lessons.reduce((n, l) => n + lessonSummary(l.id, 'main').pct, 0) / u.lessons.length);
 const unitLabel = (i: number) => (COURSE.units[i].id === 'u0' ? 'Introdução' : `Unidade ${COURSE.units[0].id === 'u0' ? i : i + 1}`);
 
@@ -52,12 +51,9 @@ function trailStep(lessonId: string): { id: LessonMode; redo: boolean } | null {
 }
 
 const SEL = 'immersio.ui.unit';
-const VIEW = 'immersio.ui.view';
 
 export default function Home({ profile, open, onSwitchProfile }: { profile: Profile; open: (lessonId: string, mode: LessonMode) => void; onSwitchProfile: () => void }) {
   const next = nextLesson();
-  const [view, setView] = useState<'course' | 'study'>(() => (sessionStorage.getItem(VIEW) === 'study' ? 'study' : 'course'));
-  const pickView = (v: 'course' | 'study') => (sessionStorage.setItem(VIEW, v), setView(v));
   const [ui, setUi] = useState(() => {
     const saved = Number(sessionStorage.getItem(SEL));
     return Number.isInteger(saved) && saved >= 0 && saved < COURSE.units.length && sessionStorage.getItem(SEL) !== null ? saved : next.ui;
@@ -86,10 +82,6 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
     <div className="home">
       <header className="topbar">
         <div className="brand"><span className="brand__mark" />Immersio</div>
-        <nav className="topbar__tabs" aria-label="Seções">
-          <button className={view === 'course' ? 'is-active' : ''} onClick={() => pickView('course')}>Curso</button>
-          <button className={view === 'study' ? 'is-active' : ''} onClick={() => pickView('study')}>Estudar</button>
-        </nav>
         <div className="topbar__right">
           <div className="topbar__lang">{COURSE.name}</div>
           <button className="icon-btn" title="Configurações" aria-label="Configurações" onClick={() => setSettingsOpen(true)}><GearIcon /></button>
@@ -97,13 +89,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
         </div>
       </header>
 
-      {view === 'study' ? (
-        <Study
-          open={open}
-          modes={MODES.filter((m) => !(m.needsMic && !speechSupported)).map((m) => m.id)}
-          info={(id, m) => { const list = attempts(id, m); return { done: lessonSummary(id, m).done, last: list[list.length - 1] }; }}
-        />
-      ) : (
+      <StudyBanner />
       <div className="home__body">
         <nav className="units" aria-label="Unidades do curso">
           <button className="continue" onClick={() => open(nextL.id, 'main')}>
@@ -184,9 +170,26 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
           </footer>
         </section>
       </div>
-      )}
       {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} />}
     </div>
+  );
+}
+
+/** Entry to the study page: today's first suggestion, one tap away. */
+function StudyBanner() {
+  const lessons = COURSE.units.flatMap((u) => u.lessons);
+  const q = buildQueue(lessons.map((l) => l.id), availableModes(), stepInfo);
+  const first = q[0] && lessons.find((l) => l.id === q[0].lessonId)!;
+  const why = { redo: 'Refazer', review: 'Reprise', new: 'Novo' };
+  return (
+    <a className="study-banner" href="#/study">
+      <span>
+        <small>Estudar · sessão de hoje</small>
+        <b>{first ? `${why[q[0].kind]}: ${first.title}` : 'Curso concluído'}</b>
+        {q.length > 1 && <em>+ {q.length - 1} sugestões</em>}
+      </span>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    </a>
   );
 }
 

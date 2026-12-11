@@ -2,14 +2,16 @@ import { COURSE, imageUrl } from '../lib/course';
 import { MODES } from '../lib/plan';
 import { attempts } from '../lib/progress';
 import { attemptsText } from '../lib/score';
-import { buildQueue, type StepInfo } from '../lib/study';
+import { availableModes, stepInfo } from '../lib/steps';
+import { buildQueue } from '../lib/study';
 import type { LessonMode } from '../types';
 
 const LESSONS = COURSE.units.flatMap((u) => u.lessons.map((l) => ({ ...l, unit: u.title })));
 const KIND = { redo: 'Refazer', review: 'Reprise', new: 'Novo' } as const;
 
-export default function Study({ info, modes, open }: { info: (lessonId: string, mode: LessonMode) => StepInfo; modes: LessonMode[]; open: (lessonId: string, mode: LessonMode) => void }) {
-  const queue = buildQueue(LESSONS.map((l) => l.id), modes, info);
+export default function Study({ open, onExit }: { open: (lessonId: string, mode: LessonMode) => void; onExit: () => void }) {
+  const info = stepInfo;
+  const queue = buildQueue(LESSONS.map((l) => l.id), availableModes(), info);
   const label = (m: LessonMode) => MODES.find((x) => x.id === m)!.label;
 
   // Progress: for everything done more than once, first attempt vs latest.
@@ -18,7 +20,8 @@ export default function Study({ info, modes, open }: { info: (lessonId: string, 
   const doneMain = LESSONS.filter((l) => info(l.id, 'main').done).length;
 
   return (
-    <section className="study">
+    <div className="study">
+      <button className="link-btn" onClick={onExit}>← Voltar ao curso</button>
       <div className="study__head">
         <div>
           <small>Estudar</small>
@@ -37,11 +40,10 @@ export default function Study({ info, modes, open }: { info: (lessonId: string, 
               <li key={`${q.lessonId}:${q.mode}`} className={`study__item study__item--${q.kind}`}>
                 <img src={imageUrl(l.concepts[0].id)} alt="" />
                 <div>
-                  <b>{i + 1}. {l.title} · {label(q.mode)}</b>
+                  <b>{i + 1}. {l.title} · {label(q.mode)} <span className="tag">{KIND[q.kind]}</span></b>
                   <small>{l.unit}</small>
                   <span>{meta}</span>
                 </div>
-                <span className="tag">{KIND[q.kind]}</span>
                 <button className={`btn ${i === 0 ? 'btn--primary' : ''}`} onClick={() => open(q.lessonId, q.mode)}>{q.kind === 'redo' ? 'Refazer' : 'Abrir'}</button>
               </li>
             );
@@ -57,6 +59,6 @@ export default function Study({ info, modes, open }: { info: (lessonId: string, 
         </div>
       </div>
       <p className="study__trend">{(() => { const t = repeated.map((a) => attemptsText(a)).slice(0, 3); return t.length ? `Exemplos: ${t.join('  ·  ')}` : ''; })()}</p>
-    </section>
+    </div>
   );
 }
