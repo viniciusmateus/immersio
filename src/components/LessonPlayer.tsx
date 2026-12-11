@@ -7,6 +7,7 @@ import { buildPlan, MODES } from '../lib/plan';
 import { clearRun, loadRun, runKey, saveRun } from '../lib/progress';
 import { micState, requestMic, setMicState, speechSupported } from '../lib/speech';
 import type { LessonMode, ScreenResult } from '../types';
+import SettingsPanel, { GearIcon } from './SettingsPanel';
 
 export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: string; mode: LessonMode; onExit: () => void }) {
   const found = findLesson(lessonId)!;
@@ -25,6 +26,7 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
   const [index, setIndex] = useState(() => Math.max(0, results.findIndex((r) => !r)));
   const [paused, setPaused] = useState(false);
   const [showText, setShowText] = useState(true);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [nonce, setNonce] = useState(0); // remounts a screen when revisited
 
   useEffect(() => {
@@ -59,12 +61,13 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
+      if (settingsOpen) return;
       if (e.key === 'Escape') onExit();
       if (e.key.toLowerCase() === 'p' && !finished) setPaused((p) => !p);
     };
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
-  }, [onExit, finished]);
+  }, [onExit, finished, settingsOpen]);
 
   const screen = plan[index];
   const Exercise = screen ? (EXERCISES[screen.kind] as React.ComponentType<any>) : null;
@@ -83,6 +86,7 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
           <small>{MODES.find((m) => m.id === mode)!.label}</small>
         </div>
         <div className="player__score">
+          <button className="icon-btn" title="Configurações" aria-label="Configurações" onClick={() => setSettingsOpen(true)}><GearIcon /></button>
           <span className="pill pill--ok"><CheckIcon /> {correct}</span>
           <span className="pill pill--bad"><CrossIcon /> {wrong}</span>
         </div>
@@ -115,7 +119,7 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
           </div>
         ) : Exercise && screen ? (
           <div className={`player__screen ${paused ? 'is-paused' : ''}`}>
-            <Exercise key={`${index}-${nonce}`} screen={screen} showText={showText} paused={paused} onDone={record} />
+            <Exercise key={`${index}-${nonce}`} screen={screen} showText={showText} paused={paused || settingsOpen} onDone={record} />
             {paused && (
               <button className="paused" onClick={() => setPaused(false)}>
                 <span>Pausado</span>
@@ -126,6 +130,7 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
         ) : null}
       </main>
 
+      {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} />}
       <footer className="player__bar">
         <div className="player__tools">
           <button className="icon-btn" title="Pausar (P)" aria-label="Pausar" onClick={() => setPaused((p) => !p)} disabled={finished}>

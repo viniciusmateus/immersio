@@ -34,10 +34,33 @@ export const similarity = (a: string, b: string) => {
 export interface WordMark { word: string; ok: boolean }
 export interface Grade { score: number; heard: string; words: WordMark[]; pass: boolean }
 
-export const PASS = 0.75;
+export type Difficulty = 'easy' | 'normal' | 'hard' | 'perfect';
+
+export interface Level {
+  label: string;
+  hint: string;
+  /** Whole-phrase similarity needed to pass. */
+  pass: number;
+  /** Per-word similarity for a word to turn green. */
+  word: number;
+  /** Short words (articles like "il", "la"): exact match required? Otherwise they're forgiven. */
+  strictShort: boolean;
+  /** Every word must be green to pass. */
+  allWords: boolean;
+  tries: number;
+}
+
+export const LEVELS: Record<Difficulty, Level> = {
+  easy: { label: 'Fácil', hint: 'Aceita a ideia geral; artigos curtos não contam. 5 tentativas.', pass: 0.6, word: 0.55, strictShort: false, allWords: false, tries: 5 },
+  normal: { label: 'Normal', hint: 'Pequenos deslizes passam. 3 tentativas.', pass: 0.75, word: 0.7, strictShort: true, allWords: false, tries: 3 },
+  hard: { label: 'Difícil', hint: 'Todas as palavras precisam estar certas. 3 tentativas.', pass: 0.85, word: 0.8, strictShort: true, allWords: true, tries: 3 },
+  perfect: { label: 'Perfeccionista', hint: 'Praticamente idêntico ao nativo. 3 tentativas.', pass: 0.95, word: 0.9, strictShort: true, allWords: true, tries: 3 },
+};
+
+export const PASS = LEVELS.normal.pass;
 
 /** Grades the best of the recognizer's alternatives against the target phrase. */
-export function grade(target: string, alternatives: string[]): Grade {
+export function grade(target: string, alternatives: string[], level: Level = LEVELS.normal): Grade {
   const shown = target.replace(/[.!?¡¿]/g, '').split(/\s+/).filter(Boolean);
   const tNorm = normalize(target);
   let best = { score: 0, heard: '' };
@@ -48,8 +71,13 @@ export function grade(target: string, alternatives: string[]): Grade {
   const heardWords = normalize(best.heard).split(' ').filter(Boolean);
   const words = shown.map((w) => {
     const parts = normalize(w).split(' '); // "L'uomo" -> ["l", "uomo"]
-    const ok = parts.every((p) => heardWords.some((h) => similarity(p, h) >= (p.length <= 2 ? 1 : 0.7)));
+    const ok = parts.every((p) =>
+      p.length <= 2
+        ? !level.strictShort || heardWords.includes(p)
+        : heardWords.some((h) => similarity(p, h) >= level.word),
+    );
     return { word: w, ok };
   });
-  return { score: best.score, heard: best.heard, words, pass: best.score >= PASS };
+  const pass = best.score >= level.pass && (!level.allWords || words.every((w) => w.ok));
+  return { score: best.score, heard: best.heard, words, pass };
 }

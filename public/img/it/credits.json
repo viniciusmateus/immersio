@@ -6,6 +6,18 @@
   "source": "wikimedia"
  },
  "ragazza": {
+  "page": "https://commons.wikimedia.org/wiki/File:Teenage_girl_laughing.jpg",
+  "creator": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "bambino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Little_boy_of_Laos_laughing.jpg",
+  "creator": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "bambina": {
   "page": "https://commons.wikimedia.org/wiki/File:Lao_little_girl_smiling_on_the_island_of_Don_Som.jpg",
   "creator": "Basile Morin",
   "license": "CC BY-SA 4.0",

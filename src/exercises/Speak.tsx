@@ -1,18 +1,25 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { say, sfx, stop as stopAudio } from '../lib/audio';
 import { COURSE } from '../lib/course';
-import { grade, type Grade } from '../lib/score';
+import { grade, LEVELS, type Grade } from '../lib/score';
+import { getSettings, useSettings } from '../lib/settings';
 import { listen, micExclusive, setMicExclusive, speechSupported, type Listening } from '../lib/speech';
 import type { SpeakScreen } from '../types';
 import { MicIcon, PhotoCard, SpeakerButton, text, type ExerciseProps } from './shared';
 
-const MAX_TRIES = 3;
-type Phase = 'idle' | 'listening' | 'graded';
+/** prompt: native speaker playing · cue: "your turn" · listening · graded · idle: waiting for a tap */
+type Phase = 'prompt' | 'cue' | 'listening' | 'graded' | 'idle';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** Listen to the native speaker, say it, get word-by-word feedback. Passing advances on its own. */
+/**
+ * Listen to the native speaker, say it, get word-by-word feedback. Passing advances on its own.
+ * When the native audio ends a chime + pulsing mic signal "your turn"; with auto-mic on, listening starts by itself.
+ */
 export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScreen>) {
-  const [phase, setPhase] = useState<Phase>('idle');
-  const [level, setLevel] = useState(0);
+  const settings = useSettings();
+  const level = LEVELS[settings.difficulty];
+  const [phase, setPhase] = useState<Phase>('prompt');
+  const [level01, setLevel] = useState(0);
   const [interim, setInterim] = useState('');
   const [result, setResult] = useState<Grade | null>(null);
   const [message, setMessage] = useState('');
@@ -20,15 +27,37 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
   const tries = useRef(0);
   const session = useRef<Listening | null>(null);
   const finished = useRef(false);
+  /** Bumped to cancel any pending automatic step (prompt → cue → listen). */
+  const seq = useRef(0);
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const startRef = useRef<(auto: boolean) => void>(() => {});
+
+  const autoOn = () => getSettings().autoMic && speechSupported;
+
+  /** Play the native speaker, then signal the learner's turn (and listen, if auto). */
+  const prompt = useCallback(async () => {
+    const my = ++seq.current;
+    setPhase('prompt');
+    await say(screen.target);
+    if (seq.current !== my) return;
+    sfx.cue();
+    setPhase('cue');
+    if (!autoOn()) return;
+    await wait(420); // let the chime finish so the recognizer doesn't hear it
+    if (seq.current === my) startRef.current(true);
+  }, [screen]);
 
   useEffect(() => {
     if (paused) return;
-    const t = setTimeout(() => say(screen.target), 350);
+    const t = setTimeout(prompt, 350);
     return () => {
       clearTimeout(t);
+      seq.current++;
       session.current?.cancel();
+      stopAudio();
     };
-  }, [screen, paused]);
+  }, [prompt, paused]);
   useEffect(() => () => void (mine && URL.revokeObjectURL(mine)), [mine]);
 
   const finish = useCallback(
@@ -40,8 +69,9 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
     [onDone],
   );
 
-  const start = useCallback(async () => {
-    if (phase === 'listening') return session.current?.stop();
+  const start = useCallback(async (auto = false) => {
+    if (phaseRef.current === 'listening') return session.current?.stop();
+    seq.current++;
     stopAudio();
     setMessage('');
     setInterim('');
@@ -50,6 +80,7 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
     const s = listen(COURSE.locale, setLevel, setInterim);
     session.current = s;
     const { alternatives, recording, error, peak } = await s.result;
+    if (session.current !== s) return; // cancelled (screen left or paused)
     session.current = null;
     if (recording) setMine(URL.createObjectURL(recording));
     if (!alternatives.length) {
@@ -61,7 +92,8 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
         return;
       }
       setMessage(
-        error === 'not-allowed' || error === 'service-not-allowed' ? 'O microfone está bloqueado. Libere-o no cadeado da barra de endereço.'
+        auto && error === 'not-allowed' ? 'Toque no microfone para falar.' // some phones only listen after a tap
+        : error === 'not-allowed' || error === 'service-not-allowed' ? 'O microfone está bloqueado. Libere-o no cadeado da barra de endereço.'
         : error === 'network' ? 'Sem conexão com o serviço de reconhecimento de voz (use Chrome ou Edge; o Brave não tem).'
         : error === 'audio-capture' ? 'Não consegui acessar o microfone. Verifique se outro app está usando.'
         : error === 'aborted' ? 'O reconhecimento foi interrompido. Toque no microfone e tente de novo.'
@@ -71,7 +103,8 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
       return;
     }
     tries.current++;
-    const g = grade(text(screen.target), alternatives);
+    const lv = LEVELS[getSettings().difficulty];
+    const g = grade(text(screen.target), alternatives, lv);
     setResult(g);
     setPhase('graded');
     if (g.pass) {
@@ -79,23 +112,32 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
       setTimeout(() => finish(true), 1800);
     } else {
       sfx.wrong();
+      if (tries.current < lv.tries && autoOn()) {
+        // Show the red words for a moment, then hear the native again and try once more.
+        const my = seq.current;
+        await wait(2200);
+        if (seq.current === my) prompt();
+      }
     }
-  }, [phase, screen, finish]);
+  }, [screen, finish, prompt]);
+  startRef.current = start;
 
   useEffect(() => {
     if (paused) return;
     const h = (e: KeyboardEvent) => {
       if (e.code === 'Space') {
         e.preventDefault();
-        if (!(result?.pass)) start();
+        if (!(result?.pass)) start(false);
       }
-      if (e.key === 'Enter' && result && !result.pass && tries.current >= MAX_TRIES) finish(false);
+      if (e.key === 'Enter' && result && !result.pass && tries.current >= level.tries) finish(false);
     };
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
-  }, [start, paused, result, finish]);
+  }, [start, paused, result, finish, level]);
 
-  const out = tries.current >= MAX_TRIES && result && !result.pass;
+  const out = tries.current >= level.tries && result && !result.pass;
+  const left = level.tries - tries.current;
+  const cue = phase === 'cue';
   const pct = result ? Math.round(result.score * 100) : 0;
 
   return (
@@ -121,18 +163,20 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
         {speechSupported ? (
           <>
             <button
-              className={`mic ${phase === 'listening' ? 'is-on' : ''} ${result?.pass ? 'is-pass' : ''}`}
-              style={{ ['--level' as string]: level }}
-              onClick={start}
+              className={`mic ${phase === 'listening' ? 'is-on' : ''} ${cue ? 'is-cue' : ''} ${result?.pass ? 'is-pass' : ''}`}
+              style={{ ['--level' as string]: level01 }}
+              onClick={() => start(false)}
               disabled={!!result?.pass || !!out}
               aria-label={phase === 'listening' ? 'Parar' : 'Falar'}
             >
               <span className="mic__ring" />
               <MicIcon />
             </button>
-            <p className="speak__status">
-              {phase === 'listening' ? (interim ? `“${interim}”` : 'Ouvindo…')
-                : result ? (result.pass ? `Muito bem! ${pct}%` : out ? `Ouvi: “${result.heard}”` : `${pct}% — tente de novo (${MAX_TRIES - tries.current} restante${MAX_TRIES - tries.current === 1 ? '' : 's'})`)
+            <p className={`speak__status ${cue || (phase === 'listening' && !interim) ? 'is-turn' : ''}`} aria-live="polite">
+              {phase === 'listening' ? (interim ? `“${interim}”` : 'Sua vez! Pode falar…')
+                : cue ? (settings.autoMic ? 'Sua vez!' : <>Sua vez! Toque no microfone ou aperte <kbd>Espaço</kbd></>)
+                : result ? (result.pass ? `Muito bem! ${pct}%` : out ? `Ouvi: “${result.heard}”` : `${pct}% — tente de novo (${left} restante${left === 1 ? '' : 's'})`)
+                : phase === 'prompt' ? 'Ouça…'
                 : message || <>Toque no microfone ou aperte <kbd>Espaço</kbd></>}
             </p>
             {result && (

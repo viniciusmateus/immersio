@@ -11,6 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
 UA = {"User-Agent": "immersio-build/1.0 (language-learning app, offline asset build)"}
 N_CANDIDATES = 8
 OUT_W, OUT_H = 960, 720  # 4:3, like the lesson cards

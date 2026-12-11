@@ -4,6 +4,7 @@ import { MODES } from '../lib/plan';
 import { runKey, summary } from '../lib/progress';
 import { micState, speechSupported } from '../lib/speech';
 import type { LessonMode } from '../types';
+import SettingsPanel, { GearIcon } from './SettingsPanel';
 
 const ICONS: Record<LessonMode, React.ReactElement> = {
   main: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5" /></svg>,
@@ -20,12 +21,16 @@ export default function Home({ open }: { open: (lessonId: string, mode: LessonMo
   });
   const lesson = unit.lessons[tab];
   const noMic = !speechSupported || micState() === 'off';
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   return (
     <div className="home">
       <header className="topbar">
         <div className="brand"><span className="brand__mark" />Immersio</div>
-        <div className="topbar__lang">{COURSE.name}</div>
+        <div className="topbar__right">
+          <div className="topbar__lang">{COURSE.name}</div>
+          <button className="icon-btn" title="Configurações" aria-label="Configurações" onClick={() => setSettingsOpen(true)}><GearIcon /></button>
+        </div>
       </header>
 
       <section className="unit">
@@ -70,6 +75,7 @@ export default function Home({ open }: { open: (lessonId: string, mode: LessonMo
       <footer className="home__foot">
         Fotos: Wikimedia Commons (licenças livres) · <a href={`${import.meta.env.BASE_URL}img/${COURSE.language}/credits.json`} target="_blank" rel="noreferrer">créditos</a> · Vozes neurais geradas
       </footer>
+      {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} />}
     </div>
   );
 }

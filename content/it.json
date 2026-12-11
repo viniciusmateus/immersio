@@ -21,12 +21,24 @@
             {
               "id": "ragazzo",
               "text": "un ragazzo",
-              "pt": "um menino",
+              "pt": "um rapaz",
               "query": "boy portrait smiling"
             },
             {
               "id": "ragazza",
               "text": "una ragazza",
+              "pt": "uma moça",
+              "query": "teenage girl portrait"
+            },
+            {
+              "id": "bambino",
+              "text": "un bambino",
+              "pt": "um menino",
+              "query": "boy portrait smiling"
+            },
+            {
+              "id": "bambina",
+              "text": "una bambina",
               "pt": "uma menina",
               "query": "girl portrait smiling"
             },

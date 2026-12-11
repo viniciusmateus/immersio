@@ -8,11 +8,11 @@ Curso de italiano por imersão: nada de tradução. Você vê fotos reais, ouve 
 
 ## Conteúdo atual
 
-Unidade **Primeiros passos** — 4 lições, 31 conceitos:
+Unidade **Primeiros passos** — 4 lições, 33 conceitos:
 
 | Lição | Conceitos |
 |---|---|
-| Pessoas e ações | 10 |
+| Pessoas e ações | 12 |
 | Comida e bebida | 8 |
 | Animais e cores | 8 |
 | Cumprimentos | 5 |
@@ -51,9 +51,23 @@ Erro conta no placar mas você continua tentando até acertar (o certo sempre ap
 
 ## Fala e pronúncia
 
-- Reconhecimento: Web Speech API (`it-IT`, 5 alternativas). Aprova com ≥ 75% de similaridade (Levenshtein normalizado, sem acentos/pontuação) contra a melhor alternativa; cada palavra fica verde ou vermelha.
+- Reconhecimento: Web Speech API (`it-IT`, 5 alternativas). Aprova pela similaridade mínima do nível escolhido (75% no Normal; Levenshtein normalizado, sem acentos/pontuação) contra a melhor alternativa; cada palavra fica verde ou vermelha.
 - Medidor de volume ao vivo no microfone e **"ouvir minha voz"**: a sua tentativa é gravada para comparar com o nativo.
-- 3 tentativas por frase. Sem microfone → "Continuar sem fala" remove as telas de fala.
+- Quando o nativo termina de falar, toca um aviso e o microfone pulsa em amarelo ("Sua vez!"). Com **microfone automático** ligado, ele já começa a ouvir sozinho; se errar, ouve o nativo de novo e tenta outra vez.
+- No celular o reconhecedor usa o microfone sozinho (Android não divide o mic); sem medidor nem "ouvir minha voz". Sem microfone → "Continuar sem fala" remove as telas de fala.
+
+## Configurações (⚙)
+
+Na tela inicial ou durante a lição. Salvas no navegador.
+
+| Exigência | Mín. | Regras |
+|---|---|---|
+| Fácil | 60% | artigos curtos (il, la, un…) não contam · 5 tentativas |
+| Normal | 75% | pequenos deslizes passam · 3 tentativas |
+| Difícil | 85% | todas as palavras precisam estar verdes · 3 tentativas |
+| Perfeccionista | 95% | praticamente idêntico ao nativo · 3 tentativas |
+
+Os níveis ficam em `LEVELS` (`src/lib/score.ts`).
 
 ## Mídia (gerada uma vez, servida de `public/`)
 

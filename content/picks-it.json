@@ -1,6 +1,8 @@
 {
  "ragazzo": 5,
- "ragazza": 5,
+ "ragazza": 0,
+ "bambino": 2,
+ "bambina": 5,
  "uomo": 2,
  "ragazzo-corre": 3,
  "ragazza-legge": 4,

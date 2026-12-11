@@ -10,6 +10,7 @@ from pathlib import Path
 import edge_tts
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
 
 
 async def synth(text, voice, rate, path):

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { grade, normalize } from '../src/lib/score.ts';
+import { grade, LEVELS, normalize } from '../src/lib/score.ts';
 import { buildPlan } from '../src/lib/plan.ts';
 
 test('normalize drops case, accents and apostrophes', () => {
@@ -19,6 +19,20 @@ test('best alternative is used and words are marked', () => {
   assert.deepEqual(g.words.map((w) => w.ok), [true, true, true]);
   const bad = grade('La donna mangia.', ['la donna manda']);
   assert.deepEqual(bad.words.map((w) => w.ok), [true, true, false]);
+});
+
+test('difficulty levels: easy forgives, perfect demands every word', () => {
+  // "la ragazza leggi": one wrong letter
+  assert.ok(grade('La ragazza legge.', ['la ragazza leggi'], LEVELS.easy).pass);
+  assert.ok(grade('La ragazza legge.', ['la ragazza leggi'], LEVELS.normal).pass);
+  assert.ok(!grade('La ragazza legge.', ['la ragazza leggi'], LEVELS.perfect).pass);
+  assert.ok(grade('La ragazza legge.', ['la ragazza legge'], LEVELS.perfect).pass);
+  // missing article: forgiven only on easy
+  const g = grade('La donna mangia.', ['donna mangia'], LEVELS.easy);
+  assert.ok(g.pass && g.words.every((w) => w.ok));
+  assert.ok(!grade('La donna mangia.', ['donna mangia'], LEVELS.hard).pass);
+  // way off fails everywhere
+  for (const l of Object.values(LEVELS)) assert.ok(!grade('Il ragazzo corre.', ['buongiorno'], l).pass);
 });
 
 const concepts = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => ({ id, text: id, pt: id }));

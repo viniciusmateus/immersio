@@ -76,4 +76,6 @@ export const sfx = {
   right: () => tone([660, 990], 0.22, 'sine'),
   wrong: () => tone([220, 180], 0.2, 'triangle', 0.1),
   done: () => tone([523, 659, 784, 1047], 0.25, 'sine'),
+  /** "Your turn": short bright rising chime. */
+  cue: () => tone([784, 1175], 0.16, 'sine', 0.1),
 };
