@@ -42,21 +42,18 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
         <section className="settings__group">
           <h3>Exigência da pronúncia</h3>
           <p className="settings__hint">Quanto a sua fala precisa se parecer com a do nativo para passar.</p>
-          <div className="levels" role="radiogroup" aria-label="Exigência da pronúncia">
-            {ORDER.map((id, i) => {
-              const l = LEVELS[id];
-              const on = s.difficulty === id;
-              return (
-                <button key={id} role="radio" aria-checked={on} className={`level ${on ? 'is-on' : ''}`} onClick={() => updateSettings({ difficulty: id })}>
-                  <span className="level__bars" aria-hidden>
-                    {ORDER.map((_, j) => <i key={j} className={j <= i ? 'is-filled' : ''} />)}
-                  </span>
-                  <b>{l.label}</b>
-                  <small>{l.hint}</small>
-                  <span className="level__pct">mín. {Math.round(l.pass * 100)}%</span>
-                </button>
-              );
-            })}
+          <div className="slider">
+            <input
+              type="range" min={0} max={ORDER.length - 1} step={1}
+              value={ORDER.indexOf(s.difficulty)}
+              aria-label="Exigência da pronúncia"
+              aria-valuetext={LEVELS[s.difficulty].label}
+              onChange={(e) => updateSettings({ difficulty: ORDER[Number(e.target.value)] })}
+            />
+            <div className="slider__ticks" aria-hidden>
+              {ORDER.map((id) => <span key={id} className={id === s.difficulty ? 'is-on' : ''}>{LEVELS[id].label}</span>)}
+            </div>
+            <p className="slider__hint"><b>{LEVELS[s.difficulty].label}</b> · mín. {Math.round(LEVELS[s.difficulty].pass * 100)}%<br />{LEVELS[s.difficulty].hint}</p>
           </div>
         </section>
 
