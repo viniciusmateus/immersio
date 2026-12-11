@@ -150,13 +150,14 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
                 <li key={m.id} className={`mode ${s.done ? 'is-done' : ''} ${isNext ? 'is-next' : ''} ${disabled ? 'is-disabled' : ''}`}>
                   <span className="mode__icon">{ICONS[m.id]}</span>
                   <div className="mode__name">
-                    <b>{n + 1}. {m.label}{isNext && <span className="tag">{step!.redo ? 'Revisar' : 'Próximo passo'}</span>}</b>
+                    {isNext && <span className="tag">{step!.redo ? 'Revisar' : 'Próximo passo'}</span>}
+                    <b>{n + 1}. {m.label}</b>
                     <small>{m.hint}</small>
                   </div>
                   <div className="mode__progress">
                     <div className="mode__meta">{s.started ? <><b>{s.pct}%</b> · {s.done ? 'Concluído' : 'Em andamento'}</> : <span>~10 min</span>}</div>
-                    {attempts(lesson.id, m.id).length > 0 && <div className="mode__meta">{attemptsText(attempts(lesson.id, m.id))}</div>}
                     <div className="bar"><div style={{ width: `${s.pct}%` }} /></div>
+                    {attempts(lesson.id, m.id).length > 0 && <div className="mode__hist">{attemptsText(attempts(lesson.id, m.id))}</div>}
                   </div>
                   <button className={`btn ${isNext || (s.started && !s.done) ? 'btn--primary' : s.done ? 'btn--ghost' : ''}`} disabled={disabled} onClick={() => open(lesson.id, m.id)}>
                     {isNext && step!.redo ? 'Refazer' : s.done ? 'Revisar' : s.started ? 'Continuar' : 'Iniciar'}
