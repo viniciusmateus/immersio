@@ -397,3 +397,7 @@ kbd {
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.trail-hint { margin: 0; padding: 12px 24px; background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+.mode.is-next { background: color-mix(in srgb, var(--brand) 7%, var(--paper)); box-shadow: inset 4px 0 0 var(--brand); }
+.tag { margin-left: 10px; padding: 2px 9px; border-radius: 99px; background: var(--brand); color: #fff; font-size: 12px; font-weight: 600; vertical-align: 2px; }

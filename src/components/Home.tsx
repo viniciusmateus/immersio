@@ -39,6 +39,17 @@ function reviewSuggestion(next: { ui: number; li: number }): { lessonId: string;
   return prev && last && last.pct < 70 ? { lessonId: prev.id, pct: last.pct } : null;
 }
 
+/** Where the suggested path points in a lesson: first step not done, or a done one that went under 70%. */
+function trailStep(lessonId: string): { id: LessonMode; redo: boolean } | null {
+  for (const m of MODES) {
+    if (m.needsMic && !speechSupported) continue;
+    if (!lessonSummary(lessonId, m.id).done) return { id: m.id, redo: false };
+    const list = attempts(lessonId, m.id);
+    if (list.length && list[list.length - 1].pct < 70) return { id: m.id, redo: true };
+  }
+  return null;
+}
+
 const SEL = 'immersio.ui.unit';
 
 export default function Home({ profile, open, onSwitchProfile }: { profile: Profile; open: (lessonId: string, mode: LessonMode) => void; onSwitchProfile: () => void }) {
@@ -127,15 +138,18 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
               ))}
             </nav>
           )}
+          <p className="trail-hint"><b>Trilha sugerida:</b> siga os passos na ordem. Quem erra bastante é levado a revisar antes de avançar, mas você pode abrir qualquer passo.</p>
           <ul className="modes">
-            {MODES.map((m) => {
+            {MODES.map((m, n) => {
+              const step = trailStep(lesson.id);
+              const isNext = step?.id === m.id;
               const disabled = m.needsMic && !speechSupported;
               const s = lessonSummary(lesson.id, m.id);
               return (
-                <li key={m.id} className={`mode ${s.done ? 'is-done' : ''} ${disabled ? 'is-disabled' : ''}`}>
+                <li key={m.id} className={`mode ${s.done ? 'is-done' : ''} ${isNext ? 'is-next' : ''} ${disabled ? 'is-disabled' : ''}`}>
                   <span className="mode__icon">{ICONS[m.id]}</span>
                   <div className="mode__name">
-                    <b>{m.label}</b>
+                    <b>{n + 1}. {m.label}{isNext && <span className="tag">{step!.redo ? 'Revisar' : 'Próximo passo'}</span>}</b>
                     <small>{m.hint}</small>
                   </div>
                   <div className="mode__progress">
@@ -143,8 +157,8 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
                     {attempts(lesson.id, m.id).length > 0 && <div className="mode__meta">{attemptsText(attempts(lesson.id, m.id))}</div>}
                     <div className="bar"><div style={{ width: `${s.pct}%` }} /></div>
                   </div>
-                  <button className={`btn ${s.started && !s.done ? 'btn--primary' : s.done ? 'btn--ghost' : ''}`} disabled={disabled} onClick={() => open(lesson.id, m.id)}>
-                    {s.done ? 'Revisar' : s.started ? 'Continuar' : 'Iniciar'}
+                  <button className={`btn ${isNext || (s.started && !s.done) ? 'btn--primary' : s.done ? 'btn--ghost' : ''}`} disabled={disabled} onClick={() => open(lesson.id, m.id)}>
+                    {isNext && step!.redo ? 'Refazer' : s.done ? 'Revisar' : s.started ? 'Continuar' : 'Iniciar'}
                   </button>
                 </li>
               );
