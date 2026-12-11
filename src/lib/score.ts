@@ -111,3 +111,15 @@ export function checkWritten(target: string, typed: string, strictAccents = fals
 /** Same letter, accents optional unless strict. */
 export const sameLetter = (a: string, b: string, strict = false) =>
   strict ? a.toLowerCase() === b.toLowerCase() : stripAccents(a.toLowerCase()) === stripAccents(b.toLowerCase());
+
+/** "62% → 85% · 1 min mais rápido": the last three attempts, and the time change since the one before. */
+export function attemptsText(list: { pct: number; ms: number }[]): string {
+  if (!list.length) return '';
+  const last = list.slice(-3);
+  let t = last.map((a) => `${a.pct}%`).join(' → ');
+  if (list.length > 1) {
+    const d = Math.round((list[list.length - 2].ms - list[list.length - 1].ms) / 60000);
+    if (d !== 0) t += ` · ${Math.abs(d)} min ${d > 0 ? 'mais rápido' : 'mais devagar'}`;
+  }
+  return t;
+}

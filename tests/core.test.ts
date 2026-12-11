@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkWritten, grade, LEVELS, normalize } from '../src/lib/score.ts';
+import { attemptsText } from '../src/lib/score.ts';
 import { buildPlan, writePlan, rng, WRITE_STAGES } from '../src/lib/plan.ts';
 
 test('normalize drops case, accents and apostrophes', () => {
@@ -86,4 +87,9 @@ test('written answers: case/punctuation free, accents warned, strict mode', () =
   const w = checkWritten('La donna mangia.', 'la dona mangia');
   assert.equal(w.status, 'wrong');
   assert.deepEqual(w.words.map((x) => x.ok), [true, false, true]);
+});
+
+test('attemptsText shows the last three results and the time change', () => {
+  assert.equal(attemptsText([{ pct: 60, ms: 300000 }, { pct: 85, ms: 120000 }]), '60% → 85% · 3 min mais rápido');
+  assert.equal(attemptsText([]), '');
 });

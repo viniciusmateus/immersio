@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { COURSE, imageUrl } from '../lib/course';
 import { MODES } from '../lib/plan';
 import { deleteProfile, exportProfile, type Profile } from '../lib/profiles';
-import { runKey, summary } from '../lib/progress';
+import { attempts, runKey, summary } from '../lib/progress';
+import { attemptsText } from '../lib/score';
 import { micState, speechSupported } from '../lib/speech';
 import type { LessonMode, Unit } from '../types';
 import { Avatar } from './Profiles';
@@ -26,6 +27,16 @@ function nextLesson(): { ui: number; li: number } {
   for (const [ui, u] of COURSE.units.entries())
     for (const [li, l] of u.lessons.entries()) if (!lessonSummary(l.id, 'main').done) return { ui, li };
   return { ui: 0, li: 0 };
+}
+
+/** Suggestion, not a lock: if the last finished lesson went badly (<70% right first try), offer to redo it before moving on. */
+function reviewSuggestion(next: { ui: number; li: number }): { lessonId: string; pct: number } | null {
+  const all = COURSE.units.flatMap((u) => u.lessons);
+  const at = all.findIndex((l) => l.id === COURSE.units[next.ui].lessons[next.li].id);
+  const prev = all.slice(0, at).reverse().find((l) => lessonSummary(l.id, 'main').done);
+  const list = prev ? attempts(prev.id, 'main') : [];
+  const last = list[list.length - 1];
+  return prev && last && last.pct < 70 ? { lessonId: prev.id, pct: last.pct } : null;
 }
 
 const SEL = 'immersio.ui.unit';
@@ -53,7 +64,8 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
     setUi(i);
     setTab(i === next.ui ? next.li : 0);
   };
-  const nextL = COURSE.units[next.ui].lessons[next.li];
+  const review = reviewSuggestion(next);
+  const nextL = review ? COURSE.units.flatMap((u) => u.lessons).find((l) => l.id === review.lessonId)! : COURSE.units[next.ui].lessons[next.li];
 
   return (
     <div className="home">
@@ -71,8 +83,8 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
           <button className="continue" onClick={() => open(nextL.id, 'main')}>
             <img src={imageUrl(nextL.concepts[0].id)} alt="" />
             <span>
-              <small>Continuar</small>
-              <b>{unitLabel(next.ui)} · {nextL.title}</b>
+              <small>{review ? `Revisar antes de avançar · acertou ${review.pct}% de primeira` : 'Continuar'}</small>
+              <b>{review ? nextL.title : `${unitLabel(next.ui)} · ${nextL.title}`}</b>
             </span>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
@@ -128,6 +140,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
                   </div>
                   <div className="mode__progress">
                     <div className="mode__meta">{s.started ? <><b>{s.pct}%</b> · {s.done ? 'Concluído' : 'Em andamento'}</> : <span>~10 min</span>}</div>
+                    {attempts(lesson.id, m.id).length > 0 && <div className="mode__meta">{attemptsText(attempts(lesson.id, m.id))}</div>}
                     <div className="bar"><div style={{ width: `${s.pct}%` }} /></div>
                   </div>
                   <button className={`btn ${s.started && !s.done ? 'btn--primary' : s.done ? 'btn--ghost' : ''}`} disabled={disabled} onClick={() => open(lesson.id, m.id)}>

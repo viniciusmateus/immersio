@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EXERCISES, NEEDS_MIC } from '../exercises/registry';
 import { CheckIcon, CrossIcon, MicIcon } from '../exercises/shared';
 import { preload, sfx, stop } from '../lib/audio';
 import { findLesson, imageUrl } from '../lib/course';
 import { buildPlan, MODES } from '../lib/plan';
-import { clearRun, loadRun, runKey, saveRun } from '../lib/progress';
+import { addAttempt, clearRun, loadRun, runKey, saveRun } from '../lib/progress';
 import { micState, requestMic, setMicState, speechSupported } from '../lib/speech';
 import type { LessonMode, ScreenResult } from '../types';
 import SettingsPanel, { GearIcon } from './SettingsPanel';
@@ -28,6 +28,10 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
   const [showText, setShowText] = useState(true);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [nonce, setNonce] = useState(0); // remounts a screen when revisited
+  // The learner confirms before moving on: a finished screen waits here for "Continuar".
+  const [pending, setPending] = useState<ScreenResult | null>(null);
+  const ms = useRef(loadRun(key, plan.length)?.ms ?? 0);
+  const lastTick = useRef(Date.now());
 
   useEffect(() => {
     const r = loadRun(key, plan.length)?.results ?? Array(plan.length).fill(null);
@@ -44,7 +48,11 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
     (r: ScreenResult) => {
       const next = [...results];
       next[index] = r;
-      saveRun(key, next);
+      const now = Date.now();
+      ms.current += Math.min(now - lastTick.current, 60000); // idle gaps don't count
+      lastTick.current = now;
+      saveRun(key, next, ms.current);
+      setPending(null);
       setResults(next);
       // Next unanswered screen after this one, else wrap around to any one left (after jumping ahead via the dots).
       let nextIdx = next.findIndex((x, i) => i > index && !x);
@@ -52,23 +60,27 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
       if (nextIdx < 0) {
         nextIdx = plan.length;
         sfx.done();
+        addAttempt(lesson.id, mode, next, plan.map((s) => s.kind !== 'intro'), ms.current);
       }
       setIndex(nextIdx);
       setNonce((n) => n + 1);
     },
-    [index, key, plan.length, results],
+    [index, key, plan, results, lesson.id, mode],
   );
+
+  const onDone = useCallback((r: ScreenResult) => (plan[index]?.kind === 'intro' ? record(r) : setPending(r)), [plan, index, record]);
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (settingsOpen) return;
       if (e.key === 'Escape') onExit();
+      if (e.key === 'Enter' && pending) (e.preventDefault(), record(pending)); // preventDefault: a focused button must not also click
       if (e.target instanceof HTMLInputElement) return; // typing in a writing exercise
       if (e.key.toLowerCase() === 'p' && !finished) setPaused((p) => !p);
     };
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
-  }, [onExit, finished, settingsOpen]);
+  }, [onExit, finished, settingsOpen, pending, record]);
 
   const screen = plan[index];
   const Exercise = screen ? (EXERCISES[screen.kind] as React.ComponentType<any>) : null;
@@ -114,13 +126,13 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
               <span className="pill pill--bad"><CrossIcon /> {wrong}</span>
             </div>
             <div className="modal__actions">
-              <button className="btn" onClick={() => { clearRun(key); setResults(Array(plan.length).fill(null)); setIndex(0); setNonce((n) => n + 1); }}>Refazer</button>
+              <button className="btn" onClick={() => { clearRun(key); ms.current = 0; setResults(Array(plan.length).fill(null)); setIndex(0); setNonce((n) => n + 1); }}>Refazer</button>
               <button className="btn btn--primary" onClick={onExit}>Voltar ao curso</button>
             </div>
           </div>
         ) : Exercise && screen ? (
           <div className={`player__screen ${paused ? 'is-paused' : ''}`}>
-            <Exercise key={`${index}-${nonce}`} screen={screen} showText={showText} paused={paused || settingsOpen} onDone={record} />
+            <Exercise key={`${index}-${nonce}`} screen={screen} showText={showText} paused={paused || settingsOpen} onDone={onDone} />
             {paused && (
               <button className="paused" onClick={() => setPaused(false)}>
                 <span>Pausado</span>
@@ -151,14 +163,16 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
               const label = `Tela ${i + 1}${sc.kind === 'intro' ? ' · apresentação' : ''}${st === 'ok' ? ' · certo de primeira' : st === 'mixed' ? ' · certo depois de errar' : st === 'bad' ? ' · errado/pulado' : ''}`;
               return (
                 <li key={i} className={`seg seg--${st} ${sc.kind === 'intro' ? 'seg--intro' : ''}`}>
-                  <button title={label} aria-label={label} aria-current={st === 'current' ? 'step' : undefined} onClick={() => { setIndex(i); setNonce((n) => n + 1); setPaused(false); }} />
+                  <button title={label} aria-label={label} aria-current={st === 'current' ? 'step' : undefined} onClick={() => { setIndex(i); setPending(null); setNonce((n) => n + 1); setPaused(false); }} />
                 </li>
               );
             })}
           </ol>
           <span className="track__count">{Math.min(index + 1, plan.length)}<small>/{plan.length}</small></span>
         </div>
-        <button className="link-btn" disabled={finished || needsMicAsk} onClick={() => record({ correct: 0, wrong: 0, skipped: true })}>Pular →</button>
+        {pending
+          ? <button className="btn btn--primary" onClick={() => record(pending)}>Continuar <kbd>Enter</kbd></button>
+          : <button className="link-btn" disabled={finished || needsMicAsk} onClick={() => record({ correct: 0, wrong: 0, skipped: true })}>Pular →</button>}
       </footer>
     </div>
   );
