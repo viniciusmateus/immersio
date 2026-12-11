@@ -1,4 +1,4 @@
-import { COURSE, imageUrl } from '../lib/course';
+import { COURSE, imageUrl, coverId } from '../lib/course';
 import { SEL_UNIT, unitDone, unitLabel, unitPct } from '../lib/steps';
 import type { Profile } from '../lib/profiles';
 import BottomNav from './BottomNav';
@@ -17,7 +17,7 @@ export default function Units({ profile, onSwitchProfile }: { profile: Profile; 
           return (
             <li key={u.id} style={{ ['--unit' as string]: u.color }}>
               <a className={`ucard ${i === current ? 'is-current' : ''}`} href="#/" onClick={() => sessionStorage.setItem(SEL_UNIT, String(i))}>
-                <img draggable={false} src={imageUrl(u.lessons[0].concepts[0].id)} alt="" loading="lazy" />
+                <img draggable={false} src={imageUrl(coverId(u.lessons[0]))} alt="" loading="lazy" />
                 <span className="ucard__num">{u.id === 'u0' ? '★' : i}</span>
                 <small>{unitLabel(i)}</small>
                 <b>{u.title}</b>

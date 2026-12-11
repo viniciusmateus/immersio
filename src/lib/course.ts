@@ -23,3 +23,5 @@ export function findLesson(id: string): { lesson: Lesson; unitIndex: number; les
 
 export const imageUrl = (id: string) => `${import.meta.env.BASE_URL}img/${LANG}/${id}.jpg`;
 export const audioUrl = (id: string, slow = false) => `${import.meta.env.BASE_URL}audio/${LANG}/${id}${slow ? '.slow' : ''}.mp3`;
+
+export const coverId = (l: Lesson) => l.cover ?? l.concepts[0].id;

@@ -1,4 +1,4 @@
-import { COURSE, imageUrl } from '../lib/course';
+import { COURSE, imageUrl, coverId } from '../lib/course';
 import { MODES } from '../lib/plan';
 import { attempts } from '../lib/progress';
 import { attemptsText } from '../lib/score';
@@ -42,7 +42,7 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
             const meta = q.kind === 'redo' ? `Acertou ${q.pct}% de primeira. Vale refazer antes de avançar.` : q.kind === 'review' ? `Feito há ${q.days} dias. Uma reprise rápida fixa melhor.` : 'Próximo passo do curso.';
             return (
               <li key={`${q.lessonId}:${q.mode}`} className={`study__item study__item--${q.kind}`}>
-                <img src={imageUrl(l.concepts[0].id)} alt="" />
+                <img src={imageUrl(coverId(l))} alt="" />
                 <div>
                   <b>{i + 1}. {l.title} · {label(q.mode)} <span className="tag">{KIND[q.kind]}</span></b>
                   <small>{l.unit}</small>

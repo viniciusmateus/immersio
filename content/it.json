@@ -1217,6 +1217,7 @@
         {
           "id": "u6l1",
           "title": "O que já aconteceu",
+          "cover": "treno-arrivato",
           "concepts": [
             {
               "id": "ha-mangiato",
@@ -1271,6 +1272,7 @@
         {
           "id": "u6l2",
           "title": "O que vai acontecer",
+          "cover": "aereo-partira",
           "concepts": [
             {
               "id": "piovera",

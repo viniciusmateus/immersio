@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EXERCISES, NEEDS_MIC } from '../exercises/registry';
 import { CheckIcon, CrossIcon, MicIcon } from '../exercises/shared';
 import { preload, sfx, stop } from '../lib/audio';
-import { findLesson, imageUrl } from '../lib/course';
+import { findLesson, imageUrl, coverId } from '../lib/course';
 import { buildPlan, MODES } from '../lib/plan';
 import { addAttempt, clearRun, loadRun, runKey, saveRun } from '../lib/progress';
 import { micState, requestMic, setMicState, speechSupported } from '../lib/speech';
@@ -118,7 +118,7 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
           </div>
         ) : finished ? (
           <div className="done">
-            <img className="done__photo" src={imageUrl(lesson.concepts[0].id)} alt="" />
+            <img className="done__photo" src={imageUrl(coverId(lesson))} alt="" />
             <h2>Lição concluída!</h2>
             <p className="done__score"><b>{Math.round((correct / Math.max(1, gradedTotal)) * 100)}%</b> de acertos de primeira</p>
             <div className="done__stats">

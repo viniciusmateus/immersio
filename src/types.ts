@@ -9,6 +9,8 @@ export interface Concept {
 export interface Lesson {
   id: string;
   title: string;
+  /** Concept whose photo represents the lesson on cards (default: the first one). */
+  cover?: string;
   concepts: Concept[];
 }
 
