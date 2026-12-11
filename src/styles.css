@@ -385,6 +385,7 @@ kbd {
 .lsn { max-width: 760px; margin: 0 auto; }
 .lsn__head { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 18px clamp(16px, 4vw, 40px); border: 0; background: none; color: #fff; font: 700 20px Figtree, sans-serif; text-align: left; }
 .lsn__head small { display: block; font-size: 14px; font-weight: 500; opacity: .85; }
+.lsn__head { transition: background .25s, color .25s; }
 .lsn__head.is-open { background: color-mix(in srgb, var(--unit) 70%, #fff); color: var(--brand); }
 .lsn__head svg { flex: none; transition: transform .2s; }
 .lsn__head.is-open svg { transform: rotate(180deg); }
@@ -404,9 +405,7 @@ kbd {
 
 .page--units { padding-left: 0; padding-right: 0; }
 .page--units .page__title { padding: 0 clamp(16px, 4vw, 40px); }
-.ucards { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; scrollbar-width: none; }
 .ucards::-webkit-scrollbar { display: none; }
-.ucards > li { flex: 0 0 100%; scroll-snap-align: center; box-sizing: border-box; padding: 0 clamp(16px, 4vw, 40px); max-width: 720px; margin: 0 auto; }
 .ucard { display: grid; align-content: start; gap: 4px; color: var(--ink); text-decoration: none; background: var(--paper); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); padding-bottom: 16px; position: relative; }
 .ucard img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .ucard small, .ucard b { padding: 0 18px; }
@@ -414,3 +413,19 @@ kbd {
 .ucard b { font-size: 24px; line-height: 1.15; color: var(--brand); }
 .ucard__num { position: absolute; top: 12px; left: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--unit); color: #fff; font-weight: 700; }
 .ucard__progress .bar > div { background: var(--unit); }
+
+/* units: 2 rows x N columns, scrolling sideways; the third column peeks so it's clear there is more */
+.ucards { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: min(42vw, 250px); gap: 20px 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 0 clamp(16px, 4vw, 40px) 8px; scroll-padding-left: clamp(16px, 4vw, 40px); }
+.ucards > li { scroll-snap-align: start; min-width: 0; }
+.ucard small, .ucard b { padding: 0 12px; }
+.ucard b { font-size: 16px; }
+.ucard small { font-size: 11px; }
+.ucard__num { width: 30px; height: 30px; font-size: 14px; border-radius: 9px; }
+.ucard__progress { font-size: 12px; }
+/* lessons: smooth open/close */
+.lsn__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
+.lsn__body.is-open { grid-template-rows: 1fr; }
+.lsn__body > .mcards { overflow: hidden; min-height: 0; padding-top: 0; padding-bottom: 0; transition: padding .35s var(--ease); }
+.lsn__body.is-open > .mcards { padding-top: 16px; padding-bottom: 12px; }
+.mcards > li { opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .35s var(--ease); }
+.lsn__body.is-open .mcards > li { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 50ms + 80ms); }

@@ -6,7 +6,7 @@ import BottomNav from './BottomNav';
 export default function Units() {
   const current = Number(sessionStorage.getItem(SEL_UNIT));
   const list = useRef<HTMLUListElement>(null);
-  useEffect(() => { (list.current?.children[current] as HTMLElement | undefined)?.scrollIntoView({ inline: 'center', block: 'nearest' }); }, [current]);
+  useEffect(() => { (list.current?.children[current] as HTMLElement | undefined)?.scrollIntoView({ inline: 'start', block: 'nearest' }); }, [current]);
   return (
     <div className="page page--units">
       <h1 className="page__title">Unidades</h1>

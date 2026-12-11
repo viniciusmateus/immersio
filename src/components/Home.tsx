@@ -74,7 +74,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
                 <span>Lição {li + 1}{lessonSummary(lesson.id, 'main').done ? ' ✓' : ''}<small>{lesson.title}</small></span>
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
               </button>
-              {isOpen && (
+              <div className={`lsn__body ${isOpen ? 'is-open' : ''}`} inert={!isOpen}>
                 <ul className="mcards">
                   {MODES.map((m, n) => {
                     const disabled = m.needsMic && !speechSupported;
@@ -82,7 +82,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
                     const isNext = step?.id === m.id;
                     const hist = attemptsText(attempts(lesson.id, m.id));
                     return (
-                      <li key={m.id}>
+                      <li key={m.id} style={{ ['--i' as string]: n }}>
                         <button className={`mcard ${sm.done ? 'is-done' : ''} ${isNext ? 'is-next' : ''}`} disabled={disabled} onClick={() => open(lesson.id, m.id)}>
                           <span className="mcard__icon">{ICONS[m.id]}</span>
                           <span className="mcard__text">
@@ -97,7 +97,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
                     );
                   })}
                 </ul>
-              )}
+              </div>
             </section>
           );
         })}
