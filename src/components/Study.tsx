@@ -23,8 +23,9 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
   const doneMain = LESSONS.filter((l) => info(l.id, 'main').done).length;
 
   return (
+    <>
+    <Topbar profile={profile} onSwitchProfile={onSwitchProfile} />
     <div className="study">
-      <Topbar profile={profile} onSwitchProfile={onSwitchProfile} />
       <div className="study__head">
         <div>
           <small>Estudar</small>
@@ -64,5 +65,6 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
       <p className="study__trend">{(() => { const t = repeated.map((a) => attemptsText(a)).slice(0, 3); return t.length ? `Exemplos: ${t.join('  ·  ')}` : ''; })()}</p>
       <BottomNav active="study" />
     </div>
+    </>
   );
 }
