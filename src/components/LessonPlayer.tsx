@@ -198,8 +198,10 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
         <span className="counter" aria-label={`Tela ${Math.min(index + 1, plan.length)} de ${plan.length}`}>
           {Math.min(index + 1, plan.length)}<small>/{plan.length}</small>
         </span>
-        {pending
-          ? <button className={`btn btn--primary btn--advance ${autoAdvance ? 'is-auto' : ''}`} style={{ '--advance': `${advanceDelay}s` } as React.CSSProperties} onClick={() => record(pending)}>Continuar <kbd>Enter</kbd></button>
+        {pending && autoAdvance
+          ? <span aria-hidden /> /* moves on by itself after a correct answer */
+          : pending
+          ? <button className="btn btn--primary" onClick={() => record(pending)}>Continuar <kbd>Enter</kbd></button>
           : <button className="link-btn" disabled={finished || needsMicAsk || paused} onClick={() => record({ correct: 0, wrong: 0, skipped: true })}>Pular →</button>}
       </footer>
     </div>

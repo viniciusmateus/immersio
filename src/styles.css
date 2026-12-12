@@ -434,13 +434,3 @@ kbd {
 .slider__ticks .is-on { color: var(--brand); }
 .slider__hint { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); line-height: 1.4; }
 .slider__hint b { color: var(--ink); }
-
-/* Continuar fills up while the lesson moves on by itself */
-.btn--advance { position: relative; overflow: hidden; isolation: isolate; }
-.btn--advance.is-auto::before {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: rgba(255, 255, 255, 0.28); transform-origin: left; transform: scaleX(0);
-  animation: advance-fill var(--advance, 2s) linear forwards;
-}
-@keyframes advance-fill { to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .btn--advance.is-auto::before { animation: none; } }
