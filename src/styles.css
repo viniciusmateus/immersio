@@ -462,3 +462,7 @@ kbd {
 .player__loading { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--brand); animation: spin .8s linear infinite, appear .2s .3s both; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes appear { from { opacity: 0; } }
+
+.prompt-bar__btn { display: contents; }
+.prompt-bar__btn.is-hidden > * { visibility: hidden; }
+.prompt-bar__btn > * { transition: opacity .25s var(--ease); }

@@ -52,9 +52,10 @@ export default function PickImage({ screen, showText, paused, onDone }: Exercise
   return (
     <div className="stage stage--pick">
       <div className="prompt-bar">
-        {(!screen.silent || solved) && <SpeakerButton id={screen.target} />}
+        {/* reading: the buttons keep their place (no jump) but stay hidden until the right answer */}
+        <span className={`prompt-bar__btn ${screen.silent && !solved ? 'is-hidden' : ''}`} inert={screen.silent && !solved}><SpeakerButton id={screen.target} /></span>
         <span className={`prompt-bar__text ${hide && !solved ? 'is-hidden' : ''}`}>{hide && !solved ? (ready ? 'Escute e escolha' : 'Escute…') : text(screen.target)}</span>
-        {(!screen.silent || solved) && <SpeakerButton id={screen.target} slow />}
+        <span className={`prompt-bar__btn ${screen.silent && !solved ? 'is-hidden' : ''}`} inert={screen.silent && !solved}><SpeakerButton id={screen.target} slow /></span>
       </div>
       <div className={`grid grid--${screen.options.length} ${ready ? '' : 'is-waiting'}`} aria-busy={!ready}>
         {screen.options.map((id, i) => (
