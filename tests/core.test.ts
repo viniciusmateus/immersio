@@ -133,3 +133,18 @@ test('every phrase brings at most one new word', async () => {
   }
   assert.deepEqual(bad, []);
 });
+
+test('right answer changes position from one screen to the next', async () => {
+  const { readFileSync } = await import('node:fs');
+  const course = JSON.parse(readFileSync(new URL('../content/it.json', import.meta.url), 'utf8'));
+  for (const u of course.units) for (const l of u.lessons) for (const mode of ['main', 'read', 'listen'] as const) {
+    let prev = -1;
+    for (const s of buildPlan(l.id, l.concepts, mode, true) as { target: string; options?: string[] }[]) {
+      if (!s.options || s.options.length < 4) continue;
+      const pos = s.options.indexOf(s.target);
+      assert.ok(pos >= 0 && new Set(s.options).size === s.options.length);
+      assert.notEqual(pos, prev, `${l.id} ${mode}: same position twice in a row`);
+      prev = pos;
+    }
+  }
+});

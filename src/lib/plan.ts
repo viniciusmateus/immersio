@@ -33,6 +33,32 @@ function options(target: string, seen: string[], all: string[], n: number, rand:
  * blocks of 4: introduce 2 + 2 pictures -> repeat them -> pick EACH of the 4; then a mixed review.
  */
 export function buildPlan(lessonId: string, concepts: Concept[], mode: LessonMode, speech: boolean): Screen[] {
+  return spreadAnswers(planScreens(lessonId, concepts, mode, speech), rng(`${lessonId}:${mode}:pos`));
+}
+
+/**
+ * Moves each right answer to a position drawn from a shuffled bag (all positions once before any repeats),
+ * never the same as the previous screen's: no "it's always the second one".
+ */
+export function spreadAnswers(screens: Screen[], rand: () => number): Screen[] {
+  const bags = new Map<number, number[]>();
+  const last = new Map<number, number>();
+  return screens.map((s) => {
+    if (!('options' in s) || s.options.length < 2) return s;
+    const n = s.options.length;
+    let bag = bags.get(n) ?? [];
+    if (!bag.length) bag = shuffle([...Array(n).keys()], rand);
+    let k = bag.findIndex((p) => p !== last.get(n));
+    if (k < 0) k = 0;
+    const pos = bag.splice(k, 1)[0];
+    bags.set(n, bag);
+    last.set(n, pos);
+    const rest = s.options.filter((o) => o !== s.target);
+    return { ...s, options: [...rest.slice(0, pos), s.target, ...rest.slice(pos)] };
+  });
+}
+
+function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, speech: boolean): Screen[] {
   const rand = rng(`${lessonId}:${mode}`);
   const ids = concepts.map((c) => c.id);
   const out: Screen[] = [];
