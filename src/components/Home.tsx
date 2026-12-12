@@ -3,7 +3,7 @@ import { COURSE } from '../lib/course';
 import { MODES } from '../lib/plan';
 import type { Profile } from '../lib/profiles';
 import { attempts } from '../lib/progress';
-import { lessonSummary, SEL_UNIT as SEL, unitLabel } from '../lib/steps';
+import { isLocked, lessonSummary, LOCKED_HINT, SEL_UNIT as SEL, unitLabel } from '../lib/steps';
 import BottomNav from './BottomNav';
 import { attemptsText } from '../lib/score';
 import { speechSupported } from '../lib/speech';
@@ -67,7 +67,8 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
               <div className={`lsn__body ${isOpen ? 'is-open' : ''}`} inert={!isOpen}>
                 <ul className="mcards">
                   {MODES.map((m, n) => {
-                    const disabled = m.needsMic && !speechSupported;
+                    const locked = isLocked(lesson.id, m.id);
+                    const disabled = (m.needsMic && !speechSupported) || locked;
                     const sm = lessonSummary(lesson.id, m.id);
                     const isNext = step?.id === m.id;
                     const hist = attemptsText(attempts(lesson.id, m.id));
@@ -78,7 +79,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
                           <span className="mcard__text">
                             {isNext && <em>{step!.redo ? 'Revisar' : 'Próximo passo'}</em>}
                             <b>{n + 1}. {m.label}</b>
-                            <small>{sm.started && !sm.done ? `${sm.pct}% · em andamento` : sm.done ? `Concluído${hist ? ` · ${hist}` : ''}` : `${m.hint} · ~10 min`}</small>
+                            <small>{locked ? `🔒 ${LOCKED_HINT}` : sm.started && !sm.done ? `${sm.pct}% · em andamento` : sm.done ? `Concluído${hist ? ` · ${hist}` : ''}` : `${m.hint} · ~10 min`}</small>
                             {sm.started && !sm.done && <span className="bar"><span style={{ width: `${sm.pct}%` }} /></span>}
                           </span>
                           {sm.done && <span className="mcard__check"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg></span>}

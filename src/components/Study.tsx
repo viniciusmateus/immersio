@@ -5,7 +5,7 @@ import type { Profile } from '../lib/profiles';
 import { attempts, doneToday } from '../lib/progress';
 import { attemptsText } from '../lib/score';
 import { useSettings } from '../lib/settings';
-import { availableModes, stepInfo } from '../lib/steps';
+import { availableModes, isLocked, LOCKED_HINT, stepInfo } from '../lib/steps';
 import { buildQueue, type StudyItem } from '../lib/study';
 import type { LessonMode } from '../types';
 import BottomNav from './BottomNav';
@@ -71,10 +71,11 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
                   {items.map((q, i) => {
                     const l = LESSONS.find((x) => x.id === q.lessonId)!;
                     const hist = attemptsText(attempts(q.lessonId, q.mode));
-                    const why = q.kind === 'redo' ? `Acertou ${q.pct}% de primeira${hist ? ` · ${hist}` : ''}` : q.kind === 'review' ? `Feito há ${q.days} dias` : `${MODES.find((m) => m.id === q.mode)!.hint} · ~10 min`;
+                    const locked = isLocked(q.lessonId, q.mode);
+                    const why = locked ? `🔒 ${LOCKED_HINT}` : q.kind === 'redo' ? `Acertou ${q.pct}% de primeira${hist ? ` · ${hist}` : ''}` : q.kind === 'review' ? `Feito há ${q.days} dias` : `${MODES.find((m) => m.id === q.mode)!.hint} · ~10 min`;
                     return (
                       <li key={`${q.lessonId}:${q.mode}`} style={{ ['--i' as string]: i }}>
-                        <button className={`mcard ${++n === 1 ? 'is-next' : ''}`} onClick={() => open(q.lessonId, q.mode)}>
+                        <button className={`mcard ${++n === 1 ? 'is-next' : ''}`} disabled={locked} onClick={() => open(q.lessonId, q.mode)}>
                           <span className="mcard__icon mcard__icon--photo"><img src={imageUrl(coverId(l))} alt="" /></span>
                           <span className="mcard__text">
                             {n === 1 && <em>Comece por aqui</em>}

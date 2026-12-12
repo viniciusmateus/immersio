@@ -125,13 +125,13 @@
               "id": "latte",
               "text": "il latte",
               "pt": "o leite",
-              "query": "\"glass of milk\""
+              "query": "plain:intitle:\"glass of milk\""
             },
             {
               "id": "uovo",
               "text": "un uovo",
               "pt": "um ovo",
-              "query": "egg food white background"
+              "query": "plain:intitle:\"chicken egg\""
             },
             {
               "id": "formaggio",
@@ -182,6 +182,30 @@
               "query": "bird on branch"
             },
             {
+              "id": "macchina",
+              "text": "una macchina",
+              "pt": "um carro",
+              "query": "plain:intitle:white car"
+            },
+            {
+              "id": "porta",
+              "text": "una porta",
+              "pt": "uma porta",
+              "query": "plain:intitle:wooden door"
+            },
+            {
+              "id": "un-fiore",
+              "text": "un fiore",
+              "pt": "uma flor",
+              "query": "single flower close up"
+            },
+            {
+              "id": "mela-verde",
+              "text": "una mela verde",
+              "pt": "uma maçã verde",
+              "query": "green apple"
+            },
+            {
               "id": "macchina-rossa",
               "text": "una macchina rossa",
               "pt": "um carro vermelho",
@@ -192,12 +216,6 @@
               "text": "un fiore giallo",
               "pt": "uma flor amarela",
               "query": "yellow flower"
-            },
-            {
-              "id": "mela-verde",
-              "text": "una mela verde",
-              "pt": "uma maçã verde",
-              "query": "green apple"
             },
             {
               "id": "porta-blu",
@@ -211,12 +229,6 @@
           "id": "u1l3",
           "title": "Números e quantidades",
           "concepts": [
-            {
-              "id": "un-fiore",
-              "text": "un fiore",
-              "pt": "uma flor",
-              "query": "single flower close up"
-            },
             {
               "id": "molti-fiori",
               "text": "molti fiori",
@@ -372,7 +384,8 @@
               "id": "come-stai",
               "text": "Come stai?",
               "pt": "Como você está?",
-              "query": "friends talking"
+              "query": "friends talking",
+              "chunk": true
             }
           ]
         },
@@ -480,7 +493,8 @@
               "id": "va-bene",
               "text": "Va bene!",
               "pt": "Tudo bem!",
-              "query": "OK hand sign"
+              "query": "OK hand sign",
+              "chunk": true
             }
           ]
         },
@@ -534,7 +548,8 @@
               "id": "buon-compleanno",
               "text": "Buon compleanno!",
               "pt": "Feliz aniversário!",
-              "query": "birthday cake candles"
+              "query": "birthday cake candles",
+              "chunk": true
             }
           ]
         }
@@ -631,7 +646,8 @@
               "id": "alza-la-mano",
               "text": "Lei alza la mano.",
               "pt": "Ela levanta a mão.",
-              "query": "student raising hand classroom"
+              "query": "student raising hand classroom",
+              "chunk": true
             },
             {
               "id": "studenti-scrivono",
@@ -731,32 +747,32 @@
             },
             {
               "id": "contadino",
-              "text": "Il contadino lavora nel campo.",
-              "pt": "O agricultor trabalha no campo.",
+              "text": "Il contadino lavora.",
+              "pt": "O agricultor trabalha.",
               "query": "farmer working in field"
             },
             {
               "id": "meccanico",
-              "text": "Il meccanico ripara la macchina.",
-              "pt": "O mecânico conserta o carro.",
+              "text": "Il meccanico lavora.",
+              "pt": "O mecânico trabalha.",
               "query": "mechanic repairing car"
             },
             {
               "id": "dottoressa",
-              "text": "La dottoressa visita un paziente.",
-              "pt": "A médica examina um paciente.",
+              "text": "la dottoressa",
+              "pt": "a médica",
               "query": "female doctor patient"
             },
             {
               "id": "muratore",
-              "text": "Il muratore costruisce un muro.",
-              "pt": "O pedreiro constrói um muro.",
+              "text": "il muratore",
+              "pt": "o pedreiro",
               "query": "bricklayer"
             },
             {
               "id": "cameriere",
-              "text": "Il cameriere serve il caffè.",
-              "pt": "O garçom serve o café.",
+              "text": "il cameriere",
+              "pt": "o garçom",
               "query": "waiter carrying tray"
             }
           ]
@@ -866,7 +882,8 @@
               "id": "carta-di-credito",
               "text": "la carta di credito",
               "pt": "o cartão de crédito",
-              "query": "credit card"
+              "query": "credit card",
+              "chunk": true
             },
             {
               "id": "scontrino",
@@ -950,7 +967,8 @@
               "id": "quanto-costa",
               "text": "Quanto costa?",
               "pt": "Quanto custa?",
-              "query": "price tag"
+              "query": "price tag",
+              "chunk": true
             },
             {
               "id": "prova-vestito",
@@ -960,8 +978,8 @@
             },
             {
               "id": "commesso-aiuta",
-              "text": "Il commesso aiuta il cliente.",
-              "pt": "O vendedor ajuda o cliente.",
+              "text": "Il commesso lavora.",
+              "pt": "O vendedor trabalha.",
               "query": "shop assistant"
             },
             {
@@ -978,8 +996,8 @@
             },
             {
               "id": "pesa-frutta",
-              "text": "Lei pesa la frutta.",
-              "pt": "Ela pesa a fruta.",
+              "text": "Lei compra la frutta.",
+              "pt": "Ela compra fruta.",
               "query": "weighing fruit scale market"
             }
           ]
@@ -1229,13 +1247,15 @@
               "id": "bicchiere-rotto",
               "text": "Il piatto si è rotto.",
               "pt": "O prato quebrou.",
-              "query": "broken glass on floor"
+              "query": "broken glass on floor",
+              "chunk": true
             },
             {
               "id": "foglie-cadute",
               "text": "Le foglie sono cadute.",
               "pt": "As folhas caíram.",
-              "query": "fallen autumn leaves on ground"
+              "query": "fallen autumn leaves on ground",
+              "chunk": true
             },
             {
               "id": "ha-dormito",
@@ -1247,7 +1267,8 @@
               "id": "hanno-vinto",
               "text": "Hanno vinto la partita.",
               "pt": "Ganharam o jogo.",
-              "query": "team celebrating victory trophy"
+              "query": "team celebrating victory trophy",
+              "chunk": true
             },
             {
               "id": "treno-arrivato",
@@ -1265,7 +1286,8 @@
               "id": "ha-scritto",
               "text": "Ha scritto una lettera.",
               "pt": "Escreveu uma carta.",
-              "query": "handwritten letter pen paper"
+              "query": "handwritten letter pen paper",
+              "chunk": true
             }
           ]
         },
@@ -1290,7 +1312,8 @@
               "id": "mangeranno-torta",
               "text": "Mangeranno la torta.",
               "pt": "Vão comer o bolo.",
-              "query": "children birthday cake candles"
+              "query": "children birthday cake candles",
+              "chunk": true
             },
             {
               "id": "aereo-partira",
@@ -1465,7 +1488,8 @@
               "id": "parlano-bar",
               "text": "Parlano al bar.",
               "pt": "Conversam no bar.",
-              "query": "friends talking at cafe table"
+              "query": "friends talking at cafe table",
+              "chunk": true
             },
             {
               "id": "ballano",
@@ -1483,7 +1507,8 @@
               "id": "selfie",
               "text": "Fanno un selfie.",
               "pt": "Tiram uma selfie.",
-              "query": "friends taking selfie"
+              "query": "friends taking selfie",
+              "chunk": true
             },
             {
               "id": "brindano",
@@ -1784,18 +1809,20 @@
               "id": "il-conto",
               "text": "Il conto, per favore.",
               "pt": "A conta, por favor.",
-              "query": "plain:intitle:restaurant bill"
+              "query": "plain:intitle:restaurant bill",
+              "chunk": true
             },
             {
               "id": "famiglia-cena",
               "text": "La famiglia cena insieme.",
               "pt": "A família janta junta.",
-              "query": "family meal"
+              "query": "family meal",
+              "chunk": true
             },
             {
               "id": "pizzaiolo",
-              "text": "Il pizzaiolo prepara la pizza.",
-              "pt": "O pizzaiolo prepara a pizza.",
+              "text": "il pizzaiolo",
+              "pt": "o pizzaiolo",
               "query": "pizza chef oven"
             },
             {
@@ -1874,7 +1901,8 @@
               "id": "castello-sabbia",
               "text": "il castello di sabbia",
               "pt": "o castelo de areia",
-              "query": "sandcastle"
+              "query": "sandcastle",
+              "chunk": true
             }
           ]
         }
@@ -2091,7 +2119,8 @@
               "id": "braccio-ingessato",
               "text": "Ha il braccio ingessato.",
               "pt": "Está com o braço engessado.",
-              "query": "plain:intitle:arm cast"
+              "query": "plain:intitle:arm cast",
+              "chunk": true
             },
             {
               "id": "fa-ginnastica",
@@ -2236,7 +2265,8 @@
               "id": "bandiera",
               "text": "la bandiera italiana",
               "pt": "a bandeira italiana",
-              "query": "Italian flag waving"
+              "query": "Italian flag waving",
+              "chunk": true
             },
             {
               "id": "citta",
@@ -2302,7 +2332,8 @@
               "id": "nonni-nipoti",
               "text": "I nonni e i nipoti.",
               "pt": "Os avós e os netos.",
-              "query": "grandparents with grandchildren"
+              "query": "grandparents with grandchildren",
+              "chunk": true
             },
             {
               "id": "seme",
@@ -2314,7 +2345,8 @@
               "id": "pianta-cresce",
               "text": "La pianta cresce.",
               "pt": "A planta cresce.",
-              "query": "seedling sprout soil"
+              "query": "seedling sprout soil",
+              "chunk": true
             },
             {
               "id": "albero-frutti",
@@ -2345,7 +2377,8 @@
               "id": "lava-denti",
               "text": "Si lava i denti.",
               "pt": "Escova os dentes.",
-              "query": "brushing teeth"
+              "query": "brushing teeth",
+              "chunk": true
             },
             {
               "id": "doccia",
@@ -2447,7 +2480,8 @@
               "id": "pulisce-pavimento",
               "text": "Pulisce il pavimento.",
               "pt": "Limpa o chão.",
-              "query": "mopping floor"
+              "query": "mopping floor",
+              "chunk": true
             },
             {
               "id": "stira",
@@ -2483,7 +2517,8 @@
               "id": "aspirapolvere",
               "text": "Passa l'aspirapolvere.",
               "pt": "Passa o aspirador.",
-              "query": "vacuum cleaning"
+              "query": "vacuum cleaning",
+              "chunk": true
             },
             {
               "id": "apparecchia",
@@ -2513,7 +2548,8 @@
               "id": "spegne-luce",
               "text": "Spegne la luce.",
               "pt": "Apaga a luz.",
-              "query": "light switch"
+              "query": "light switch",
+              "chunk": true
             },
             {
               "id": "dorme",
@@ -2531,7 +2567,8 @@
               "id": "videogiochi",
               "text": "Gioca ai videogiochi.",
               "pt": "Joga videogame.",
-              "query": "child playing video game"
+              "query": "child playing video game",
+              "chunk": true
             },
             {
               "id": "fa-il-bagno",
@@ -2700,13 +2737,15 @@
               "id": "libri-scaffale",
               "text": "I libri sono sullo scaffale.",
               "pt": "Os livros estão na estante.",
-              "query": "books on shelf"
+              "query": "books on shelf",
+              "chunk": true
             },
             {
               "id": "quadro-muro",
               "text": "Il quadro è sul muro.",
               "pt": "O quadro está na parede.",
-              "query": "plain:intitle:paintings on wall"
+              "query": "plain:intitle:paintings on wall",
+              "chunk": true
             },
             {
               "id": "tra-due",
@@ -2724,7 +2763,8 @@
               "id": "spedisce-pacco",
               "text": "Lui spedisce un pacco.",
               "pt": "Ele envia um pacote.",
-              "query": "post office counter parcel"
+              "query": "post office counter parcel",
+              "chunk": true
             },
             {
               "id": "francobollo",
@@ -2791,13 +2831,15 @@
               "id": "torre-pisa",
               "text": "la Torre di Pisa",
               "pt": "a Torre de Pisa",
-              "query": "leaning tower of pisa"
+              "query": "leaning tower of pisa",
+              "chunk": true
             },
             {
               "id": "duomo",
               "text": "il Duomo di Milano",
               "pt": "a Catedral de Milão",
-              "query": "milan cathedral"
+              "query": "milan cathedral",
+              "chunk": true
             },
             {
               "id": "gondola",
@@ -2815,13 +2857,15 @@
               "id": "san-pietro",
               "text": "la Basilica di San Pietro",
               "pt": "a Basílica de São Pedro",
-              "query": "st peter's basilica"
+              "query": "st peter's basilica",
+              "chunk": true
             },
             {
               "id": "pompei",
               "text": "le rovine di Pompei",
               "pt": "as ruínas de Pompeia",
-              "query": "pompeii ruins"
+              "query": "pompeii ruins",
+              "chunk": true
             },
             {
               "id": "faro",
@@ -2863,7 +2907,8 @@
               "id": "giro-barca",
               "text": "Fanno un giro in barca.",
               "pt": "Fazem um passeio de barco.",
-              "query": "boat tour tourists"
+              "query": "boat tour tourists",
+              "chunk": true
             },
             {
               "id": "noleggio-bici",
@@ -3116,7 +3161,8 @@
               "id": "chitarra",
               "text": "Suona la chitarra.",
               "pt": "Toca violão.",
-              "query": "playing guitar"
+              "query": "playing guitar",
+              "chunk": true
             },
             {
               "id": "pianoforte",
@@ -3243,7 +3289,8 @@
               "id": "fermata",
               "text": "la fermata dell'autobus",
               "pt": "o ponto de ônibus",
-              "query": "bus stop"
+              "query": "bus stop",
+              "chunk": true
             },
             {
               "id": "condominio",
@@ -3261,7 +3308,8 @@
               "id": "strisce",
               "text": "le strisce pedonali",
               "pt": "a faixa de pedestres",
-              "query": "zebra crossing"
+              "query": "zebra crossing",
+              "chunk": true
             },
             {
               "id": "lampione",
@@ -3381,7 +3429,8 @@
               "id": "ripara-rubinetto",
               "text": "Ripara il rubinetto.",
               "pt": "Conserta a torneira.",
-              "query": "plumber"
+              "query": "plumber",
+              "chunk": true
             }
           ]
         },
@@ -3399,7 +3448,8 @@
               "id": "vicini-salutano",
               "text": "I vicini si salutano.",
               "pt": "Os vizinhos se cumprimentam.",
-              "query": "plain:intitle:handshake"
+              "query": "plain:intitle:handshake",
+              "chunk": true
             },
             {
               "id": "gioca-cortile",
@@ -3550,7 +3600,8 @@
               "id": "smalto",
               "text": "Si mette lo smalto.",
               "pt": "Passa esmalte.",
-              "query": "painting nails"
+              "query": "painting nails",
+              "chunk": true
             }
           ]
         },
@@ -3731,7 +3782,8 @@
               "id": "contratto",
               "text": "Firmano il contratto.",
               "pt": "Assinam o contrato.",
-              "query": "signing contract pen"
+              "query": "signing contract pen",
+              "chunk": true
             },
             {
               "id": "grafico",
@@ -3797,13 +3849,15 @@
               "id": "pale-eoliche",
               "text": "le pale eoliche",
               "pt": "as turbinas eólicas",
-              "query": "wind turbines"
+              "query": "wind turbines",
+              "chunk": true
             },
             {
               "id": "pannelli-solari",
               "text": "i pannelli solari",
               "pt": "os painéis solares",
-              "query": "solar panels"
+              "query": "solar panels",
+              "chunk": true
             },
             {
               "id": "miniera",
@@ -3815,7 +3869,8 @@
               "id": "petrolio",
               "text": "il pozzo di petrolio",
               "pt": "o poço de petróleo",
-              "query": "oil pump jack"
+              "query": "oil pump jack",
+              "chunk": true
             },
             {
               "id": "diga",
@@ -3827,7 +3882,8 @@
               "id": "centrale",
               "text": "la centrale elettrica",
               "pt": "a usina",
-              "query": "power plant"
+              "query": "power plant",
+              "chunk": true
             }
           ]
         },
@@ -3869,7 +3925,8 @@
               "id": "codice-barre",
               "text": "il codice a barre",
               "pt": "o código de barras",
-              "query": "barcode label"
+              "query": "barcode label",
+              "chunk": true
             },
             {
               "id": "bilancia",
@@ -4159,13 +4216,15 @@
               "id": "pronto-soccorso",
               "text": "il pronto soccorso",
               "pt": "o pronto-socorro",
-              "query": "ambulance emergency department"
+              "query": "ambulance emergency department",
+              "chunk": true
             },
             {
               "id": "uscita",
               "text": "l'uscita di sicurezza",
               "pt": "a saída de emergência",
-              "query": "emergency exit sign"
+              "query": "emergency exit sign",
+              "chunk": true
             }
           ]
         },
@@ -4249,7 +4308,8 @@
               "id": "bufera",
               "text": "la bufera di neve",
               "pt": "a nevasca",
-              "query": "blizzard"
+              "query": "blizzard",
+              "chunk": true
             },
             {
               "id": "uragano",
@@ -4285,7 +4345,8 @@
               "id": "chiama-aiuto",
               "text": "Chiama aiuto.",
               "pt": "Pede ajuda.",
-              "query": "person calling emergency phone"
+              "query": "person calling emergency phone",
+              "chunk": true
             },
             {
               "id": "poliziotto-aiuta",
@@ -4297,25 +4358,29 @@
               "id": "bagnino",
               "text": "Il bagnino salva un nuotatore.",
               "pt": "O salva-vidas resgata um nadador.",
-              "query": "lifeguard rescue"
+              "query": "lifeguard rescue",
+              "chunk": true
             },
             {
               "id": "spengono-fuoco",
               "text": "I pompieri spengono il fuoco.",
               "pt": "Os bombeiros apagam o fogo.",
-              "query": "firefighters hose"
+              "query": "firefighters hose",
+              "chunk": true
             },
             {
               "id": "evacuano",
               "text": "Evacuano l'edificio.",
               "pt": "Evacuam o prédio.",
-              "query": "building evacuation"
+              "query": "building evacuation",
+              "chunk": true
             },
             {
               "id": "allarme",
               "text": "l'allarme antincendio",
               "pt": "o alarme de incêndio",
-              "query": "fire alarm"
+              "query": "fire alarm",
+              "chunk": true
             },
             {
               "id": "salvagente",
@@ -4346,7 +4411,8 @@
               "id": "madre-figlio",
               "text": "la madre e il figlio",
               "pt": "a mãe e o filho",
-              "query": "mother and son"
+              "query": "mother and son",
+              "chunk": true
             },
             {
               "id": "padre-figlia",
@@ -4388,7 +4454,8 @@
               "id": "marito-moglie",
               "text": "marito e moglie",
               "pt": "marido e mulher",
-              "query": "married couple portrait"
+              "query": "married couple portrait",
+              "chunk": true
             }
           ]
         },
@@ -4412,13 +4479,15 @@
               "id": "donazione",
               "text": "la donazione di cibo",
               "pt": "a doação de alimentos",
-              "query": "food donation"
+              "query": "food donation",
+              "chunk": true
             },
             {
               "id": "orto",
               "text": "l'orto comunitario",
               "pt": "a horta comunitária",
-              "query": "community garden"
+              "query": "community garden",
+              "chunk": true
             },
             {
               "id": "messa",
@@ -4436,7 +4505,8 @@
               "id": "sagra",
               "text": "la sagra di paese",
               "pt": "a festa da cidade",
-              "query": "village festival"
+              "query": "village festival",
+              "chunk": true
             },
             {
               "id": "voto",
@@ -4460,7 +4530,8 @@
               "id": "pranzo-domenica",
               "text": "il pranzo della domenica",
               "pt": "o almoço de domingo",
-              "query": "plain:intitle:family lunch"
+              "query": "plain:intitle:family lunch",
+              "chunk": true
             },
             {
               "id": "anniversario",
@@ -4496,7 +4567,8 @@
               "id": "primo-giorno",
               "text": "il primo giorno di scuola",
               "pt": "o primeiro dia de aula",
-              "query": "children school backpack"
+              "query": "children school backpack",
+              "chunk": true
             }
           ]
         },
@@ -4508,7 +4580,8 @@
               "id": "da-mangiare-gatto",
               "text": "Dà da mangiare al gatto.",
               "pt": "Dá comida ao gato.",
-              "query": "feeding cat"
+              "query": "feeding cat",
+              "chunk": true
             },
             {
               "id": "criceto",

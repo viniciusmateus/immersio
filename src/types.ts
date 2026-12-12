@@ -4,6 +4,8 @@ export interface Concept {
   pt: string; // translation (only shown on demand)
   query?: string; // image search term (build scripts only)
   voice?: string;
+  /** Fixed expression or compound name ("Come stai?", "il pronto soccorso"): taught as one piece, may bring several new words. */
+  chunk?: boolean;
 }
 
 export interface Lesson {

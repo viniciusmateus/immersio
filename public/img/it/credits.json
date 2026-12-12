@@ -90,15 +90,15 @@
   "source": "wikimedia"
  },
  "latte": {
-  "page": "https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_and_milk.jpg",
-  "creator": "Mw570",
+  "page": "https://commons.wikimedia.org/wiki/File:Glass_of_milk.jpg",
+  "creator": "Santeri Viinamäki",
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
  "uovo": {
-  "page": "https://commons.wikimedia.org/wiki/File:6-Pack-Chicken-Eggs.jpg",
-  "creator": "Evan-Amos",
-  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:A_brown_chicken_egg_on_white_background.png",
+  "creator": "Leo219",
+  "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
  "formaggio": {
@@ -143,6 +143,30 @@
   "license": "CC BY 2.0",
   "source": "wikimedia"
  },
+ "macchina": {
+  "page": "https://commons.wikimedia.org/wiki/File:Moscow,_Li_Auto_L7_white,_Apr_2026_01.jpg",
+  "creator": "Retired electrician",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "porta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Wooden_door_(Unsplash).jpg",
+  "creator": "Daniel von Appen daniel_von_appen",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "un-fiore": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cherry_flower_close_up.jpg",
+  "creator": "Горбунова М.С.",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "mela-verde": {
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%88%D0%B0%D0%B1%D0%BE%D0%BB%D0%BA%D0%B0_%D0%B2%D0%BE_%D0%9F%D1%80%D0%B5%D1%81%D0%BF%D0%B0.jpg",
+  "creator": "Kiril Simeonovski",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "macchina-rossa": {
   "page": "https://commons.wikimedia.org/wiki/File:VW_Golf_R_Oettinger,_Berlin_(1X7A3947).jpg",
   "creator": "Matti Blume",
@@ -155,22 +179,10 @@
   "license": "CC BY 2.5",
   "source": "wikimedia"
  },
- "mela-verde": {
-  "page": "https://commons.wikimedia.org/wiki/File:%D0%88%D0%B0%D0%B1%D0%BE%D0%BB%D0%BA%D0%B0_%D0%B2%D0%BE_%D0%9F%D1%80%D0%B5%D1%81%D0%BF%D0%B0.jpg",
-  "creator": "Kiril Simeonovski",
-  "license": "CC BY-SA 4.0",
-  "source": "wikimedia"
- },
  "porta-blu": {
   "page": "https://commons.wikimedia.org/wiki/File:Dorfkirche_Sanitz_(main_door),_2025-04-20.jpg",
   "creator": "Radomianin",
   "license": "CC BY-SA 4.0",
-  "source": "wikimedia"
- },
- "un-fiore": {
-  "page": "https://commons.wikimedia.org/wiki/File:Close_Up_Flowers_(48130629771).jpg",
-  "creator": "Kevin M Klerks from Inverhuron, Canada",
-  "license": "CC BY 2.0",
   "source": "wikimedia"
  },
  "molti-fiori": {

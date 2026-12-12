@@ -18,3 +18,6 @@ export const SEL_UNIT = 'immersio.ui.unit';
 export const unitLabel = (i: number) => (COURSE.units[i].id === 'u0' ? 'Introdução' : `Unidade ${COURSE.units[0].id === 'u0' ? i : i + 1}`);
 export const unitPct = (u: Unit) => Math.round(u.lessons.reduce((n, l) => n + lessonSummary(l.id, 'main').pct, 0) / u.lessons.length);
 export const unitDone = (u: Unit) => u.lessons.filter((l) => lessonSummary(l.id, 'main').done).length;
+/** The other steps reinforce what the main lesson teaches: they open only after it is done. */
+export const isLocked = (lessonId: string, mode: LessonMode) => mode !== 'main' && !lessonSummary(lessonId, 'main').done;
+export const LOCKED_HINT = 'Faça a lição principal primeiro';

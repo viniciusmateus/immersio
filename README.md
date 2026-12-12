@@ -8,7 +8,7 @@ Curso de italiano por imersão: nada de tradução. Você vê fotos reais, ouve 
 
 ## Curso
 
-Lição introdutória + 20 unidades × 4 lições · **652 conceitos**, cada um com foto real e voz nativa (normal e lenta).
+Lição introdutória + 20 unidades × 4 lições · **654 conceitos**, cada um com foto real e voz nativa (normal e lenta).
 
 | | Unidade | Lições |
 |---|---|---|
