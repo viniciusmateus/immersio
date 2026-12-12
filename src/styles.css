@@ -457,3 +457,8 @@ kbd {
   .stage--pick .card__photo { flex: 1; aspect-ratio: auto; min-height: 0; }
   .stage--pick .card__photo img { position: absolute; inset: 0; }
 }
+
+/* Waiting for a screen's photos (slow network): a quiet spinner, shown only if it takes a moment */
+.player__loading { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--brand); animation: spin .8s linear infinite, appear .2s .3s both; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes appear { from { opacity: 0; } }

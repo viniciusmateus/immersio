@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EXERCISES, NEEDS_MIC } from '../exercises/registry';
 import { CheckIcon, CrossIcon, MicIcon } from '../exercises/shared';
 import { preload, sfx, stop } from '../lib/audio';
+import { imagesReady, isDecoded, loadImage, screenImages } from '../lib/images';
 import { findLesson, imageUrl, coverId } from '../lib/course';
 import { buildPlan, MODES } from '../lib/plan';
 import { addAttempt, clearRun, loadRun, runKey, saveRun } from '../lib/progress';
@@ -50,6 +51,8 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
     setIndex(Math.max(0, r.findIndex((x) => !x)));
   }, [key, plan.length]);
   useEffect(() => preload(lesson.concepts.map((c) => c.id)), [lesson]);
+  // Photos: the whole lesson starts loading at once; each screen opens only when its own pictures are decoded.
+  useEffect(() => void lesson.concepts.forEach((c) => loadImage(c.id)), [lesson]);
   useEffect(() => () => stop(), []);
   // Keep the phone screen on during a lesson (speaking exercises have no taps for a while). Re-asked when the tab comes back.
   useEffect(() => {
@@ -117,6 +120,15 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
   }, [onExit, finished, settingsOpen, pending, record]);
 
   const screen = plan[index];
+  const screenKey = `${index}-${nonce}`;
+  const [shownKey, setShownKey] = useState('');
+  useEffect(() => {
+    let live = true;
+    imagesReady(screenImages(plan[index])).then(() => live && setShownKey(screenKey));
+    screenImages(plan[index + 1]).forEach(loadImage); // and the next one, first in line
+    return () => void (live = false);
+  }, [screenKey, plan, index]);
+  const imagesIn = shownKey === screenKey || screenImages(screen).every(isDecoded);
   const Exercise = screen ? (EXERCISES[screen.kind] as React.ComponentType<any>) : null;
   // Intro screens only present material: they don't count in the score.
   const graded = results.filter((r, i) => r && plan[i]?.kind !== 'intro') as ScreenResult[];
@@ -193,7 +205,8 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
             </div>
           </div>
         )}
-        {!needsMicAsk && !finished && Exercise && screen ? (
+        {!needsMicAsk && !finished && Exercise && screen && !imagesIn ? <div className="player__loading" aria-label="Carregando" /> : null}
+        {!needsMicAsk && !finished && Exercise && screen && imagesIn ? (
           <div className="player__screen" hidden={paused}>
             <Exercise key={`${index}-${nonce}`} screen={screen} showText={showText} paused={paused || settingsOpen} onDone={onDone} />
           </div>
