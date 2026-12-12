@@ -51,6 +51,20 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
   }, [key, plan.length]);
   useEffect(() => preload(lesson.concepts.map((c) => c.id)), [lesson]);
   useEffect(() => () => stop(), []);
+  // Keep the phone screen on during a lesson (speaking exercises have no taps for a while). Re-asked when the tab comes back.
+  useEffect(() => {
+    let lock: WakeLockSentinel | null = null;
+    const ask = async () => {
+      if (document.visibilityState !== 'visible' || !('wakeLock' in navigator)) return;
+      try { lock = await navigator.wakeLock.request('screen'); } catch { /* battery saver or unsupported: the phone just sleeps as usual */ }
+    };
+    ask();
+    document.addEventListener('visibilitychange', ask);
+    return () => {
+      document.removeEventListener('visibilitychange', ask);
+      lock?.release().catch(() => {});
+    };
+  }, []);
 
   const finished = results.length > 0 && results.every(Boolean) && index >= plan.length;
   const needsMicAsk = wantsMic && mic === 'unknown' && plan.length > 0;

@@ -14,7 +14,7 @@ export default function PickImage({ screen, showText, paused, onDone }: Exercise
   useEffect(() => {
     if (paused) return;
     let live = true;
-    const t = setTimeout(() => say(screen.target).then(() => live && setReady(true)), 350);
+    const t = setTimeout(() => say(screen.target, false, 0.5).then(() => live && setReady(true)), 350);
     const safety = setTimeout(() => live && setReady(true), 9000); // never stuck if the audio never ends
     return () => {
       live = false;
@@ -35,8 +35,9 @@ export default function PickImage({ screen, showText, paused, onDone }: Exercise
           screen.options.forEach((o) => (all[o] = o === id ? 'right' : m[o] ? 'wrong' : 'dim'));
           return all;
         });
-        say(id);
-        setTimeout(() => onDone({ correct: 1, wrong: wrong.current }), 1300);
+        // Next screen as soon as the phrase has been said once more (plus the pause set in Configurações).
+        const t0 = Date.now();
+        say(id).then(() => setTimeout(() => onDone({ correct: 1, wrong: wrong.current }), Math.max(0, 500 - (Date.now() - t0))));
       } else {
         sfx.wrong();
         wrong.current++;
@@ -49,7 +50,7 @@ export default function PickImage({ screen, showText, paused, onDone }: Exercise
 
   const hide = screen.hideText || !showText;
   return (
-    <div className="stage">
+    <div className="stage stage--pick">
       <div className="prompt-bar">
         <SpeakerButton id={screen.target} />
         <span className={`prompt-bar__text ${hide && !solved ? 'is-hidden' : ''}`}>{hide && !solved ? (ready ? 'Escute e escolha' : 'Escute…') : text(screen.target)}</span>

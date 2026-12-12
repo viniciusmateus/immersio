@@ -446,3 +446,14 @@ kbd {
 /* Pictures wait until the voice has finished */
 .grid { transition: opacity .25s var(--ease), filter .25s var(--ease); }
 .grid.is-waiting { pointer-events: none; opacity: .55; filter: saturate(.6); }
+
+/* Phones: the picture grid takes the whole screen (no empty space, no scroll) */
+@media (max-width: 760px) {
+  .player__screen:has(.stage--pick) { align-self: stretch; display: flex; }
+  .stage--pick { flex: 1; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .stage--pick .prompt-bar { flex: none; width: 100%; }
+  .stage--pick .grid { flex: 1; min-height: 0; max-width: none; grid-auto-rows: 1fr; }
+  .stage--pick .card { display: flex; flex-direction: column; min-height: 0; }
+  .stage--pick .card__photo { flex: 1; aspect-ratio: auto; min-height: 0; }
+  .stage--pick .card__photo img { position: absolute; inset: 0; }
+}

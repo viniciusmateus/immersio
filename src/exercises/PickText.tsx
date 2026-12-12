@@ -16,8 +16,9 @@ export default function PickText({ screen, paused, onDone }: ExerciseProps<PickT
       if (id === screen.target) {
         sfx.right();
         setSolved(true);
-        say(id);
-        setTimeout(() => onDone({ correct: 1, wrong: wrong.current }), 1400);
+        // Next screen as soon as the phrase has been said once more (plus the pause set in Configurações).
+        const t0 = Date.now();
+        say(id).then(() => setTimeout(() => onDone({ correct: 1, wrong: wrong.current }), Math.max(0, 500 - (Date.now() - t0))));
       } else {
         sfx.wrong();
         wrong.current++;

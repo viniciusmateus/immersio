@@ -26,8 +26,9 @@ export function stop() {
   speechSynthesis?.cancel();
 }
 
-/** Plays a concept's native recording; falls back to the browser voice if the file is missing. Resolves when done. */
-export function say(id: string, slow = false): Promise<void> {
+/** Plays a concept's native recording; falls back to the browser voice if the file is missing. Resolves when done
+ * (or `early` seconds before the end: the recordings close with a little silence). */
+export function say(id: string, slow = false, early = 0): Promise<void> {
   stop();
   const a = el(audioUrl(id, slow));
   current = a;
@@ -46,6 +47,14 @@ export function say(id: string, slow = false): Promise<void> {
       u.onend = u.onerror = () => resolve();
       speechSynthesis.speak(u);
     };
+    const tick = () => {
+      if (early && a.duration && a.currentTime >= a.duration - early) {
+        a.removeEventListener('timeupdate', tick);
+        done();
+      }
+    };
+    if (early) a.addEventListener('timeupdate', tick);
+    a.addEventListener('ended', () => a.removeEventListener('timeupdate', tick), { once: true });
     a.addEventListener('ended', done);
     a.addEventListener('error', fail);
     a.currentTime = 0;

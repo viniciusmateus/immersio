@@ -15,9 +15,9 @@ export interface Settings {
 
 export const ADVANCE_DELAYS = [
   { s: 0, label: 'Manual', hint: 'espera você apertar Continuar' },
-  { s: 1, label: 'Rápido', hint: '1 segundo' },
-  { s: 2, label: 'Normal', hint: '2 segundos' },
-  { s: 4, label: 'Calmo', hint: '4 segundos' },
+  { s: 0.5, label: 'Rápido', hint: 'meio segundo' },
+  { s: 1.5, label: 'Normal', hint: '1,5 segundo' },
+  { s: 3, label: 'Calmo', hint: '3 segundos' },
 ];
 
 export const STUDY_GOALS = [
@@ -27,7 +27,7 @@ export const STUDY_GOALS = [
   { steps: 16, label: 'Maratona', hint: '16 passos · cerca de 2h40' },
 ];
 
-const DEFAULTS: Settings = { difficulty: 'normal', autoMic: true, studyGoal: 6, advanceDelay: 2 };
+const DEFAULTS: Settings = { difficulty: 'normal', autoMic: true, studyGoal: 6, advanceDelay: 0.5 };
 
 function load(): Settings {
   try {
