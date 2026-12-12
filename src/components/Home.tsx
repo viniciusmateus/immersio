@@ -3,7 +3,7 @@ import { COURSE } from '../lib/course';
 import { MODES } from '../lib/plan';
 import type { Profile } from '../lib/profiles';
 import { attempts } from '../lib/progress';
-import { isLocked, lessonSummary, LOCKED_HINT, SEL_UNIT as SEL, unitLabel } from '../lib/steps';
+import { isLocked, lessonSummary, LOCKED_HINT, SEL_LESSON, SEL_UNIT as SEL, unitLabel } from '../lib/steps';
 import BottomNav from './BottomNav';
 import { attemptsText } from '../lib/score';
 import { speechSupported } from '../lib/speech';
@@ -45,7 +45,16 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
     return Number.isInteger(saved) && saved >= 0 && saved < COURSE.units.length && sessionStorage.getItem(SEL) !== null ? saved : next.ui;
   });
   const unit = COURSE.units[ui];
-  const [openLesson, setOpenLesson] = useState(() => (ui === next.ui ? next.li : 0));
+  // The lesson you were working in stays open when you come back; otherwise the next one in the course.
+  const [openLesson, setOpenLessonState] = useState(() => {
+    const saved = unit.lessons.findIndex((l) => l.id === sessionStorage.getItem(SEL_LESSON));
+    return saved >= 0 ? saved : ui === next.ui ? next.li : 0;
+  });
+  const setOpenLesson = (li: number) => {
+    setOpenLessonState(li);
+    if (li >= 0) sessionStorage.setItem(SEL_LESSON, unit.lessons[li].id);
+    else sessionStorage.removeItem(SEL_LESSON);
+  };
 
   return (
     <div className="home">
@@ -74,7 +83,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
                     const hist = attemptsText(attempts(lesson.id, m.id));
                     return (
                       <li key={m.id} style={{ ['--i' as string]: n }}>
-                        <button className={`mcard ${sm.done ? 'is-done' : ''} ${isNext ? 'is-next' : ''}`} disabled={disabled} onClick={() => open(lesson.id, m.id)}>
+                        <button className={`mcard ${sm.done ? 'is-done' : ''} ${isNext ? 'is-next' : ''}`} disabled={disabled} onClick={() => (sessionStorage.setItem(SEL_LESSON, lesson.id), open(lesson.id, m.id))}>
                           <span className="mcard__icon">{ICONS[m.id]}</span>
                           <span className="mcard__text">
                             {isNext && <em>{step!.redo ? 'Revisar' : 'Próximo passo'}</em>}

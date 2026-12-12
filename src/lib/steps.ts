@@ -15,6 +15,7 @@ export const stepInfo = (lessonId: string, mode: LessonMode): StepInfo => {
 export const availableModes = (): LessonMode[] => MODES.filter((m) => !(m.needsMic && !speechSupported)).map((m) => m.id);
 
 export const SEL_UNIT = 'immersio.ui.unit';
+export const SEL_LESSON = 'immersio.ui.lesson';
 export const unitLabel = (i: number) => (COURSE.units[i].id === 'u0' ? 'Introdução' : `Unidade ${COURSE.units[0].id === 'u0' ? i : i + 1}`);
 export const unitPct = (u: Unit) => Math.round(u.lessons.reduce((n, l) => n + lessonSummary(l.id, 'main').pct, 0) / u.lessons.length);
 export const unitDone = (u: Unit) => u.lessons.filter((l) => lessonSummary(l.id, 'main').done).length;

@@ -96,6 +96,7 @@ kbd {
 .step--mixed { background: #fbeed0; border-color: transparent; color: #9a6a00; }
 .step--bad { background: var(--bad-soft); border-color: transparent; color: var(--bad); }
 .step--current { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 0 0 3px rgba(242, 193, 78, .8); }
+.pause__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .pause__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 13px; color: var(--ink-3); }
 .pause__legend span { display: inline-flex; align-items: center; gap: 6px; }
 .pause__legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
@@ -441,3 +442,7 @@ kbd {
   .write.is-typing > .card--big { max-width: min(150px, 40vw); }
   .write.is-typing .write__panel { gap: 10px; }
 }
+
+/* Pictures wait until the voice has finished */
+.grid { transition: opacity .25s var(--ease), filter .25s var(--ease); }
+.grid.is-waiting { pointer-events: none; opacity: .55; filter: saturate(.6); }

@@ -173,7 +173,10 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
             <div className="pause__legend" aria-hidden>
               <span><i className="step--ok" />certo</span><span><i className="step--mixed" />depois de errar</span><span><i className="step--bad" />errado/pulado</span>
             </div>
-            <button className="btn btn--primary" onClick={() => setPaused(false)}>Continuar <kbd>P</kbd></button>
+            <div className="pause__actions">
+              <button className="btn" onClick={() => { setPaused(false); record(pending ?? { correct: 0, wrong: 0, skipped: true }); }}>Pular esta tela</button>
+              <button className="btn btn--primary" onClick={() => setPaused(false)}>Continuar <kbd>P</kbd></button>
+            </div>
           </div>
         )}
         {!needsMicAsk && !finished && Exercise && screen ? (
@@ -198,11 +201,9 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
         <span className="counter" aria-label={`Tela ${Math.min(index + 1, plan.length)} de ${plan.length}`}>
           {Math.min(index + 1, plan.length)}<small>/{plan.length}</small>
         </span>
-        {pending && autoAdvance
-          ? <span aria-hidden /> /* moves on by itself after a correct answer */
-          : pending
+        {pending && !autoAdvance
           ? <button className="btn btn--primary" onClick={() => record(pending)}>Continuar <kbd>Enter</kbd></button>
-          : <button className="link-btn" disabled={finished || needsMicAsk || paused} onClick={() => record({ correct: 0, wrong: 0, skipped: true })}>Pular →</button>}
+          : <span aria-hidden />}
       </footer>
     </div>
   );

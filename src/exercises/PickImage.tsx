@@ -8,17 +8,25 @@ export default function PickImage({ screen, showText, paused, onDone }: Exercise
   const [marks, setMarks] = useState<Record<string, Mark>>({});
   const [solved, setSolved] = useState(false);
   const wrong = useRef(0);
+  // The pictures wake up only after the phrase has been heard in full.
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (paused) return;
-    const t = setTimeout(() => say(screen.target), 350);
-    return () => clearTimeout(t);
+    let live = true;
+    const t = setTimeout(() => say(screen.target).then(() => live && setReady(true)), 350);
+    const safety = setTimeout(() => live && setReady(true), 9000); // never stuck if the audio never ends
+    return () => {
+      live = false;
+      clearTimeout(t);
+      clearTimeout(safety);
+    };
   }, [screen, paused]);
 
   const pick = useCallback(
     (i: number) => {
       const id = screen.options[i];
-      if (solved || marks[id]) return;
+      if (!ready || solved || marks[id]) return;
       if (id === screen.target) {
         sfx.right();
         setSolved(true);
@@ -35,7 +43,7 @@ export default function PickImage({ screen, showText, paused, onDone }: Exercise
         setMarks((m) => ({ ...m, [id]: 'wrong' }));
       }
     },
-    [screen, solved, marks, onDone],
+    [ready, screen, solved, marks, onDone],
   );
   useNumberKeys(screen.options.length, pick, !paused);
 
@@ -44,10 +52,10 @@ export default function PickImage({ screen, showText, paused, onDone }: Exercise
     <div className="stage">
       <div className="prompt-bar">
         <SpeakerButton id={screen.target} />
-        <span className={`prompt-bar__text ${hide && !solved ? 'is-hidden' : ''}`}>{hide && !solved ? 'Escute e escolha' : text(screen.target)}</span>
+        <span className={`prompt-bar__text ${hide && !solved ? 'is-hidden' : ''}`}>{hide && !solved ? (ready ? 'Escute e escolha' : 'Escute…') : text(screen.target)}</span>
         <SpeakerButton id={screen.target} slow />
       </div>
-      <div className={`grid grid--${screen.options.length}`}>
+      <div className={`grid grid--${screen.options.length} ${ready ? '' : 'is-waiting'}`} aria-busy={!ready}>
         {screen.options.map((id, i) => (
           <PhotoCard key={id} id={id} index={i} mark={marks[id]} onClick={() => pick(i)} caption={null} />
         ))}
