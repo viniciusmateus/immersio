@@ -58,7 +58,7 @@
               "id": "ragazzo-corre",
               "text": "Il ragazzo corre.",
               "pt": "O menino corre.",
-              "query": "boy running"
+              "query": "plain:intitle:Unsplash running"
             },
             {
               "id": "ragazza-legge",
