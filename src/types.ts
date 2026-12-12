@@ -35,7 +35,7 @@ export interface Course {
 /** Pictures with captions; the learner just listens (and may repeat). */
 export interface IntroScreen { kind: 'intro'; items: string[] }
 /** Hear (and maybe read) a phrase, click the matching picture. */
-export interface PickImageScreen { kind: 'pick-image'; target: string; options: string[]; hideText?: boolean }
+export interface PickImageScreen { kind: 'pick-image'; target: string; options: string[]; hideText?: boolean; /** reading: no voice until the right picture is picked */ silent?: boolean }
 /** See one picture, click the matching phrase. */
 export interface PickTextScreen { kind: 'pick-text'; target: string; options: string[] }
 /** See a picture + phrase, say it out loud. */

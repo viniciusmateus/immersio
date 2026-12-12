@@ -148,3 +148,9 @@ test('right answer changes position from one screen to the next', async () => {
     }
   }
 });
+
+test('reading mode: pictures are chosen in silence', () => {
+  const concepts = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, text: id, pt: id }));
+  const plan = buildPlan('t', concepts, 'read', true) as { kind: string; silent?: boolean }[];
+  assert.ok(plan.filter((s) => s.kind === 'pick-image').every((s) => s.silent));
+});

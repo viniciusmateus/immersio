@@ -69,7 +69,7 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
   }
   if (mode === 'read') {
     for (const t of shuffle(ids, rand)) out.push({ kind: 'pick-text', target: t, options: options(t, ids, ids, 4, rand) });
-    for (const t of shuffle(ids, rand)) out.push({ kind: 'pick-image', target: t, options: options(t, ids, ids, 4, rand) });
+    for (const t of shuffle(ids, rand)) out.push({ kind: 'pick-image', target: t, options: options(t, ids, ids, 4, rand), silent: true });
     return out;
   }
   if (mode === 'write') return writePlan(shuffle(ids, rand).slice(0, 8), rand); // 8 phrases x 4 stages = 32 screens

@@ -9,10 +9,10 @@ export default function PickImage({ screen, showText, paused, onDone }: Exercise
   const [solved, setSolved] = useState(false);
   const wrong = useRef(0);
   // The pictures wake up only after the phrase has been heard in full.
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(!!screen.silent);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || screen.silent) return; // reading: the eyes do the work, the voice comes after the right answer
     let live = true;
     const t = setTimeout(() => say(screen.target, false, 0.5).then(() => live && setReady(true)), 350);
     const safety = setTimeout(() => live && setReady(true), 9000); // never stuck if the audio never ends
@@ -48,13 +48,13 @@ export default function PickImage({ screen, showText, paused, onDone }: Exercise
   );
   useNumberKeys(screen.options.length, pick, !paused);
 
-  const hide = screen.hideText || !showText;
+  const hide = !screen.silent && (screen.hideText || !showText); // reading always shows the phrase
   return (
     <div className="stage stage--pick">
       <div className="prompt-bar">
-        <SpeakerButton id={screen.target} />
+        {(!screen.silent || solved) && <SpeakerButton id={screen.target} />}
         <span className={`prompt-bar__text ${hide && !solved ? 'is-hidden' : ''}`}>{hide && !solved ? (ready ? 'Escute e escolha' : 'Escute…') : text(screen.target)}</span>
-        <SpeakerButton id={screen.target} slow />
+        {(!screen.silent || solved) && <SpeakerButton id={screen.target} slow />}
       </div>
       <div className={`grid grid--${screen.options.length} ${ready ? '' : 'is-waiting'}`} aria-busy={!ready}>
         {screen.options.map((id, i) => (
