@@ -36,6 +36,7 @@ export default function Write({ screen, paused, onDone }: ExerciseProps<WriteScr
   const { stage } = screen;
   const strict = getSettings().difficulty === 'perfect';
   const blanks = useMemo(() => (stage === 'fill' ? blanksFor(screen.target, phrase) : new Set<number>()), [stage, screen.target, phrase]);
+  const order = useMemo(() => [...blanks].sort((a, b) => a - b), [blanks]);
   const [value, setValue] = useState('');
   const [letters, setLetters] = useState<Record<number, string>>({});
   const [badLetters, setBadLetters] = useState<Set<number>>(new Set());
@@ -47,6 +48,16 @@ export default function Write({ screen, paused, onDone }: ExerciseProps<WriteScr
   const lastFocus = useRef<HTMLInputElement | null>(null);
   const audio = stage !== 'see';
   const solved = feedback?.kind === 'ok' || feedback?.kind === 'accents';
+  const [typing, setTyping] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  /** Phone keyboard: keep what you type in view (the photo shrinks while typing). */
+  const onFocusIn = () => {
+    setTyping(true);
+    setTimeout(() => panelRef.current?.scrollIntoView({ block: 'end', behavior: 'smooth' }), 350);
+  };
+  const onFocusOut = (e: React.FocusEvent) => {
+    if (!panelRef.current?.contains(e.relatedTarget as Node)) setTyping(false);
+  };
 
   useEffect(() => {
     if (paused) return;
@@ -81,6 +92,9 @@ export default function Write({ screen, paused, onDone }: ExerciseProps<WriteScr
       }
       setBadLetters(bad);
       status = bad.size ? 'wrong' : accents ? 'accents' : 'ok';
+      // Straight to the first wrong letter, selected: typing replaces it.
+      const firstBad = order.find((i) => bad.has(i));
+      if (firstBad !== undefined && wrong.current + 1 < MAX_TRIES) requestAnimationFrame(() => boxes.current.get(firstBad)?.select());
     } else {
       if (!value.trim()) return;
       const r = checkWritten(phrase, value, strict);
@@ -100,7 +114,7 @@ export default function Write({ screen, paused, onDone }: ExerciseProps<WriteScr
     setFeedback({ kind: status, words });
     say(screen.target);
     setTimeout(() => finish(true), status === 'accents' ? 2200 : 1400);
-  }, [solved, feedback, stage, blanks, letters, phrase, strict, value, screen.target, finish]);
+  }, [solved, feedback, stage, blanks, order, letters, phrase, strict, value, screen.target, finish]);
 
   useEffect(() => {
     if (paused) return;
@@ -134,23 +148,22 @@ export default function Write({ screen, paused, onDone }: ExerciseProps<WriteScr
     });
   };
 
-  const order = useMemo(() => [...blanks].sort((a, b) => a - b), [blanks]);
   const focusNext = (i: number) => {
     const n = order[order.indexOf(i) + 1];
-    if (n !== undefined) boxes.current.get(n)?.focus();
+    if (n !== undefined) boxes.current.get(n)?.select();
   };
   const focusPrev = (i: number) => {
     const p = order[order.indexOf(i) - 1];
-    if (p !== undefined) boxes.current.get(p)?.focus();
+    if (p !== undefined) boxes.current.get(p)?.select();
   };
 
   const locked = solved || feedback?.kind === 'reveal';
   const hint = phrase.replace(/\p{L}/gu, '_');
 
   return (
-    <div className={`stage ${stage === 'hear' ? '' : 'stage--split'} write`}>
+    <div className={`stage ${stage === 'hear' ? '' : 'stage--split'} write ${typing ? 'is-typing' : ''}`}>
       {stage === 'hear' ? null : <PhotoCard id={screen.target} big caption={null} />}
-      <div className="write__panel">
+      <div className="write__panel" ref={panelRef} onFocus={onFocusIn} onBlur={onFocusOut}>
         <p className="stage__prompt">{PROMPTS[stage]}</p>
         {audio && (
           <div className={`speak__listen ${stage === 'hear' ? 'write__ear' : ''}`}>
@@ -176,15 +189,26 @@ export default function Write({ screen, paused, onDone }: ExerciseProps<WriteScr
                   autoCorrect="off"
                   spellCheck={false}
                   aria-label={`Letra ${order.indexOf(i) + 1}`}
-                  onFocus={(e) => (lastFocus.current = e.currentTarget)}
+                  onFocus={(e) => {
+                    lastFocus.current = e.currentTarget;
+                    e.currentTarget.select(); // a tap on a filled box: the next letter replaces it
+                  }}
+                  onClick={(e) => e.currentTarget.select()}
                   onChange={(e) => {
-                    const v = [...e.target.value].pop() ?? '';
+                    // Keep the letter just typed, wherever the phone put the cursor.
+                    const old = letters[i] ?? '';
+                    const chars = [...e.target.value];
+                    const v = chars.length > 1 ? (chars.find((c) => c !== old) ?? chars[chars.length - 1]) : (chars[0] ?? '');
                     setLetters((l) => ({ ...l, [i]: v }));
                     setBadLetters((b) => (b.has(i) ? new Set([...b].filter((x) => x !== i)) : b));
                     if (v) focusNext(i);
                   }}
+                  onBeforeInput={(e) => {
+                    // Android keyboards often send no Backspace key: an empty box going back.
+                    if ((e.nativeEvent as InputEvent).inputType === 'deleteContentBackward' && !letters[i]) focusPrev(i);
+                  }}
                   onKeyDown={(e) => {
-                    if (e.key === 'Backspace' && !letters[i]) focusPrev(i);
+                    if (e.key === 'Backspace' && !letters[i]) (e.preventDefault(), focusPrev(i));
                     if (e.key === 'ArrowLeft') focusPrev(i);
                     if (e.key === 'ArrowRight') focusNext(i);
                   }}
