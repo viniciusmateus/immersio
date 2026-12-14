@@ -1,4 +1,5 @@
 import type { Concept, LessonMode, Screen, WriteScreen, WriteStage } from '../types';
+import { conflictRule, shareNoun, type Conflict } from './similar.ts';
 
 /** Small seeded RNG so a lesson's order is stable between reloads (progress keeps its meaning). */
 export function rng(seed: string) {
@@ -20,20 +21,21 @@ export function shuffle<T>(arr: T[], rand: () => number): T[] {
   return a;
 }
 
-/** Target + distractors. Prefers concepts already seen; tops up with unseen ones (learners solve those by elimination). */
-function options(target: string, seen: string[], all: string[], n: number, rand: () => number): string[] {
-  const pool = shuffle(seen.filter((id) => id !== target), rand);
-  const extra = shuffle(all.filter((id) => id !== target && !seen.includes(id)), rand);
-  const picked = [...pool, ...extra].slice(0, n - 1);
-  return shuffle([target, ...picked], rand);
+/** What a plan needs besides the lesson's own concepts. */
+export interface PlanContext {
+  /** True when two concepts must never be options of the same question (one picture could fit both). */
+  conflicts?: Conflict;
+  /** Distractors to borrow when the lesson alone has fewer than 3 that fit: nearest lessons first. */
+  reserve?: Concept[];
 }
 
 /**
  * Builds the screens of one lesson. Main mode follows the immersion pattern:
- * blocks of 4: introduce 2 + 2 pictures -> repeat them -> pick EACH of the 4; then a mixed review.
+ * blocks of 4: introduce 2 + 2 pictures -> repeat them -> pick EACH of the 4; then a review of the least practised.
+ * Every question has 4 options, none of which could also fit the picture or phrase asked.
  */
-export function buildPlan(lessonId: string, concepts: Concept[], mode: LessonMode, speech: boolean): Screen[] {
-  return spreadAnswers(planScreens(lessonId, concepts, mode, speech), rng(`${lessonId}:${mode}:pos`));
+export function buildPlan(lessonId: string, concepts: Concept[], mode: LessonMode, speech: boolean, ctx: PlanContext = {}): Screen[] {
+  return spreadAnswers(planScreens(lessonId, concepts, mode, speech, ctx), rng(`${lessonId}:${mode}:pos`));
 }
 
 /**
@@ -58,24 +60,47 @@ export function spreadAnswers(screens: Screen[], rand: () => number): Screen[] {
   });
 }
 
-function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, speech: boolean): Screen[] {
+function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, speech: boolean, ctx: PlanContext): Screen[] {
   const rand = rng(`${lessonId}:${mode}`);
   const ids = concepts.map((c) => c.id);
+  const byId = new Map([...(ctx.reserve ?? []), ...concepts].map((c) => [c.id, c]));
+  const conflicts = ctx.conflicts ?? conflictRule();
+  const clash = (a: string, b: string) => conflicts(byId.get(a)!, byId.get(b)!);
+  const near = (a: string, b: string) => clash(a, b) || shareNoun(byId.get(a)!, byId.get(b)!);
+  const reserve = (ctx.reserve ?? []).map((c) => c.id).filter((id) => !ids.includes(id));
+
+  /**
+   * Target + 3 distractors, never one that could also fit. Taken from the first group that has them:
+   * `first` (the block just taught) -> concepts already seen -> the rest of the lesson -> borrowed ones.
+   */
+  const options = (t: string, first: string[], seen: string[]): string[] => {
+    const picked: string[] = [];
+    for (const tier of [shuffle(first, rand), shuffle(seen, rand), shuffle(ids, rand), reserve])
+      for (const id of tier) if (picked.length < 3 && id !== t && !picked.includes(id) && !clash(t, id)) picked.push(id);
+    return shuffle([t, ...picked], rand);
+  };
+
+  /** Questions asked so far, to keep repeats apart. */
+  const asked: string[] = [];
   const out: Screen[] = [];
+  const ask = (s: Screen & { target: string }) => (out.push(s), asked.push(s.target));
+  /** Puts `items` in an order where nothing comes back too soon (see `spaced`) after what was already asked. */
+  const order = (items: string[]) => spaced(items, asked, near);
 
   if (mode === 'listen') {
-    for (const t of shuffle([...ids, ...ids], rand)) out.push({ kind: 'pick-image', target: t, options: options(t, ids, ids, 4, rand), hideText: true });
+    // Two rounds: every phrase once, then every phrase once more, in another order.
+    for (let round = 0; round < 2; round++) for (const t of order(shuffle(ids, rand))) ask({ kind: 'pick-image', target: t, options: options(t, [], ids), hideText: true });
     return out;
   }
   if (mode === 'read') {
-    for (const t of shuffle(ids, rand)) out.push({ kind: 'pick-text', target: t, options: options(t, ids, ids, 4, rand) });
-    for (const t of shuffle(ids, rand)) out.push({ kind: 'pick-image', target: t, options: options(t, ids, ids, 4, rand), silent: true });
+    for (const t of order(shuffle(ids, rand))) ask({ kind: 'pick-text', target: t, options: options(t, [], ids) });
+    for (const t of order(shuffle(ids, rand))) ask({ kind: 'pick-image', target: t, options: options(t, [], ids), silent: true });
     return out;
   }
   if (mode === 'write') return writePlan(shuffle(ids, rand).slice(0, 8), rand); // 8 phrases x 4 stages = 32 screens
   if (mode === 'speak') {
-    for (const t of ids) out.push({ kind: 'speak', target: t });
-    for (const t of shuffle(ids, rand).slice(0, 6)) out.push({ kind: 'speak', target: t });
+    for (const t of ids) ask({ kind: 'speak', target: t });
+    for (const t of order(shuffle(ids, rand)).slice(0, 6)) ask({ kind: 'speak', target: t });
     return out;
   }
 
@@ -83,6 +108,10 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
   const blocks = chunk(ids, 4);
   if (blocks.length > 1 && blocks[blocks.length - 1].length === 1) blocks[blocks.length - 2].push(...blocks.pop()!);
   const seen: string[] = [];
+  /** How often each concept was asked, and when last: the review goes to the least practised. */
+  const times = (id: string) => asked.filter((x) => x === id).length;
+  const lastAsked = (id: string) => asked.lastIndexOf(id);
+  const leastPractised = (pool: string[]) => [...pool].sort((a, b) => times(a) - times(b) || lastAsked(a) - lastAsked(b));
   for (const block of blocks) {
     for (const pair of chunk(block, 2)) {
       out.push({ kind: 'intro', items: pair });
@@ -90,19 +119,50 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
     }
     const earlier = [...seen];
     seen.push(...block);
-    for (const t of shuffle(block, rand)) {
-      out.push({ kind: 'pick-image', target: t, options: block.length >= 2 ? shuffle(block.slice(0, 4), rand) : options(t, seen, seen, Math.min(4, seen.length), rand) });
-    }
-    // Mix in what came before, so earlier blocks aren't forgotten.
-    for (const t of shuffle(earlier, rand).slice(0, 2)) out.push({ kind: 'pick-image', target: t, options: options(t, seen, seen, 4, rand) });
+    for (const t of order(shuffle(block, rand))) ask({ kind: 'pick-image', target: t, options: options(t, block, seen) });
+    // Bring back the 2 earlier concepts that went longest without a question, so earlier blocks aren't forgotten.
+    for (const t of order(leastPractised(earlier).slice(0, 2))) ask({ kind: 'pick-image', target: t, options: options(t, [], seen) });
   }
-  // Mixed review: listening without text, reading, writing, speaking.
-  const review = shuffle(ids, rand);
-  review.slice(0, 4).forEach((t) => out.push({ kind: 'pick-image', target: t, options: options(t, ids, ids, 4, rand), hideText: true }));
-  review.slice(4, 8).forEach((t) => out.push({ kind: 'pick-text', target: t, options: options(t, ids, ids, 4, rand) }));
-  shuffle(ids, rand).slice(0, 2).forEach((t) => out.push({ kind: 'write', target: t, stage: 'fill' }));
-  if (speech) shuffle(ids, rand).slice(0, 3).forEach((t) => out.push({ kind: 'speak', target: t }));
+  // Review, least practised first: listening without text, reading, writing, speaking.
+  for (const t of order(leastPractised(ids).slice(0, 4))) ask({ kind: 'pick-image', target: t, options: options(t, [], ids), hideText: true });
+  for (const t of order(leastPractised(ids).slice(0, 4))) ask({ kind: 'pick-text', target: t, options: options(t, [], ids) });
+  for (const t of order(leastPractised(ids).slice(0, 2))) ask({ kind: 'write', target: t, stage: 'fill' });
+  if (speech) for (const t of order(leastPractised(ids).slice(0, 3))) ask({ kind: 'speak', target: t });
   return out;
+}
+
+/**
+ * Orders `items` (preferred order) so that, after the `before` sequence: the same phrase never comes back
+ * within 3 questions, and phrases about the same thing ("un cane grande", "Il cane salta.") are not back to back.
+ * Stays as close as it can to the preferred order; looks ahead so the last ones aren't left with no good place.
+ * Rules are relaxed one by one only when a lesson leaves no choice.
+ */
+export function spaced(items: string[], before: string[], near: (a: string, b: string) => boolean): string[] {
+  type Rule = (t: string, seq: string[]) => boolean;
+  const rules: Rule[] = [
+    (t, seq) => !seq.slice(-3).includes(t) && !seq.slice(-2).some((x) => near(x, t)),
+    (t, seq) => !seq.slice(-3).includes(t) && !seq.slice(-1).some((x) => near(x, t)),
+    (t, seq) => !seq.slice(-2).includes(t),
+  ];
+  for (const ok of rules) {
+    let budget = 5000; // lessons have ~8 phrases: the search is tiny, the cap only guards against odd input
+    const seq = [...before];
+    const go = (left: string[]): string[] | null => {
+      if (!left.length) return [];
+      for (let i = 0; i < left.length && budget-- > 0; i++) {
+        const t = left[i];
+        if (!ok(t, seq)) continue;
+        seq.push(t);
+        const rest = go([...left.slice(0, i), ...left.slice(i + 1)]);
+        seq.pop();
+        if (rest) return [t, ...rest];
+      }
+      return null;
+    };
+    const found = go(items);
+    if (found) return found;
+  }
+  return items;
 }
 
 export const WRITE_STAGES: WriteStage[] = ['fill', 'see-hear', 'see', 'hear'];

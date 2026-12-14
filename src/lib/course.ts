@@ -1,5 +1,7 @@
 import it from '../../content/it.json';
 import type { Concept, Course, Lesson } from '../types';
+import type { PlanContext } from './plan';
+import { conflictRule } from './similar';
 
 export const COURSE = it as Course;
 const LANG = COURSE.language;
@@ -25,3 +27,13 @@ export const imageUrl = (id: string) => `${import.meta.env.BASE_URL}img/${LANG}/
 export const audioUrl = (id: string, slow = false) => `${import.meta.env.BASE_URL}audio/${LANG}/${id}${slow ? '.slow' : ''}.mp3`;
 
 export const coverId = (l: Lesson) => l.cover ?? l.concepts[0].id;
+
+const conflicts = conflictRule(COURSE.confusable);
+const lessons = COURSE.units.flatMap((u) => u.lessons);
+
+/** Options rules for a lesson; borrowed distractors come from the nearest lessons, earlier ones first. */
+export function planContext(lessonId: string): PlanContext {
+  const i = lessons.findIndex((l) => l.id === lessonId);
+  const near = [...lessons.slice(0, i).reverse(), ...lessons.slice(i + 1)];
+  return { conflicts, reserve: near.flatMap((l) => l.concepts) };
+}

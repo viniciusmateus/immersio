@@ -52,13 +52,15 @@
               "id": "donna",
               "text": "una donna",
               "pt": "uma mulher",
-              "query": "\"portrait of a woman\" smiling photograph"
+              "query": "\"portrait of a woman\" smiling photograph",
+              "focus": 0.6
             },
             {
               "id": "ragazzo-corre",
               "text": "Il ragazzo corre.",
               "pt": "O menino corre.",
-              "query": "plain:intitle:Unsplash running"
+              "query": "plain:intitle:Unsplash running",
+              "focus": 0.27
             },
             {
               "id": "ragazza-legge",
@@ -179,19 +181,22 @@
               "id": "uccello",
               "text": "un uccello",
               "pt": "um pássaro",
-              "query": "bird on branch"
+              "query": "bird on branch",
+              "focus": 0.75
             },
             {
               "id": "macchina",
               "text": "una macchina",
               "pt": "um carro",
-              "query": "plain:intitle:white car"
+              "query": "plain:intitle:white car",
+              "focus": 0.3
             },
             {
               "id": "porta",
               "text": "una porta",
               "pt": "uma porta",
-              "query": "plain:intitle:wooden door"
+              "query": "front door house closed",
+              "focus": 0.75
             },
             {
               "id": "un-fiore",
@@ -203,13 +208,15 @@
               "id": "mela-verde",
               "text": "una mela verde",
               "pt": "uma maçã verde",
-              "query": "green apple"
+              "query": "plain:intitle:Granny Smith",
+              "focus": 0.35
             },
             {
               "id": "macchina-rossa",
               "text": "una macchina rossa",
               "pt": "um carro vermelho",
-              "query": "red car"
+              "query": "red car",
+              "focus": 0.4
             },
             {
               "id": "fiore-giallo",
@@ -287,7 +294,8 @@
               "id": "cane-piccolo",
               "text": "un cane piccolo",
               "pt": "um cachorro pequeno",
-              "query": "chihuahua dog"
+              "query": "chihuahua dog",
+              "focus": 0.65
             },
             {
               "id": "casa-grande",
@@ -311,7 +319,8 @@
               "id": "bambina-triste",
               "text": "La bambina è triste.",
               "pt": "A menina está triste.",
-              "query": "sad girl crying"
+              "query": "sad girl crying",
+              "focus": 0.35
             },
             {
               "id": "gatto-dorme",
@@ -348,13 +357,15 @@
               "id": "buongiorno",
               "text": "Buongiorno!",
               "pt": "Bom dia!",
-              "query": "sunrise morning coffee"
+              "query": "sunrise morning coffee",
+              "focus": 0.35
             },
             {
               "id": "buonanotte",
               "text": "Buonanotte!",
               "pt": "Boa noite! (ao dormir)",
-              "query": "baby sleeping"
+              "query": "baby sleeping",
+              "focus": 0.4
             },
             {
               "id": "grazie",
@@ -403,7 +414,8 @@
               "id": "tu-sei-bambino",
               "text": "Tu sei un bambino.",
               "pt": "Você é um menino.",
-              "query": "mother with child"
+              "query": "mother with child",
+              "focus": 0.6
             },
             {
               "id": "lui-medico",
@@ -427,13 +439,15 @@
               "id": "loro-famiglia",
               "text": "Loro sono una famiglia.",
               "pt": "Eles são uma família.",
-              "query": "happy family"
+              "query": "happy family",
+              "focus": 0.6
             },
             {
               "id": "lei-studentessa",
               "text": "Lei è una studentessa.",
               "pt": "Ela é estudante.",
-              "query": "student girl books"
+              "query": "student girl books",
+              "focus": 0.3
             },
             {
               "id": "lui-cuoco",
@@ -640,7 +654,8 @@
               "id": "ragazzo-studia",
               "text": "Il ragazzo studia.",
               "pt": "O rapaz estuda.",
-              "query": "student studying desk"
+              "query": "student studying desk",
+              "focus": 0.7
             },
             {
               "id": "alza-la-mano",
@@ -683,7 +698,8 @@
               "id": "computer",
               "text": "il computer",
               "pt": "o computador",
-              "query": "computer keyboard monitor"
+              "query": "computer keyboard monitor",
+              "focus": 0.6
             },
             {
               "id": "scrivania",
@@ -695,7 +711,8 @@
               "id": "telefono",
               "text": "il telefono",
               "pt": "o telefone",
-              "query": "telephone"
+              "query": "telephone",
+              "focus": 0.6
             },
             {
               "id": "riunione",
@@ -713,7 +730,8 @@
               "id": "negozio-lavoro",
               "text": "il commesso",
               "pt": "o vendedor",
-              "query": "shop assistant counter"
+              "query": "shop assistant counter",
+              "focus": 0.7
             },
             {
               "id": "cantiere",
@@ -731,7 +749,8 @@
               "id": "lavora-computer",
               "text": "Lui lavora al computer.",
               "pt": "Ele trabalha no computador.",
-              "query": "man working on laptop"
+              "query": "man working on laptop",
+              "focus": 0.65
             },
             {
               "id": "lei-telefona",
@@ -755,25 +774,29 @@
               "id": "meccanico",
               "text": "Il meccanico lavora.",
               "pt": "O mecânico trabalha.",
-              "query": "mechanic repairing car"
+              "query": "mechanic repairing car",
+              "focus": 0.65
             },
             {
               "id": "dottoressa",
               "text": "la dottoressa",
               "pt": "a médica",
-              "query": "female doctor patient"
+              "query": "female doctor patient",
+              "focus": 0.33
             },
             {
               "id": "muratore",
               "text": "il muratore",
               "pt": "o pedreiro",
-              "query": "bricklayer"
+              "query": "bricklayer",
+              "focus": 0.4
             },
             {
               "id": "cameriere",
               "text": "il cameriere",
               "pt": "o garçom",
-              "query": "waiter carrying tray"
+              "query": "waiter carrying tray",
+              "focus": 0.35
             }
           ]
         }
@@ -810,7 +833,8 @@
               "id": "scarpe",
               "text": "le scarpe",
               "pt": "os sapatos",
-              "query": "pair of shoes"
+              "query": "pair of shoes",
+              "focus": 0.4
             },
             {
               "id": "cappello",
@@ -882,14 +906,15 @@
               "id": "carta-di-credito",
               "text": "la carta di credito",
               "pt": "o cartão de crédito",
-              "query": "credit card",
-              "chunk": true
+              "query": "plain:intitle:credit card",
+              "chunk": true,
+              "focus": 0.6
             },
             {
               "id": "scontrino",
               "text": "lo scontrino",
               "pt": "o recibo",
-              "query": "receipt paper"
+              "query": "plain:intitle:Kassenbon"
             }
           ]
         },
@@ -937,7 +962,8 @@
               "id": "patata",
               "text": "la patata",
               "pt": "a batata",
-              "query": "potatoes"
+              "query": "potatoes",
+              "focus": 0.75
             },
             {
               "id": "lattuga",
@@ -974,7 +1000,8 @@
               "id": "prova-vestito",
               "text": "Lei guarda i vestiti.",
               "pt": "Ela olha as roupas.",
-              "query": "plain:intitle:clothing store"
+              "query": "woman shopping clothes store",
+              "focus": 0.35
             },
             {
               "id": "commesso-aiuta",
@@ -984,9 +1011,9 @@
             },
             {
               "id": "porta-borse",
-              "text": "Lui porta le borse.",
-              "pt": "Ele carrega as sacolas.",
-              "query": "shopping bags"
+              "text": "Lei porta le borse.",
+              "pt": "Ela carrega as sacolas.",
+              "query": "plain:intitle:shopping bags"
             },
             {
               "id": "negozio-chiuso",
@@ -1101,7 +1128,7 @@
               "id": "mappa",
               "text": "la mappa",
               "pt": "o mapa",
-              "query": "map"
+              "query": "plain:intitle:road map"
             },
             {
               "id": "binario",
@@ -1113,7 +1140,8 @@
               "id": "hotel",
               "text": "l'hotel",
               "pt": "o hotel",
-              "query": "hotel building"
+              "query": "hotel building",
+              "focus": 0.4
             }
           ]
         },
@@ -1143,7 +1171,8 @@
               "id": "semaforo",
               "text": "il semaforo",
               "pt": "o semáforo",
-              "query": "traffic light"
+              "query": "traffic light",
+              "focus": 0.4
             },
             {
               "id": "piazza",
@@ -1179,19 +1208,22 @@
               "id": "treno-arriva",
               "text": "Il treno arriva.",
               "pt": "O trem chega.",
-              "query": "train arriving platform"
+              "query": "train arriving platform",
+              "focus": 0.6
             },
             {
               "id": "aereo-decolla",
               "text": "L'aereo decolla.",
               "pt": "O avião decola.",
-              "query": "airplane taking off"
+              "query": "airplane taking off",
+              "focus": 0.6
             },
             {
               "id": "aspetta-autobus",
               "text": "Lei aspetta l'autobus.",
               "pt": "Ela espera o ônibus.",
-              "query": "woman waiting bus stop"
+              "query": "woman waiting bus stop",
+              "focus": 0.72
             },
             {
               "id": "guida-macchina",
@@ -1319,7 +1351,8 @@
               "id": "aereo-partira",
               "text": "L'aereo partirà.",
               "pt": "O avião vai partir.",
-              "query": "passengers boarding airplane"
+              "query": "passengers boarding airplane",
+              "focus": 0.7
             },
             {
               "id": "si-sposeranno",
@@ -1367,7 +1400,8 @@
               "id": "autunno",
               "text": "l'autunno",
               "pt": "o outono",
-              "query": "autumn trees colorful"
+              "query": "autumn trees colorful",
+              "focus": 0.33
             },
             {
               "id": "inverno",
@@ -1586,7 +1620,8 @@
               "id": "tennis",
               "text": "il tennis",
               "pt": "o tênis",
-              "query": "tennis player"
+              "query": "tennis player",
+              "focus": 0.35
             },
             {
               "id": "nuoto",
@@ -1610,7 +1645,8 @@
               "id": "sci",
               "text": "lo sci",
               "pt": "o esqui",
-              "query": "alpine skier"
+              "query": "alpine skier",
+              "focus": 0.65
             },
             {
               "id": "ciclismo",
@@ -1640,7 +1676,8 @@
               "id": "sorpresa",
               "text": "È sorpresa.",
               "pt": "Está surpresa.",
-              "query": "surprised woman"
+              "query": "surprised woman",
+              "focus": 0.3
             },
             {
               "id": "ha-paura",
@@ -1652,13 +1689,14 @@
               "id": "innamorati",
               "text": "Sono innamorati.",
               "pt": "Estão apaixonados.",
-              "query": "couple in love"
+              "query": "couple in love",
+              "focus": 0.6
             },
             {
               "id": "annoiato",
               "text": "È annoiato.",
               "pt": "Está entediado.",
-              "query": "plain:intitle:yawning"
+              "query": "plain:intitle:boredom"
             },
             {
               "id": "ride",
@@ -1803,7 +1841,8 @@
               "id": "porta-menu",
               "text": "Il cameriere porta il menù.",
               "pt": "O garçom traz o cardápio.",
-              "query": "waiter giving menu"
+              "query": "waiter giving menu",
+              "focus": 0.68
             },
             {
               "id": "il-conto",
@@ -1823,7 +1862,8 @@
               "id": "pizzaiolo",
               "text": "il pizzaiolo",
               "pt": "o pizzaiolo",
-              "query": "pizza chef oven"
+              "query": "pizza chef oven",
+              "focus": 0.6
             },
             {
               "id": "taglia-pane",
@@ -1847,7 +1887,8 @@
               "id": "lavano-piatti",
               "text": "Lavano i piatti.",
               "pt": "Lavam a louça.",
-              "query": "washing dishes sink"
+              "query": "washing dishes sink",
+              "focus": 0.6
             }
           ]
         },
@@ -1981,7 +2022,8 @@
               "id": "divano",
               "text": "il divano",
               "pt": "o sofá",
-              "query": "sofa"
+              "query": "plain:intitle:couch",
+              "focus": 0.7
             },
             {
               "id": "sedia",
@@ -1993,13 +2035,14 @@
               "id": "tavolo",
               "text": "il tavolo",
               "pt": "a mesa",
-              "query": "dining table"
+              "query": "plain:intitle:wooden table"
             },
             {
               "id": "lampada",
               "text": "la lampada",
               "pt": "a luminária",
-              "query": "table lamp"
+              "query": "table lamp",
+              "focus": 0.68
             },
             {
               "id": "armadio",
@@ -2041,7 +2084,8 @@
               "id": "piede",
               "text": "il piede",
               "pt": "o pé",
-              "query": "human foot"
+              "query": "human foot",
+              "focus": 0.35
             },
             {
               "id": "occhi",
@@ -2059,7 +2103,8 @@
               "id": "naso",
               "text": "il naso",
               "pt": "o nariz",
-              "query": "nose closeup face"
+              "query": "plain:intitle:nose human",
+              "focus": 0.35
             },
             {
               "id": "orecchio",
@@ -2120,7 +2165,8 @@
               "text": "Ha il braccio ingessato.",
               "pt": "Está com o braço engessado.",
               "query": "plain:intitle:arm cast",
-              "chunk": true
+              "chunk": true,
+              "focus": 0.35
             },
             {
               "id": "fa-ginnastica",
@@ -2169,7 +2215,8 @@
               "id": "vulcano",
               "text": "il vulcano",
               "pt": "o vulcão",
-              "query": "volcano"
+              "query": "volcano",
+              "focus": 0.4
             },
             {
               "id": "cascata",
@@ -2211,7 +2258,8 @@
               "id": "giraffa",
               "text": "la giraffa",
               "pt": "a girafa",
-              "query": "giraffe"
+              "query": "giraffe",
+              "focus": 0.32
             },
             {
               "id": "scimmia",
@@ -2259,7 +2307,8 @@
               "id": "mappamondo",
               "text": "il mappamondo",
               "pt": "o globo",
-              "query": "desk globe"
+              "query": "desk globe",
+              "focus": 0.75
             },
             {
               "id": "bandiera",
@@ -2378,7 +2427,8 @@
               "text": "Si lava i denti.",
               "pt": "Escova os dentes.",
               "query": "brushing teeth",
-              "chunk": true
+              "chunk": true,
+              "focus": 0.6
             },
             {
               "id": "doccia",
@@ -2414,7 +2464,7 @@
               "id": "esce-di-casa",
               "text": "Esce di casa.",
               "pt": "Sai de casa.",
-              "query": "front door house"
+              "query": "woman leaving house"
             }
           ]
         },
@@ -2444,7 +2494,8 @@
               "id": "occhiali",
               "text": "gli occhiali",
               "pt": "os óculos",
-              "query": "eyeglasses"
+              "query": "eyeglasses",
+              "focus": 0.35
             },
             {
               "id": "ombrello",
@@ -2481,7 +2532,8 @@
               "text": "Pulisce il pavimento.",
               "pt": "Limpa o chão.",
               "query": "mopping floor",
-              "chunk": true
+              "chunk": true,
+              "focus": 0.6
             },
             {
               "id": "stira",
@@ -2555,7 +2607,8 @@
               "id": "dorme",
               "text": "Dorme.",
               "pt": "Dorme.",
-              "query": "person sleeping in bed"
+              "query": "plain:intitle:sleeping man",
+              "focus": 0.4
             },
             {
               "id": "ascolta-musica",
@@ -2574,13 +2627,14 @@
               "id": "fa-il-bagno",
               "text": "Fa il bagno.",
               "pt": "Toma banho de banheira.",
-              "query": "bathtub bath"
+              "query": "plain:intitle:bubble bath"
             },
             {
               "id": "scrive-messaggio",
               "text": "Scrive un messaggio.",
               "pt": "Escreve uma mensagem.",
-              "query": "texting smartphone"
+              "query": "texting smartphone",
+              "focus": 0.35
             }
           ]
         }
@@ -2635,7 +2689,8 @@
               "id": "benzinaio",
               "text": "il benzinaio",
               "pt": "o posto de gasolina",
-              "query": "gas station"
+              "query": "gas station",
+              "focus": 0.3
             },
             {
               "id": "parcheggio",
@@ -2665,13 +2720,14 @@
               "id": "sfilata",
               "text": "la sfilata",
               "pt": "o desfile",
-              "query": "fashion show runway"
+              "query": "fashion show runway model"
             },
             {
               "id": "conferenza",
               "text": "la conferenza",
               "pt": "a conferência",
-              "query": "conference audience speaker"
+              "query": "conference audience speaker",
+              "focus": 0.6
             },
             {
               "id": "festival",
@@ -2707,25 +2763,28 @@
               "id": "gatto-sul-tavolo",
               "text": "Il gatto è sul tavolo.",
               "pt": "O gato está sobre a mesa.",
-              "query": "cat on table"
+              "query": "cat on table",
+              "focus": 0.4
             },
             {
               "id": "cane-sotto",
               "text": "Il cane è sul divano.",
               "pt": "O cachorro está no sofá.",
-              "query": "plain:intitle:dog lying"
+              "query": "plain:intitle:dog lying",
+              "focus": 0.65
             },
             {
               "id": "gatto-scatola",
               "text": "Il gatto è nella scatola.",
               "pt": "O gato está na caixa.",
-              "query": "cat in cardboard box"
+              "query": "cat in cardboard box",
+              "focus": 0.35
             },
             {
               "id": "dietro-albero",
               "text": "Il bambino è dietro l'albero.",
               "pt": "O menino está atrás da árvore.",
-              "query": "hide and seek"
+              "query": "plain:intitle:behind tree child"
             },
             {
               "id": "davanti-casa",
@@ -2751,7 +2810,7 @@
               "id": "tra-due",
               "text": "La bambina è tra i genitori.",
               "pt": "A menina está entre os pais.",
-              "query": "plain:intitle:parents with child"
+              "query": "plain:intitle:family walking"
             }
           ]
         },
@@ -2763,8 +2822,9 @@
               "id": "spedisce-pacco",
               "text": "Lui spedisce un pacco.",
               "pt": "Ele envia um pacote.",
-              "query": "post office counter parcel",
-              "chunk": true
+              "query": "plain:intitle:post office counter",
+              "chunk": true,
+              "focus": 0.65
             },
             {
               "id": "francobollo",
@@ -2788,7 +2848,8 @@
               "id": "preleva",
               "text": "Lei preleva i soldi.",
               "pt": "Ela saca dinheiro.",
-              "query": "ATM withdrawal cash"
+              "query": "plain:intitle:using ATM",
+              "focus": 0.6
             },
             {
               "id": "monete",
@@ -2806,7 +2867,7 @@
               "id": "pacco",
               "text": "il pacco",
               "pt": "o pacote",
-              "query": "plain:intitle:parcel"
+              "query": "plain:intitle:cardboard box"
             }
           ]
         }
@@ -2832,7 +2893,8 @@
               "text": "la Torre di Pisa",
               "pt": "a Torre de Pisa",
               "query": "leaning tower of pisa",
-              "chunk": true
+              "chunk": true,
+              "focus": 0.33
             },
             {
               "id": "duomo",
@@ -2845,7 +2907,8 @@
               "id": "gondola",
               "text": "la gondola",
               "pt": "a gôndola",
-              "query": "gondola venice"
+              "query": "gondola venice",
+              "focus": 0.4
             },
             {
               "id": "trevi",
@@ -2871,7 +2934,8 @@
               "id": "faro",
               "text": "il faro",
               "pt": "o farol",
-              "query": "lighthouse"
+              "query": "lighthouse",
+              "focus": 0.35
             }
           ]
         },
@@ -2944,7 +3008,8 @@
               "id": "scivolo",
               "text": "lo scivolo",
               "pt": "o escorregador",
-              "query": "playground slide"
+              "query": "playground slide",
+              "focus": 0.35
             },
             {
               "id": "picnic",
@@ -3022,7 +3087,8 @@
               "id": "facchino",
               "text": "il facchino",
               "pt": "o carregador",
-              "query": "hotel porter luggage"
+              "query": "hotel porter luggage",
+              "focus": 0.35
             },
             {
               "id": "balcone",
@@ -3059,19 +3125,22 @@
               "id": "pilota",
               "text": "il pilota",
               "pt": "o piloto",
-              "query": "airline pilot cockpit"
+              "query": "airline pilot cockpit",
+              "focus": 0.33
             },
             {
               "id": "infermiera",
               "text": "l'infermiera",
               "pt": "a enfermeira",
-              "query": "nurse hospital"
+              "query": "nurse hospital",
+              "focus": 0.4
             },
             {
               "id": "veterinario",
               "text": "il veterinario",
               "pt": "o veterinário",
-              "query": "veterinarian dog"
+              "query": "veterinarian dog",
+              "focus": 0.35
             },
             {
               "id": "giardiniere",
@@ -3162,7 +3231,8 @@
               "text": "Suona la chitarra.",
               "pt": "Toca violão.",
               "query": "playing guitar",
-              "chunk": true
+              "chunk": true,
+              "focus": 0.4
             },
             {
               "id": "pianoforte",
@@ -3222,7 +3292,8 @@
               "id": "batteria",
               "text": "la batteria",
               "pt": "a bateria",
-              "query": "drum kit"
+              "query": "drum kit",
+              "focus": 0.65
             },
             {
               "id": "tromba",
@@ -3258,7 +3329,8 @@
               "id": "sassofono",
               "text": "il sassofono",
               "pt": "o saxofone",
-              "query": "saxophone"
+              "query": "saxophone",
+              "focus": 0.6
             }
           ]
         }
@@ -3351,13 +3423,15 @@
               "id": "maiale",
               "text": "il maiale",
               "pt": "o porco",
-              "query": "pig"
+              "query": "pig",
+              "focus": 0.65
             },
             {
               "id": "gallina",
               "text": "la gallina",
               "pt": "a galinha",
-              "query": "chicken hen"
+              "query": "chicken hen",
+              "focus": 0.35
             },
             {
               "id": "trattore",
@@ -3393,7 +3467,7 @@
               "id": "cacciavite",
               "text": "il cacciavite",
               "pt": "a chave de fenda",
-              "query": "screwdriver"
+              "query": "plain:intitle:screwdriver"
             },
             {
               "id": "scala",
@@ -3411,7 +3485,8 @@
               "id": "forbici",
               "text": "le forbici",
               "pt": "a tesoura",
-              "query": "scissors"
+              "query": "scissors",
+              "focus": 0.6
             },
             {
               "id": "trapano",
@@ -3430,7 +3505,8 @@
               "text": "Ripara il rubinetto.",
               "pt": "Conserta a torneira.",
               "query": "plumber",
-              "chunk": true
+              "chunk": true,
+              "focus": 0.65
             }
           ]
         },
@@ -3465,9 +3541,9 @@
             },
             {
               "id": "apre-finestra",
-              "text": "Lei apre la finestra.",
-              "pt": "Ela abre a janela.",
-              "query": "opening window"
+              "text": "La finestra è aperta.",
+              "pt": "A janela está aberta.",
+              "query": "woman at open window"
             },
             {
               "id": "campanello",
@@ -3485,7 +3561,8 @@
               "id": "porta-cane",
               "text": "Porta a spasso il cane.",
               "pt": "Passeia com o cachorro.",
-              "query": "walking the dog leash"
+              "query": "walking the dog leash",
+              "focus": 0.6
             }
           ]
         }
@@ -3570,13 +3647,15 @@
               "id": "lava-mani",
               "text": "Si lava le mani.",
               "pt": "Lava as mãos.",
-              "query": "washing hands"
+              "query": "washing hands",
+              "focus": 0.4
             },
             {
               "id": "profumo",
               "text": "il profumo",
               "pt": "o perfume",
-              "query": "perfume bottle"
+              "query": "perfume bottle",
+              "focus": 0.3
             },
             {
               "id": "specchio",
@@ -3643,7 +3722,8 @@
               "id": "stretching",
               "text": "Fa stretching.",
               "pt": "Faz alongamento.",
-              "query": "woman stretching legs"
+              "query": "woman stretching legs",
+              "focus": 0.6
             },
             {
               "id": "massaggio",
@@ -3685,7 +3765,8 @@
               "id": "porta-occhiali",
               "text": "Porta gli occhiali.",
               "pt": "Usa óculos.",
-              "query": "person wearing glasses"
+              "query": "person wearing glasses",
+              "focus": 0.65
             },
             {
               "id": "occhi-azzurri",
@@ -3770,7 +3851,8 @@
               "id": "casco",
               "text": "il casco",
               "pt": "o capacete",
-              "query": "hard hat"
+              "query": "hard hat",
+              "focus": 0.6
             }
           ]
         },
@@ -3819,7 +3901,8 @@
               "id": "valigetta",
               "text": "la valigetta",
               "pt": "a maleta",
-              "query": "briefcase"
+              "query": "briefcase",
+              "focus": 0.35
             },
             {
               "id": "videochiamata",
@@ -3850,7 +3933,8 @@
               "text": "le pale eoliche",
               "pt": "as turbinas eólicas",
               "query": "wind turbines",
-              "chunk": true
+              "chunk": true,
+              "focus": 0.3
             },
             {
               "id": "pannelli-solari",
@@ -3963,7 +4047,8 @@
               "id": "scultura",
               "text": "la scultura",
               "pt": "a escultura",
-              "query": "marble statue sculpture"
+              "query": "marble statue sculpture",
+              "focus": 0.4
             },
             {
               "id": "dipinge",
@@ -4053,7 +4138,7 @@
               "id": "pianeta",
               "text": "il pianeta",
               "pt": "o planeta",
-              "query": "saturn planet"
+              "query": "plain:intitle:Saturn Cassini"
             }
           ]
         },
@@ -4210,14 +4295,16 @@
               "id": "estintore",
               "text": "l'estintore",
               "pt": "o extintor",
-              "query": "fire extinguisher"
+              "query": "fire extinguisher",
+              "focus": 0.8
             },
             {
               "id": "pronto-soccorso",
               "text": "il pronto soccorso",
               "pt": "o pronto-socorro",
-              "query": "ambulance emergency department",
-              "chunk": true
+              "query": "emergency department entrance sign hospital",
+              "chunk": true,
+              "focus": 0.3
             },
             {
               "id": "uscita",
@@ -4327,7 +4414,8 @@
               "id": "frana",
               "text": "la frana",
               "pt": "o deslizamento",
-              "query": "landslide"
+              "query": "landslide",
+              "focus": 0.35
             },
             {
               "id": "nebbia",
@@ -4358,7 +4446,7 @@
               "id": "bagnino",
               "text": "Il bagnino salva un nuotatore.",
               "pt": "O salva-vidas resgata um nadador.",
-              "query": "lifeguard rescue",
+              "query": "lifeguard rescue swimmer",
               "chunk": true
             },
             {
@@ -4436,7 +4524,8 @@
               "id": "nonno",
               "text": "il nonno",
               "pt": "o avô",
-              "query": "grandfather portrait"
+              "query": "grandfather portrait",
+              "focus": 0.4
             },
             {
               "id": "nonna",
@@ -4593,7 +4682,8 @@
               "id": "coniglio",
               "text": "il coniglio",
               "pt": "o coelho",
-              "query": "rabbit"
+              "query": "rabbit",
+              "focus": 0.35
             },
             {
               "id": "pesce-rosso",
@@ -4629,5 +4719,362 @@
         }
       ]
     }
+  ],
+  "confusable": [
+    [
+      "cinque-dita",
+      "tre-bambini"
+    ],
+    [
+      "ciao",
+      "arrivederci"
+    ],
+    [
+      "buongiorno",
+      "buonasera"
+    ],
+    [
+      "piacere",
+      "come-stai"
+    ],
+    [
+      "io-sono-donna",
+      "lei-insegnante",
+      "lei-studentessa",
+      "tu-sei-bambino"
+    ],
+    [
+      "noi-amici",
+      "loro-famiglia"
+    ],
+    [
+      "si",
+      "va-bene",
+      "sono-felice"
+    ],
+    [
+      "mattina",
+      "sera",
+      "sole"
+    ],
+    [
+      "notte",
+      "luna"
+    ],
+    [
+      "aula",
+      "lavagna"
+    ],
+    [
+      "libro",
+      "quaderno"
+    ],
+    [
+      "studenti-ascoltano",
+      "studenti-scrivono",
+      "alza-la-mano",
+      "ragazzo-studia"
+    ],
+    [
+      "ufficio",
+      "scrivania"
+    ],
+    [
+      "lavora-computer",
+      "lei-telefona"
+    ],
+    [
+      "negozio",
+      "supermercato",
+      "cassa"
+    ],
+    [
+      "quanto-costa",
+      "pesa-frutta",
+      "commesso-aiuta",
+      "compra-pane"
+    ],
+    [
+      "treno",
+      "metropolitana"
+    ],
+    [
+      "stazione",
+      "binario"
+    ],
+    [
+      "strada",
+      "incrocio"
+    ],
+    [
+      "piazza",
+      "fontana"
+    ],
+    [
+      "inverno",
+      "nevica",
+      "fa-freddo"
+    ],
+    [
+      "primavera",
+      "estate",
+      "c-e-il-sole"
+    ],
+    [
+      "festa-compleanno",
+      "candele",
+      "regalo",
+      "buon-compleanno"
+    ],
+    [
+      "amici-ridono",
+      "parlano-bar",
+      "brindano"
+    ],
+    [
+      "cinema",
+      "teatro"
+    ],
+    [
+      "ristorante",
+      "pizzeria"
+    ],
+    [
+      "concerto",
+      "discoteca"
+    ],
+    [
+      "ride",
+      "sorride"
+    ],
+    [
+      "sorpresa",
+      "ha-paura"
+    ],
+    [
+      "piatto",
+      "forchetta",
+      "coltello"
+    ],
+    [
+      "il-conto",
+      "famiglia-cena"
+    ],
+    [
+      "spiaggia",
+      "ombrellone",
+      "prende-il-sole",
+      "nuota-mare",
+      "castello-sabbia"
+    ],
+    [
+      "montagna",
+      "lago",
+      "tenda"
+    ],
+    [
+      "testa",
+      "capelli"
+    ],
+    [
+      "farmacia",
+      "medicine"
+    ],
+    [
+      "albero",
+      "bosco"
+    ],
+    [
+      "fiume",
+      "cascata"
+    ],
+    [
+      "terra",
+      "mappamondo"
+    ],
+    [
+      "villaggio",
+      "campagna"
+    ],
+    [
+      "coppia-anziani",
+      "nonni-nipoti"
+    ],
+    [
+      "spazzolino",
+      "lava-denti"
+    ],
+    [
+      "pulisce-pavimento",
+      "aspirapolvere"
+    ],
+    [
+      "legge-a-letto",
+      "dorme"
+    ],
+    [
+      "guarda-tv",
+      "videogiochi"
+    ],
+    [
+      "banca",
+      "municipio"
+    ],
+    [
+      "festival",
+      "fiera",
+      "concerto"
+    ],
+    [
+      "bancomat",
+      "preleva"
+    ],
+    [
+      "busta",
+      "francobollo"
+    ],
+    [
+      "fanno-foto",
+      "guida"
+    ],
+    [
+      "altalena",
+      "scivolo"
+    ],
+    [
+      "reception",
+      "facchino"
+    ],
+    [
+      "orchestra",
+      "violino"
+    ],
+    [
+      "grattacielo",
+      "condominio"
+    ],
+    [
+      "marciapiede",
+      "strisce"
+    ],
+    [
+      "fattoria",
+      "fienile"
+    ],
+    [
+      "taglio-capelli",
+      "pettine"
+    ],
+    [
+      "passeggiata",
+      "corre-parco"
+    ],
+    [
+      "stretching",
+      "palestra"
+    ],
+    [
+      "capelli-ricci",
+      "capelli-lunghi",
+      "capelli-biondi"
+    ],
+    [
+      "ha-la-barba",
+      "calvo"
+    ],
+    [
+      "occhi-azzurri",
+      "lentiggini"
+    ],
+    [
+      "fabbrica",
+      "catena-montaggio",
+      "robot"
+    ],
+    [
+      "presentazione",
+      "colloquio",
+      "grafico"
+    ],
+    [
+      "raccolto",
+      "grano"
+    ],
+    [
+      "porto",
+      "nave-carico"
+    ],
+    [
+      "caricano",
+      "merci"
+    ],
+    [
+      "quadro",
+      "affresco"
+    ],
+    [
+      "pennello",
+      "tavolozza",
+      "dipinge"
+    ],
+    [
+      "provetta",
+      "esperimento"
+    ],
+    [
+      "aula-magna",
+      "formula",
+      "professore"
+    ],
+    [
+      "dizionario",
+      "storia"
+    ],
+    [
+      "balletto",
+      "opera"
+    ],
+    [
+      "attore",
+      "maschera"
+    ],
+    [
+      "ambulanza",
+      "pronto-soccorso"
+    ],
+    [
+      "cerotto",
+      "benda",
+      "kit-soccorso"
+    ],
+    [
+      "terremoto",
+      "uragano"
+    ],
+    [
+      "bufera",
+      "nebbia"
+    ],
+    [
+      "bagnino",
+      "salvagente"
+    ],
+    [
+      "fratelli",
+      "gemelli"
+    ],
+    [
+      "volontari",
+      "orto"
+    ],
+    [
+      "sagra",
+      "donazione"
+    ],
+    [
+      "pranzo-domenica",
+      "riunione-famiglia",
+      "nonna-cucina"
+    ]
   ]
 }

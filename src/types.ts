@@ -6,6 +6,8 @@ export interface Concept {
   voice?: string;
   /** Fixed expression or compound name ("Come stai?", "il pronto soccorso"): taught as one piece, may bring several new words. */
   chunk?: boolean;
+  /** Where the subject is in the photo, 0 = left edge, 1 = right edge (default 0.5): narrow cards keep it in view. */
+  focus?: number;
 }
 
 export interface Lesson {
@@ -28,6 +30,11 @@ export interface Course {
   locale: string; // BCP-47, used by speech recognition
   name: string;
   units: Unit[];
+  /**
+   * Concepts whose pictures could be taken for one another without sharing a word ("l'inverno" / "Nevica."):
+   * never options of the same question. Same-noun phrases ("un fiore" / "un fiore giallo") are caught automatically.
+   */
+  confusable?: string[][];
 }
 
 /* ---------- Screens: one per step of a lesson. Add a new kind here + in exercises/registry.ts ---------- */

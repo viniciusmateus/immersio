@@ -189,6 +189,8 @@ def cmd_build(lang):
     out_dir = ROOT / "public" / "img" / lang
     out_dir.mkdir(parents=True, exist_ok=True)
     credits = {}
+    credits_path = out_dir / "credits.json"
+    known = json.loads(credits_path.read_text("utf-8")) if credits_path.exists() else {}  # licenses already looked up
     for _, cs in concepts(lang):
         for c in cs:
             meta_path = ROOT / "media-src" / "candidates" / c["id"] / "meta.json"
@@ -201,6 +203,9 @@ def cmd_build(lang):
             orig_url = r["url"]
             r["url"] = re.sub(r"/\d+px-", "/1280px-", r["url"])
             target = out_dir / f"{c['id']}.jpg"
+            old = known.get(c["id"])
+            if not r.get("license") and old and old.get("page") == r.get("foreign_landing_url") and old.get("license"):
+                r.update(creator=old["creator"], license=old["license"])
             if not r.get("license") and r.get("title"):
                 r.update(license_of(r["title"]))
             credits[c["id"]] = {"page": r["foreign_landing_url"], "creator": r["creator"], "license": r["license"], "source": r["source"]}

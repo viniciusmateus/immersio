@@ -2,3 +2,5 @@ node_modules
 dist
 media-src
 __pycache__
+.superpowers
+graphify-out/cache
