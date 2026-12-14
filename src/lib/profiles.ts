@@ -67,10 +67,6 @@ export function deleteProfile(id: string) {
   if (localStorage.getItem(CURRENT) === id) localStorage.removeItem(CURRENT);
 }
 
-export function renameProfile(id: string, name: string, color: string) {
-  writeList(readList().map((p) => (p.id === id ? { ...p, name: name.trim().slice(0, 30) || p.name, color } : p)));
-}
-
 /* ---------- backup ---------- */
 
 interface Backup { app: 'immersio'; version: 1; profile: Profile; data: Record<string, string> }

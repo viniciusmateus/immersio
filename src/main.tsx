@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import './lib/install'; // catch the install offer before any screen asks for it
 import './styles.css';
 
 createRoot(document.getElementById('root')!).render(

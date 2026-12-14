@@ -202,3 +202,11 @@ test('companion: each play starts at a random phrase (the start of that phrase, 
   assert.equal(randomStart(marks, () => 0.99), 15.1);
   assert.equal(randomStart([], () => 0.5), 0);
 });
+
+test('install: what the settings offer (installed, one-tap install, iPhone steps, or the browser menu)', async () => {
+  const { installState } = await import('../src/lib/installState.ts');
+  assert.equal(installState({ standalone: true, canPrompt: true, ios: false }), 'installed');
+  assert.equal(installState({ standalone: false, canPrompt: true, ios: false }), 'prompt');
+  assert.equal(installState({ standalone: false, canPrompt: false, ios: true }), 'ios');
+  assert.equal(installState({ standalone: false, canPrompt: false, ios: false }), 'menu');
+});

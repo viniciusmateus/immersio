@@ -63,11 +63,11 @@ export default function Write({ screen, paused, onDone }: ExerciseProps<WriteScr
     if (paused) return;
     const t = setTimeout(() => {
       if (audio) say(screen.target);
-      const first = stage === 'fill' ? boxes.current.get([...blanks].sort((a, b) => a - b)[0]) : inputRef.current;
+      const first = stage === 'fill' ? boxes.current.get(order[0]) : inputRef.current;
       first?.focus();
     }, 350);
     return () => clearTimeout(t);
-  }, [screen, paused, audio, stage, blanks]);
+  }, [screen, paused, audio, stage, order]);
 
   const finish = useCallback(
     (correct: boolean) => {

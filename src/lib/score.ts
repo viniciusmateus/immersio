@@ -57,7 +57,6 @@ export const LEVELS: Record<Difficulty, Level> = {
   perfect: { label: 'Perfeccionista', hint: 'Praticamente idêntico ao nativo. 3 tentativas.', pass: 0.95, word: 0.9, strictShort: true, allWords: true, tries: 3 },
 };
 
-export const PASS = LEVELS.normal.pass;
 
 /** Grades the best of the recognizer's alternatives against the target phrase. */
 export function grade(target: string, alternatives: string[], level: Level = LEVELS.normal): Grade {

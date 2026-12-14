@@ -4,6 +4,7 @@ import { sfx } from '../lib/audio';
 import { LEVELS, type Difficulty } from '../lib/score';
 import { STUDY_GOALS, updateSettings, useSettings } from '../lib/settings';
 import { speechSupported } from '../lib/speech';
+import { install, useInstall } from '../lib/install';
 
 export const GearIcon = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -16,6 +17,7 @@ const ORDER: Difficulty[] = ['easy', 'normal', 'hard', 'perfect'];
 
 export default function SettingsPanel({ onClose }: { onClose: () => void }) {
   const s = useSettings();
+  const inst = useInstall();
   const goal = STUDY_GOALS.find((g) => g.steps === s.studyGoal) ?? STUDY_GOALS[1];
   const [confirmReset, setConfirmReset] = useState(false);
 
@@ -93,6 +95,24 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
             </div>
             <p className="slider__hint"><b>{goal.label}</b> · {goal.hint}</p>
           </div>
+        </section>
+
+        <section className="settings__group">
+          <h3>Instalar o app</h3>
+          {inst === 'installed' ? (
+            <p className="settings__hint">✓ O Immersio já está instalado neste aparelho.</p>
+          ) : (
+            <>
+              <p className="settings__hint">Coloca o Immersio na tela inicial do celular: abre em tela cheia, como um app, e funciona sem internet.</p>
+              {inst === 'prompt' ? (
+                <button className="btn btn--primary" onClick={install}>Instalar na tela inicial</button>
+              ) : inst === 'ios' ? (
+                <p className="settings__hint">No Safari, toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>.</p>
+              ) : (
+                <p className="settings__hint">Abra o menu do navegador (⋮) e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>
+              )}
+            </>
+          )}
         </section>
 
         <section className="settings__group">
