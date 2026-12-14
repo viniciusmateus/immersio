@@ -1,17 +1,17 @@
 # Graph Report - immersio  (2026-12-14)
 
 ## Corpus Check
-- 53 files · ~45,558 words
+- 53 files · ~45,623 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .css 1)
 
 ## Summary
-- 406 nodes · 1042 edges · 15 communities (12 shown, 3 thin omitted)
+- 406 nodes · 1044 edges · 15 communities (12 shown, 3 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `48acff4b`
+- Built from commit: `ce53da88`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -36,8 +36,8 @@
 2. `react` - 18 edges
 3. `say()` - 18 edges
 4. `PhotoCard()` - 17 edges
-5. `Speak()` - 16 edges
-6. `Study()` - 15 edges
+5. `Study()` - 16 edges
+6. `Speak()` - 16 edges
 7. `compilerOptions` - 15 edges
 8. `SpeakerButton()` - 13 edges
 9. `imageUrl()` - 13 edges
@@ -70,7 +70,7 @@ Cohesion: 0.11
 Nodes (44): react, Intro(), PickImage(), PickText(), NEEDS_MIC, ExerciseProps, Mark, MicIcon() (+36 more)
 
 ### Community 1 - "Navegação e Estudo"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (33): BottomNav(), ITEMS, Home(), ICONS, nextLesson(), trailStep(), GROUPS, LESSONS (+25 more)
 
 ### Community 2 - "Player de Lição e Ajustes"
@@ -130,7 +130,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `loadRun()` connect `Player de Lição e Ajustes` to `Review Focus`?**
   _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Should `Navegação e Estudo` be split into smaller, more focused modules?**
-  _Cohesion score 0.14439946018893388 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14709851551956815 - nodes in this community are weakly interconnected._
 - **Why does `Review Focus` connect `Review Focus` to `Player de Lição e Ajustes`?**
   _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Should `Player de Lição e Ajustes` be split into smaller, more focused modules?**

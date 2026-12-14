@@ -471,7 +471,6 @@ kbd {
 .prompt-bar__btn > * { transition: opacity .25s var(--ease); }
 
 /* Audio companion */
-.ucard__listen { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font: 600 14px Figtree, sans-serif; color: var(--brand); text-decoration: none; }
 .companion { max-width: 560px; margin: 0 auto; padding: 16px 18px 40px; display: grid; justify-items: center; gap: 14px; text-align: center; }
 .companion__top { justify-self: stretch; display: flex; align-items: center; justify-content: space-between; color: var(--ink-2); font-size: 14px; }
 .companion__title { margin: 0; font: 600 clamp(22px, 5vw, 30px)/1.2 Fraunces, serif; }
@@ -486,10 +485,6 @@ kbd {
 .companion__ok { color: var(--ok); font-weight: 600; }
 
 /* Estudar · Ouvir: the unit audio companion */
-.listen-head { cursor: default; }
 .listen-card { text-decoration: none; color: var(--ink); }
 .listen-card > svg { flex: none; color: var(--brand); }
-.listen-chips { display: flex; gap: 8px; overflow-x: auto; padding: 0 clamp(16px, 4vw, 40px) 16px; scrollbar-width: none; }
-.listen-chips::-webkit-scrollbar { display: none; }
-.listen-chips .chip { flex: none; padding: 8px 14px; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 600 14px Figtree, sans-serif; text-decoration: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .14); white-space: nowrap; }
-.listen-chips .chip:hover { color: var(--brand); }
+.listen-more { width: 100%; padding: 14px; border: 2px dashed color-mix(in srgb, #fff 55%, transparent); border-radius: 12px; background: none; color: #fff; font: 600 16px Figtree, sans-serif; cursor: pointer; }

@@ -5,7 +5,7 @@ import type { Profile } from '../lib/profiles';
 import { attempts, doneToday } from '../lib/progress';
 import { attemptsText } from '../lib/score';
 import { useSettings } from '../lib/settings';
-import { availableModes, isLocked, LOCKED_HINT, stepInfo } from '../lib/steps';
+import { availableModes, isLocked, LOCKED_HINT, stepInfo, unitLabel } from '../lib/steps';
 import { buildQueue, type StudyItem } from '../lib/study';
 import type { LessonMode } from '../types';
 import BottomNav from './BottomNav';
@@ -25,6 +25,8 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
   const left = Math.max(0, studyGoal - done) + extra;
   const queue = buildQueue(LESSONS.map((l) => l.id), availableModes(), stepInfo, Date.now(), Math.max(left, 0));
   const [closed, setClosed] = useState<string[]>([]);
+  const [allUnits, setAllUnits] = useState(false);
+  const listenOpen = !closed.includes('listen');
   const label = (m: LessonMode) => MODES.find((x) => x.id === m)!.label;
 
   const repeated = LESSONS.flatMap((l) => MODES.map((m) => attempts(l.id, m.id))).filter((a) => a.length > 1);
@@ -51,24 +53,31 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
         </section>
 
         <section className="lsn">
-          <div className="lsn__head is-open listen-head"><span>Ouvir<small>Frases de todas as lições da unidade, misturadas · toca até com a tela bloqueada</small></span></div>
-          <ul className="mcards">
-            <li>
-              <a className="mcard listen-card" href={`#/companion/${here.id}`}>
-                <span className="mcard__icon mcard__icon--photo"><img src={imageUrl(coverId(here.lessons[0]))} alt="" /></span>
-                <span className="mcard__text">
-                  <em>Unidade atual</em>
-                  <b>{here.title}</b>
-                  <small>Áudio em laço: cada frase duas vezes, com tempo para repetir</small>
-                </span>
-                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden><path d="M8 5.5v13l11-6.5z" /></svg>
-              </a>
-            </li>
-          </ul>
-          <div className="listen-chips" aria-label="Ouvir outra unidade">
-            {COURSE.units.filter((u) => u.id !== here.id).map((u) => (
-              <a key={u.id} className="chip" href={`#/companion/${u.id}`}>{u.title}</a>
-            ))}
+          <button className={`lsn__head ${listenOpen ? 'is-open' : ''}`} aria-expanded={listenOpen} onClick={() => setClosed(listenOpen ? [...closed, 'listen'] : closed.filter((k) => k !== 'listen'))}>
+            <span>Ouvir<small>Áudio da unidade: frases de todas as lições, misturadas · toca com a tela bloqueada</small></span>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div className={`lsn__body ${listenOpen ? 'is-open' : ''}`} inert={!listenOpen}>
+            <ul className="mcards">
+              {(allUnits ? [here, ...COURSE.units.filter((u) => u !== here)] : [here]).map((u, i) => (
+                <li key={u.id} style={{ ['--i' as string]: i }}>
+                  <a className="mcard listen-card" href={`#/companion/${u.id}`}>
+                    <span className="mcard__icon mcard__icon--photo"><img src={imageUrl(coverId(u.lessons[0]))} alt="" loading="lazy" /></span>
+                    <span className="mcard__text">
+                      <em>{u === here ? `${unitLabel(COURSE.units.indexOf(u))} · atual` : unitLabel(COURSE.units.indexOf(u))}</em>
+                      <b>{u.title}</b>
+                      <small>{u.lessons.reduce((n, l) => n + l.concepts.length, 0)} frases · cada uma duas vezes, com tempo para repetir</small>
+                    </span>
+                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden><path d="M8 5.5v13l11-6.5z" /></svg>
+                  </a>
+                </li>
+              ))}
+              <li style={{ ['--i' as string]: allUnits ? COURSE.units.length : 1 }}>
+                <button className="listen-more" onClick={() => setAllUnits(!allUnits)}>
+                  {allUnits ? 'Mostrar só a unidade atual' : `Ouvir outra unidade (${COURSE.units.length - 1})`}
+                </button>
+              </li>
+            </ul>
           </div>
         </section>
 
