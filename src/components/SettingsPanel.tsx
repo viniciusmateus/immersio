@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { resetProgress } from '../lib/progress';
 import { sfx } from '../lib/audio';
 import { LEVELS, type Difficulty } from '../lib/score';
-import { ADVANCE_DELAYS, STUDY_GOALS, updateSettings, useSettings } from '../lib/settings';
+import { STUDY_GOALS, updateSettings, useSettings } from '../lib/settings';
 import { speechSupported } from '../lib/speech';
 
 export const GearIcon = () => (
@@ -16,6 +16,7 @@ const ORDER: Difficulty[] = ['easy', 'normal', 'hard', 'perfect'];
 
 export default function SettingsPanel({ onClose }: { onClose: () => void }) {
   const s = useSettings();
+  const goal = STUDY_GOALS.find((g) => g.steps === s.studyGoal) ?? STUDY_GOALS[1];
   const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
@@ -77,28 +78,20 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
         </section>
 
         <section className="settings__group">
-          <h3>Avançar depois de acertar</h3>
-          <p className="settings__hint">Quanto tempo esperar antes de ir para a próxima tela sozinho. Errou? Aí sempre espera você.</p>
-          <div className="levels" role="radiogroup" aria-label="Avançar depois de acertar">
-            {ADVANCE_DELAYS.map((d) => (
-              <button key={d.s} role="radio" aria-checked={s.advanceDelay === d.s} className={`level ${s.advanceDelay === d.s ? 'is-on' : ''}`} onClick={() => updateSettings({ advanceDelay: d.s })}>
-                <b>{d.label}</b>
-                <small>{d.hint}</small>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="settings__group">
           <h3>Meta de estudo por dia</h3>
           <p className="settings__hint">Quantos passos de lição a aba Estudar sugere para você hoje.</p>
-          <div className="levels" role="radiogroup" aria-label="Meta de estudo por dia">
-            {STUDY_GOALS.map((g) => (
-              <button key={g.steps} role="radio" aria-checked={s.studyGoal === g.steps} className={`level ${s.studyGoal === g.steps ? 'is-on' : ''}`} onClick={() => updateSettings({ studyGoal: g.steps })}>
-                <b>{g.label}</b>
-                <small>{g.hint}</small>
-              </button>
-            ))}
+          <div className="slider">
+            <input
+              type="range" min={0} max={STUDY_GOALS.length - 1} step={1}
+              value={Math.max(0, STUDY_GOALS.findIndex((g) => g.steps === s.studyGoal))}
+              aria-label="Meta de estudo por dia"
+              aria-valuetext={goal.label}
+              onChange={(e) => updateSettings({ studyGoal: STUDY_GOALS[Number(e.target.value)].steps })}
+            />
+            <div className="slider__ticks" aria-hidden>
+              {STUDY_GOALS.map((g) => <span key={g.steps} className={g.steps === s.studyGoal ? 'is-on' : ''}>{g.label}</span>)}
+            </div>
+            <p className="slider__hint"><b>{goal.label}</b> · {goal.hint}</p>
           </div>
         </section>
 

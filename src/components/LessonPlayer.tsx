@@ -6,7 +6,7 @@ import { imagesReady, isDecoded, loadImage, screenImages } from '../lib/images';
 import { findLesson, imageUrl, coverId, planContext } from '../lib/course';
 import { lessonPlan, MODES } from '../lib/plan';
 import { addAttempt, clearRun, loadRun, runKey, saveRun } from '../lib/progress';
-import { useSettings } from '../lib/settings';
+import { ADVANCE_DELAY } from '../lib/settings';
 import { micState, requestMic, setMicState, speechSupported } from '../lib/speech';
 import type { LessonMode, Screen, ScreenResult } from '../types';
 import SettingsPanel, { GearIcon } from './SettingsPanel';
@@ -94,13 +94,12 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
   );
 
   // After a correct answer, move on by itself (the "Continuar" button fills up meanwhile); pausing holds it.
-  const { advanceDelay } = useSettings();
-  const autoAdvance = !!pending && pending.correct > 0 && !pending.skipped && advanceDelay > 0 && !paused && !settingsOpen;
+  const autoAdvance = !!pending && pending.correct > 0 && !pending.skipped && !paused && !settingsOpen;
   useEffect(() => {
     if (!autoAdvance || !pending) return;
-    const t = setTimeout(() => record(pending), advanceDelay * 1000);
+    const t = setTimeout(() => record(pending), ADVANCE_DELAY * 1000);
     return () => clearTimeout(t);
-  }, [autoAdvance, pending, advanceDelay, record]);
+  }, [autoAdvance, pending, record]);
 
   const onDone = useCallback((r: ScreenResult) => (plan[index]?.kind === 'intro' ? record(r) : setPending(r)), [plan, index, record]);
 

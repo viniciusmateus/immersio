@@ -1,17 +1,17 @@
 # Graph Report - immersio  (2026-12-14)
 
 ## Corpus Check
-- 53 files · ~45,184 words
+- 53 files · ~45,091 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .css 1)
 
 ## Summary
-- 402 nodes · 1035 edges · 16 communities (13 shown, 3 thin omitted)
+- 402 nodes · 1033 edges · 16 communities (13 shown, 3 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8e5a8454`
+- Built from commit: `67980366`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -33,7 +33,7 @@
 - Speak.tsx
 
 ## God Nodes (most connected - your core abstractions)
-1. `LessonPlayer()` - 28 edges
+1. `LessonPlayer()` - 27 edges
 2. `react` - 18 edges
 3. `say()` - 18 edges
 4. `PhotoCard()` - 17 edges
