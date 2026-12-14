@@ -148,3 +148,24 @@ test('listening: a round of hear -> picture, then a round of hear -> phrase', ()
     assert.ok(plan.slice(n).every((s) => s.kind === 'pick-text' && s.listen), l.id);
   }
 });
+
+test('every unit has a companion track: all its phrases in order, each twice, with pauses, timed', () => {
+  const audio = new URL('../public/audio/it/', import.meta.url);
+  for (const u of course.units) {
+    const marks: { id: string; start: number }[] = JSON.parse(readFileSync(new URL(`unit-${u.id}.json`, audio), 'utf8'));
+    assert.deepEqual(marks.map((m) => m.id), u.lessons.flatMap((l) => l.concepts.map((x) => x.id)), u.id);
+    assert.equal(marks[0].start, 0);
+    marks.forEach((m, i) => i && assert.ok(m.start - marks[i - 1].start > 6, `${u.id} ${m.id}: phrase, 2.5 s, phrase, 3 s`));
+    const mp3 = readFileSync(new URL(`unit-${u.id}.mp3`, audio));
+    assert.equal(mp3.readUInt16BE(0) & 0xffe0, 0xffe0, `${u.id}: starts with an MP3 frame`);
+  }
+});
+
+test('without a microphone, the lesson played still has every phrase reach "produce" (written from the picture)', async () => {
+  const { lessonPlan } = await import('../src/lib/plan.ts');
+  lessons.forEach((l, i) => {
+    const plan = lessonPlan(l.id, l.concepts, 'main', false, ctx(i));
+    assert.ok(!plan.some((s) => s.kind === 'speak'), l.id);
+    assert.equal(plan.filter((s) => s.kind === 'write' && s.stage === 'see').length, l.concepts.length, l.id);
+  });
+});

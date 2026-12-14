@@ -1,15 +1,15 @@
 {
   "content/it.json": {
-    "mtime": 1797102017.238099,
-    "seen": 1797203651.1134608,
-    "ast_hash": "2a69184fa0cfdceba88bbe75484270f0",
-    "semantic_hash": "2a69184fa0cfdceba88bbe75484270f0"
+    "mtime": 1797214891.7492871,
+    "seen": 1797215119.8919547,
+    "ast_hash": "dbbcd60e90a6ef4fe294054b8a4f45c6",
+    "semantic_hash": ""
   },
   "content/picks-it.json": {
-    "mtime": 1797105426.4147606,
-    "seen": 1797203651.1134608,
-    "ast_hash": "65790dc8a18be12ff8307bebfc9ffceb",
-    "semantic_hash": "65790dc8a18be12ff8307bebfc9ffceb"
+    "mtime": 1797213662.9402792,
+    "seen": 1797213796.4545186,
+    "ast_hash": "0cd5483f07c5a289c9d56bf254adbd0e",
+    "semantic_hash": ""
   },
   "package.json": {
     "mtime": 1796951420.6407475,
@@ -24,16 +24,16 @@
     "semantic_hash": "2d1f33a5f5c949d974cbcc4e1d857a4f"
   },
   "scripts/images.py": {
-    "mtime": 1796997953.4258976,
-    "seen": 1797203651.1134608,
-    "ast_hash": "a6e543fe467d93cf17e71b760e42593a",
-    "semantic_hash": "a6e543fe467d93cf17e71b760e42593a"
+    "mtime": 1797213554.5351872,
+    "seen": 1797213796.4545186,
+    "ast_hash": "d60522aa1c51aa94d16d99581342b658",
+    "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1797027418.6690228,
-    "seen": 1797203651.1134608,
-    "ast_hash": "8282beee65b9904f5cb721aa8ebbcb44",
-    "semantic_hash": "8282beee65b9904f5cb721aa8ebbcb44"
+    "mtime": 1797215067.948442,
+    "seen": 1797215119.8919547,
+    "ast_hash": "e8635add3e527ab6b8a8ad8b4b29503d",
+    "semantic_hash": ""
   },
   "src/components/BottomNav.tsx": {
     "mtime": 1797027418.6700194,
@@ -48,10 +48,10 @@
     "semantic_hash": "04858de1195e96093a5241b9d769b4d0"
   },
   "src/components/LessonPlayer.tsx": {
-    "mtime": 1797105277.1399298,
-    "seen": 1797203651.1134608,
-    "ast_hash": "f7cebda09656f276375d68a15e79281b",
-    "semantic_hash": "f7cebda09656f276375d68a15e79281b"
+    "mtime": 1797204924.7994123,
+    "seen": 1797213796.4545186,
+    "ast_hash": "6678e05ee23cc7c4d90c59864046c209",
+    "semantic_hash": ""
   },
   "src/components/Profiles.tsx": {
     "mtime": 1796984747.8492112,
@@ -78,10 +78,10 @@
     "semantic_hash": "0535186fe7da8155e6e264e7b7aec268"
   },
   "src/components/Units.tsx": {
-    "mtime": 1797027418.6734948,
-    "seen": 1797203651.1134608,
-    "ast_hash": "b909641e6176df349e7088e1ed0869bb",
-    "semantic_hash": "b909641e6176df349e7088e1ed0869bb"
+    "mtime": 1797215067.951491,
+    "seen": 1797215119.8919547,
+    "ast_hash": "1c0cb02b2785f45d6d2c88a32feb634a",
+    "semantic_hash": ""
   },
   "src/exercises/Intro.tsx": {
     "mtime": 1796951267.8826225,
@@ -96,16 +96,16 @@
     "semantic_hash": "62e19447b34908b1406e78d1ccec3602"
   },
   "src/exercises/PickText.tsx": {
-    "mtime": 1797098588.1722894,
-    "seen": 1797203651.1134608,
-    "ast_hash": "905a10f83984d9af53a47c82d01b0331",
-    "semantic_hash": "905a10f83984d9af53a47c82d01b0331"
+    "mtime": 1797214185.1906848,
+    "seen": 1797214211.192083,
+    "ast_hash": "f45f203866181135a47a4ca7913d58b7",
+    "semantic_hash": ""
   },
   "src/exercises/Speak.tsx": {
-    "mtime": 1796983475.8035645,
-    "seen": 1797203651.1134608,
-    "ast_hash": "50d545b45fcd4d910cf604d994ee72e6",
-    "semantic_hash": "50d545b45fcd4d910cf604d994ee72e6"
+    "mtime": 1797214054.4034998,
+    "seen": 1797214121.7843242,
+    "ast_hash": "65278791b3b4b322d42064de51b81f30",
+    "semantic_hash": ""
   },
   "src/exercises/Write.tsx": {
     "mtime": 1797092492.5745738,
@@ -120,10 +120,10 @@
     "semantic_hash": "80e087dbc5d3776361fae28ebb9787c3"
   },
   "src/exercises/shared.tsx": {
-    "mtime": 1796951266.7576547,
-    "seen": 1797203651.1134608,
-    "ast_hash": "403b1c01878e96af017caedb8e5a19c2",
-    "semantic_hash": "403b1c01878e96af017caedb8e5a19c2"
+    "mtime": 1797204936.322374,
+    "seen": 1797213796.4545186,
+    "ast_hash": "f1289b7d2662f031b9a9a518876d4499",
+    "semantic_hash": ""
   },
   "src/lib/audio.ts": {
     "mtime": 1797098604.3426187,
@@ -132,10 +132,10 @@
     "semantic_hash": "a13f51d51a65e9eb588302e728df5ba5"
   },
   "src/lib/course.ts": {
-    "mtime": 1797027418.6734948,
-    "seen": 1797203651.1134608,
-    "ast_hash": "d1aca8329034be838fb434ea79ba94db",
-    "semantic_hash": "d1aca8329034be838fb434ea79ba94db"
+    "mtime": 1797204924.798412,
+    "seen": 1797213796.4545186,
+    "ast_hash": "47737a284389697917683528d310d47a",
+    "semantic_hash": ""
   },
   "src/lib/images.ts": {
     "mtime": 1797105277.1204388,
@@ -144,10 +144,10 @@
     "semantic_hash": "0b53ba6edb8d95210efe374b15df7008"
   },
   "src/lib/plan.ts": {
-    "mtime": 1797105445.3191335,
-    "seen": 1797203651.1134608,
-    "ast_hash": "530211a427769aaf411483f7cda8a1b7",
-    "semantic_hash": "530211a427769aaf411483f7cda8a1b7"
+    "mtime": 1797214592.1487546,
+    "seen": 1797215119.8919547,
+    "ast_hash": "f37b5b0934a5e78e0e29f13074f06bb6",
+    "semantic_hash": ""
   },
   "src/lib/profiles.ts": {
     "mtime": 1796984727.930655,
@@ -162,10 +162,10 @@
     "semantic_hash": "a846bdbf095441196e44b18a86e437d2"
   },
   "src/lib/score.ts": {
-    "mtime": 1797027418.6760304,
-    "seen": 1797203651.1134608,
-    "ast_hash": "031859c6fff8dcc1659bc0dac86f388e",
-    "semantic_hash": "031859c6fff8dcc1659bc0dac86f388e"
+    "mtime": 1797214039.3025491,
+    "seen": 1797214121.7843242,
+    "ast_hash": "0af1565649bffc50b592e4eb4f27d6fb",
+    "semantic_hash": ""
   },
   "src/lib/settings.ts": {
     "mtime": 1797098588.1703515,
@@ -192,16 +192,16 @@
     "semantic_hash": "dfab0c4cad9df53c951d9ef42a568b2e"
   },
   "src/main.tsx": {
-    "mtime": 1796951344.0216794,
-    "seen": 1797203651.1134608,
-    "ast_hash": "f0230af6ee7450d82be76d121f1e65da",
-    "semantic_hash": "f0230af6ee7450d82be76d121f1e65da"
+    "mtime": 1797215067.948442,
+    "seen": 1797215119.8919547,
+    "ast_hash": "906bbfcdf7e3ca74e94f4ddb8eb3087c",
+    "semantic_hash": ""
   },
   "src/types.ts": {
-    "mtime": 1797105445.3175814,
-    "seen": 1797203651.1134608,
-    "ast_hash": "5f1a70905087e8bd55135ab0c3eae142",
-    "semantic_hash": "5f1a70905087e8bd55135ab0c3eae142"
+    "mtime": 1797214149.6883535,
+    "seen": 1797214211.192083,
+    "ast_hash": "27501ba017386c4d56af06e71c33b0eb",
+    "semantic_hash": ""
   },
   "src/vite-env.d.ts": {
     "mtime": 1796951402.79755,
@@ -210,10 +210,10 @@
     "semantic_hash": "0352474ba2918efe13895edbc3780d94"
   },
   "tests/core.test.ts": {
-    "mtime": 1797105456.0494256,
-    "seen": 1797203651.1134608,
-    "ast_hash": "e090900e36a60e0efc4faef4cd7b6750",
-    "semantic_hash": "e090900e36a60e0efc4faef4cd7b6750"
+    "mtime": 1797214998.968691,
+    "seen": 1797215119.8919547,
+    "ast_hash": "a6cec93cde5eecb102f232b0be5ed613",
+    "semantic_hash": ""
   },
   "tsconfig.json": {
     "mtime": 1796950508.234239,
@@ -252,9 +252,63 @@
     "semantic_hash": "580c6d180c9a3584c547961261bedfbb"
   },
   "index.html": {
-    "mtime": 1797092492.5745738,
-    "seen": 1797203651.1134608,
-    "ast_hash": "04848234b322262d38c084c304d2a0a9",
-    "semantic_hash": "04848234b322262d38c084c304d2a0a9"
+    "mtime": 1797215067.948442,
+    "seen": 1797215119.8919547,
+    "ast_hash": "6b8bb6095912d6f3ae0952c1cf374bd2",
+    "semantic_hash": ""
+  },
+  ".claude/settings.json": {
+    "mtime": 1797203596.1731677,
+    "seen": 1797213796.4545186,
+    "ast_hash": "582987a982bd8e52297f076dd2782765",
+    "semantic_hash": ""
+  },
+  "src/lib/similar.ts": {
+    "mtime": 1797204949.3078535,
+    "seen": 1797213796.4545186,
+    "ast_hash": "1b8c169a79ea0fb576a356bd5cf1420c",
+    "semantic_hash": ""
+  },
+  "tests/course.test.ts": {
+    "mtime": 1797214931.0606048,
+    "seen": 1797215119.8919547,
+    "ast_hash": "d0818111beb4f1bc2cac146ba48107b0",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1797203596.1656299,
+    "seen": 1797213796.4545186,
+    "ast_hash": "67d88e9d0760c3ba54c75dfd9551c1c5",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-13-licoes-12-frases-fala-livre-companion.md": {
+    "mtime": 1797213514.527594,
+    "seen": 1797213796.4545186,
+    "ast_hash": "20da0a68f7a6fcac535000cd7aed1740",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-12-13-licoes-12-frases-fala-livre-companion-design.md": {
+    "mtime": 1797213487.5321474,
+    "seen": 1797213796.4545186,
+    "ast_hash": "8b7dd6e8e7303da073dba4aaec2ac8c3",
+    "semantic_hash": ""
+  },
+  "scripts/companion.py": {
+    "mtime": 1797214956.1875165,
+    "seen": 1797215119.8919547,
+    "ast_hash": "8274b91b7ef0c6503a4ff1e09a5f2ef7",
+    "semantic_hash": ""
+  },
+  "src/components/Companion.tsx": {
+    "mtime": 1797215030.892333,
+    "seen": 1797215119.8919547,
+    "ast_hash": "b228ce468d04d017fa379d6d9131fc28",
+    "semantic_hash": ""
+  },
+  "src/lib/companion.ts": {
+    "mtime": 1797215006.5563176,
+    "seen": 1797215119.8919547,
+    "ast_hash": "affb205ad5e854f00743d8b8821500f0",
+    "semantic_hash": ""
   }
 }

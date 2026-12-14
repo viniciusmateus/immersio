@@ -119,6 +119,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "riso": {
+  "page": "https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg",
+  "creator": "Douglas Perkins",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "burro": {
+  "page": "https://commons.wikimedia.org/wiki/File:Butter_block.JPG",
+  "creator": "Meanos",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "miele": {
+  "page": "https://commons.wikimedia.org/wiki/File:Antiguan_honey_products_at_an_exhibition_in_Saint_Lucia.jpg",
+  "creator": "Government of Antigua and Barbuda",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "bambino-latte": {
+  "page": "https://commons.wikimedia.org/wiki/File:Baby_drinks_milk.jpg",
+  "creator": "Ben Kerckx",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
  "gatto": {
   "page": "https://commons.wikimedia.org/wiki/File:20231125_housecat_south_meadows_PD100306.jpg",
   "creator": "Paul Danese",
@@ -185,6 +209,12 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "topo": {
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D1%8B%D1%88%D1%8C_2.jpg",
+  "creator": "George Shuklin (talk)",
+  "license": "CC BY-SA 1.0",
+  "source": "wikimedia"
+ },
  "molti-fiori": {
   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Dernekamp,_Mohn_am_Feldrand_--_2021_--_9243.jpg",
   "creator": "Dietmar Rabich",
@@ -225,6 +255,36 @@
   "page": "https://commons.wikimedia.org/wiki/File:Photographer_taking_a_group_photograph_of_smiling_students_in_front_of_the_Tokyo_station,_Marunouchi,_Japan.jpg",
   "creator": "Basile Morin",
   "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "due-gatti": {
+  "page": "https://commons.wikimedia.org/wiki/File:Two_cats_sitting_with_legs_crossed.jpg",
+  "creator": "Irshath 25",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "tre-cavalli": {
+  "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Merfeld,_D%C3%BClmener_Pferde_im_Merfelder_Bruch_--_2024_--_4050.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "molte-macchine": {
+  "page": "https://commons.wikimedia.org/wiki/File:Weeze,_Flughafen_--_2016_--_2529-35.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "due-ragazze": {
+  "page": "https://commons.wikimedia.org/wiki/File:Two_little_Lao_girls_hugging.jpg",
+  "creator": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "quattro-mele": {
+  "page": "https://commons.wikimedia.org/wiki/File:Fresh_apples_floating_in_water_with_a_kitchen_cleaning_tool_in_a_pot.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
   "source": "wikimedia"
  },
  "cane-grande": {
@@ -275,6 +335,30 @@
   "license": "CC BY 2.0",
   "source": "wikimedia"
  },
+ "cavallo-corre": {
+  "page": "https://commons.wikimedia.org/wiki/File:Automne,_Pony_racing,_Rennes_2019.jpg",
+  "creator": "Amélie Tsaag Valren",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "uccello-vola": {
+  "page": "https://commons.wikimedia.org/wiki/File:Larus_occidentalis_in_flight_(Bodega_Head).jpg",
+  "creator": "Frank Schulenburg",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "gatto-mangia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cat_eating_wet_plant-based_cat_food.jpg",
+  "creator": "Jay KapLon",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "bambino-ride": {
+  "page": "https://commons.wikimedia.org/wiki/File:A_Smiling_boy_from_Bangladesh.jpg",
+  "creator": "Sumon Mallick",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "ciao": {
   "page": "https://commons.wikimedia.org/wiki/File:An_African_child_without_a_school_uniform_is_an_endangered_child.jpg",
   "creator": "The humanitarianJ",
@@ -323,6 +407,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "buon-appetito": {
+  "page": "https://commons.wikimedia.org/wiki/File:Family_eating_meal.jpg",
+  "creator": "National Cancer Institute",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "benvenuti": {
+  "page": "https://commons.wikimedia.org/wiki/File:Las_Vegas_(Nevada,_USA),_Fabulous_Las_Vegas_--_2012_--_6263.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "pronto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_talks_on_phone_while_sitting_at_a_table_in_an_outdoor_cafe_during_the_day.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "buon-viaggio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Dunbar_Lifeboat_Day_2013_,_Waving_Goodbye_To_The_Chopper_-_geograph.org.uk_-_3566375.jpg",
+  "creator": "Richard West",
+  "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
  "io-sono-donna": {
   "page": "https://commons.wikimedia.org/wiki/File:Laughing_Laotian_woman_showing_her_teeth.jpg",
   "creator": "Basile Morin",
@@ -368,6 +476,30 @@
  "lui-cuoco": {
   "page": "https://commons.wikimedia.org/wiki/File:William_Orpen_Le_Chef_de_l%27H%C3%B4tel_Chatham,_Paris.jpg",
   "creator": "William Orpen",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "lui-pilota": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cockpit_of_P-8A_Poseidon_of_VP-16_in_March_2014.JPG",
+  "creator": "U.S. Navy photo by Mass Communication Specialist 2nd Class Eric A. Pastor",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "lei-cantante": {
+  "page": "https://commons.wikimedia.org/wiki/File:Laeti_en_concert_au_Jardin_Du_Michel_2022.jpg",
+  "creator": "Samandmaxphoto",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "voi-fratelli": {
+  "page": "https://commons.wikimedia.org/wiki/File:Marcus_Gheeraerts_the_younger_(1561-1562-1635-1636)_-_Portrait_of_Two_Brothers_-_1931P734_-_Birmingham_Museums_Trust.jpg",
+  "creator": "anonymous",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "io-ragazzo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Boy_with_coat_and_tie,_Congo,_c._1900-1915_(IMP-CSCNWW33-OS10-66).jpg",
+  "creator": "Unknown authorUnknown author",
   "license": "Public domain",
   "source": "wikimedia"
  },
@@ -419,6 +551,30 @@
   "license": "CC0",
   "source": "wikimedia"
  },
+ "ho-freddo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland.jpg",
+  "creator": "Jonatan Pie (unsplash.com/@r3dmax)",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "ho-caldo": {
+  "page": "https://commons.wikimedia.org/wiki/File:A_man_wipes_his_sweat_while_running_during_a_humid_heatwave_in_Hong_Kong.jpg",
+  "creator": "Hong Kong Free Press",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "ho-sonno": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cat_yawning_Pixabay.jpg",
+  "creator": "Jonathan Sautter",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "sono-triste": {
+  "page": "https://commons.wikimedia.org/wiki/File:Sad_Woman.jpg",
+  "creator": "Jiri Hodan",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
  "mattina": {
   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Sonnenaufgang_--_2015_--_4952.jpg",
   "creator": "Dietmar Rabich",
@@ -467,6 +623,30 @@
   "license": "CC BY-SA 3.0 it",
   "source": "wikimedia"
  },
+ "stelle": {
+  "page": "https://commons.wikimedia.org/wiki/File:Starry_night_(175371483).jpg",
+  "creator": "Chad Ajamian",
+  "license": "CC BY 3.0",
+  "source": "wikimedia"
+ },
+ "tramonto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Zoutelande_(NL),_Strand,_Blick_auf_die_Nordsee_--_2022_--_4984.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "sveglia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Black_alarm_clock_on_wooden_surface_shows_time_in_simple_design.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "pranzo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Battered_whitebait_at_the_White_Hart_Inn,_Moreton,_Essex,_England.jpg",
+  "creator": "Acabashi",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "scuola": {
   "page": "https://commons.wikimedia.org/wiki/File:Elementary_school_in_Sansac-de-Marmiesse_(1).jpg",
   "creator": "Tournasol7",
@@ -512,6 +692,30 @@
  "matita": {
   "page": "https://commons.wikimedia.org/wiki/File:Buntstifte_--_2021_--_9164.jpg",
   "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "gomma": {
+  "page": "https://commons.wikimedia.org/wiki/File:Pink_Pearl_eraser.jpg",
+  "creator": "ZooFari",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "righello": {
+  "page": "https://commons.wikimedia.org/wiki/File:Standardgraph_2522_2.5%E2%80%937_mm_lettering_guides.jpg",
+  "creator": "Lucasbosch",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "pennarelli": {
+  "page": "https://commons.wikimedia.org/wiki/File:Artful_highlighter_pens_drawing_on_paper.jpg",
+  "creator": "photosteve101",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "gesso": {
+  "page": "https://commons.wikimedia.org/wiki/File:Sidewalk_chalk.jpg",
+  "creator": "Nakaner",
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
@@ -563,6 +767,30 @@
   "license": "CC BY-SA 3.0",
   "source": "wikimedia"
  },
+ "bambino-conta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Konkretismus_(DSC04014).jpg",
+  "creator": "Dr. Klaus Retzlaff at German WikipediaOriginal text: Autor des Bildes: Dr. Klaus Retzlaff",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "ragazza-libro": {
+  "page": "https://commons.wikimedia.org/wiki/File:Az_girl_reading_a_book._e-citizen.jpg",
+  "creator": "Moonsun1981",
+  "license": "Attribution",
+  "source": "wikimedia"
+ },
+ "cancella-lavagna": {
+  "page": "https://commons.wikimedia.org/wiki/File:Chalkboard_eraser,_Waldorf_School,_East_Lexington_MA.jpg",
+  "creator": "John Phelan",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "bambini-cantano": {
+  "page": "https://commons.wikimedia.org/wiki/File:School_choir_2016.jpg",
+  "creator": "Nancynk",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "ufficio": {
   "page": "https://commons.wikimedia.org/wiki/File:Corner_view_of_desks,_office,_Mary_McLeod_Bethune_Council_House_NHS.jpg",
   "creator": "Ser Amantio di Nicolao",
@@ -608,6 +836,30 @@
  "cantiere": {
   "page": "https://commons.wikimedia.org/wiki/File:20230107_Construction_Site_Nuremberg.jpg",
   "creator": "Flocci Nivis",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "tastiera": {
+  "page": "https://commons.wikimedia.org/wiki/File:Razer_Ornata_Chroma_keyboard-top_PNr%C2%B00463.jpg",
+  "creator": "D-Kuru",
+  "license": "CC BY-SA 3.0 at",
+  "source": "wikimedia"
+ },
+ "mouse": {
+  "page": "https://commons.wikimedia.org/wiki/File:2023_Mysz_komputerowa_Logitech_M705.jpg",
+  "creator": "Jacek Halicki",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "cartella": {
+  "page": "https://commons.wikimedia.org/wiki/File:Schnellhefter_Kunststoff.jpg",
+  "creator": "Rico Heil (silmaril)",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "fotocopiatrice": {
+  "page": "https://commons.wikimedia.org/wiki/File:Xerox_AltaLink_C8045_photocopier.jpg",
+  "creator": "Baron Maddock",
   "license": "CC BY 4.0",
   "source": "wikimedia"
  },
@@ -659,6 +911,30 @@
   "license": "CC BY 2.0",
   "source": "wikimedia"
  },
+ "medico-visita": {
+  "page": "https://commons.wikimedia.org/wiki/File:Doctor_examines_a_young_child_with_a_stethoscope_in_a_clinic_room.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "cameriera-caffe": {
+  "page": "https://commons.wikimedia.org/wiki/File:DSC_7120_A_server_in_a_red_uniform_carries_a_tray_of_coffee_cups_to_a_long_outdoor_dining_table_where_a_group_of_guests_enjoy_an_evening_meal.jpg",
+  "creator": "PattayaPatrol",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "idraulico": {
+  "page": "https://commons.wikimedia.org/wiki/File:Plumber_at_work_2010_USA.jpg",
+  "creator": "ocean yamaha",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "barista": {
+  "page": "https://commons.wikimedia.org/wiki/File:Girl_Making_Espresso.jpg",
+  "creator": "Petteri Sulonen",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
  "camicia": {
   "page": "https://commons.wikimedia.org/wiki/File:Button_down_dress_shirts_for_men.jpg",
   "creator": "Modern Fellows",
@@ -704,6 +980,30 @@
  "borsa": {
   "page": "https://commons.wikimedia.org/wiki/File:Giant_purse,_Chatham,_Ontario,_2025-07-06.jpg",
   "creator": "Chris Woodrich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "maglietta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Ambigram_Ideal,_polysymmetrical_logo_printed_on_a_green_T-shirt.jpg",
+  "creator": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "calzini": {
+  "page": "https://commons.wikimedia.org/wiki/File:BLW_Pair_of_socks.jpg",
+  "creator": "David Jackson",
+  "license": "CC BY-SA 2.0 uk",
+  "source": "wikimedia"
+ },
+ "cappotto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Lost_in_the_City_(Unsplash).jpg",
+  "creator": "Eddy Lackmann eddyray",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "jeans": {
+  "page": "https://commons.wikimedia.org/wiki/File:Wrangler_jeans_back_detail_(2026-01-27).jpg",
+  "creator": "Olgierd Rudak",
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
@@ -755,6 +1055,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "cestino": {
+  "page": "https://commons.wikimedia.org/wiki/File:HK_Sai_Ying_Pun_%E9%98%BF%E4%BF%A1%E5%B1%8B_759_Store_plastic_shopping_baskets_Jan-2014.JPG",
+  "creator": "Geiyuemtamie",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "sconto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Sale_sign_in_the_shopping_mall._Discount_tag._Bangkok._(48087867208).jpg",
+  "creator": "Artem Beliaikin from Moscow, Russia",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "prezzo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Winterswijk_(NL),_Wochenmarkt_--_2016_--_4143.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "centro-commerciale": {
+  "page": "https://commons.wikimedia.org/wiki/File:Large_interior_view_of_Plaza_Singapura_Shopping_mall_Orchard_Road_Singapore.jpg",
+  "creator": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "banana": {
   "page": "https://commons.wikimedia.org/wiki/File:Cavendish_Banana_DS.jpg",
   "creator": "Augustus Binu : flickr",
@@ -801,6 +1125,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Romaine_lettuce.jpg",
   "creator": "Rainer Zenz",
   "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "pera": {
+  "page": "https://commons.wikimedia.org/wiki/File:D%27anjou_pear.jpg",
+  "creator": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "cipolla": {
+  "page": "https://commons.wikimedia.org/wiki/File:Onion_on_White.JPG",
+  "creator": "Colin",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "limone": {
+  "page": "https://commons.wikimedia.org/wiki/File:Lemon_-_whole_and_split.jpg",
+  "creator": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "anguria": {
+  "page": "https://commons.wikimedia.org/wiki/File:Puran_Dhaka_Ifter_Bazar_10.jpg",
+  "creator": "A S M Jobaer",
+  "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
  "compra-pane": {
@@ -851,6 +1199,30 @@
   "license": "CC0",
   "source": "wikimedia"
  },
+ "paga-contanti": {
+  "page": "https://commons.wikimedia.org/wiki/File:Exchange_Money_Conversion_to_Foreign_Currency.jpg",
+  "creator": "epSos.de",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "negozio-aperto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Rothenburg_ShopDoor.jpg",
+  "creator": "KaiBorgeest",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "compra-scarpe": {
+  "page": "https://commons.wikimedia.org/wiki/File:Lebanese_Shoe_Shop.jpg",
+  "creator": "Dave Collier",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "pesa-mele": {
+  "page": "https://commons.wikimedia.org/wiki/File:Desserts_of_Turkey_and_other_Turkish_food.jpg",
+  "creator": "E4024",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "aereo": {
   "page": "https://commons.wikimedia.org/wiki/File:Airbus_A350-941_F-WWCF_MSN002_ILA_Berlin_2016_17.jpg",
   "creator": "Julian Herzog (Website)",
@@ -896,6 +1268,30 @@
  "moto": {
   "page": "https://commons.wikimedia.org/wiki/File:2022-09-24_Motorsport,_IDM,_Finale_Hockenheimring_1DX_3890_by_Stepro.jpg",
   "creator": "Steffen Prößdorf",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "tram": {
+  "page": "https://commons.wikimedia.org/wiki/File:Tram_on_the_street,_Prague_-_8491.jpg",
+  "creator": "Jorge Royan",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "elicottero": {
+  "page": "https://commons.wikimedia.org/wiki/File:Flying_Bulls_Aerobatics_Team_in_Zamardi_03.jpg",
+  "creator": "Pudelek",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "furgone": {
+  "page": "https://commons.wikimedia.org/wiki/File:Steam_Whistle_delivery_van_20110613-IMG_3587.JPG",
+  "creator": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "monopattino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Seattle_(WA,_USA),_Pike_Street,_E-Scooter_--_2022_--_1460.jpg",
+  "creator": "Dietmar Rabich",
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
@@ -947,6 +1343,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "biglietteria": {
+  "page": "https://commons.wikimedia.org/wiki/File:Ticket_office,_Indooroopilly_railway_station,_Queensland.jpg",
+  "creator": "Kgbo",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "tabellone": {
+  "page": "https://commons.wikimedia.org/wiki/File:Departure_board_in_gates_A_at_Zurich_International_Airport.jpg",
+  "creator": "Stimpy",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "nastro-bagagli": {
+  "page": "https://commons.wikimedia.org/wiki/File:Baggage_carousel_at_Zurich_International_Airport.jpg",
+  "creator": "Stimpy",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "pista": {
+  "page": "https://commons.wikimedia.org/wiki/File:Tawau_Sabah_OldAirport-02.jpg",
+  "creator": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
  "strada": {
   "page": "https://commons.wikimedia.org/wiki/File:Gyedong-gil_street_with_climbing_plants_at_golden_hour_in_Seoul_South_Korea.jpg",
   "creator": "Basile Morin",
@@ -993,6 +1413,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Fuente_en_Baku,_Azerbaiy%C3%A1n,_2016-09-26,_DD_227-229_HDR.jpg",
   "creator": "Diego Delso",
   "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "palazzo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Corner_Contarini_dei_Cavalli_(Venice).jpg",
+  "creator": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "torre": {
+  "page": "https://commons.wikimedia.org/wiki/File:TorreSelceAppiaAntica.JPG",
+  "creator": "Notafly",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "panchina": {
+  "page": "https://commons.wikimedia.org/wiki/File:Bank_in_Engelse_tuin._Locatie,_Tuinen_Mien_Ruys.jpg",
+  "creator": "Dominicus Johannes Bergsma",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "castello": {
+  "page": "https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_2024-02.jpg",
+  "creator": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
   "source": "wikimedia"
  },
  "treno-arriva": {
@@ -1043,6 +1487,30 @@
   "license": "CC BY 2.0",
   "source": "wikimedia"
  },
+ "compra-biglietto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Buying_from_DB_Ticket_vending_machine.jpg",
+  "creator": "Slashme",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "nave-parte": {
+  "page": "https://commons.wikimedia.org/wiki/File:2022-08-21_01_MV_HIGHLANDERS_-_IMO_9331189_-_Channel-Port_aux_Basques_CAN.jpg",
+  "creator": "Gordon Leggett",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "corre-treno": {
+  "page": "https://commons.wikimedia.org/wiki/File:Man_running_towards_a_train_at_Wilmersdorfer_Stra%C3%9Fe_underground_station_(13547436113).jpg",
+  "creator": "Jörg Schubert from Chemnitz, Germany",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "dorme-aereo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Help_airplane_passengers.jpg",
+  "creator": "Arie Basuki",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "ha-mangiato": {
   "page": "https://commons.wikimedia.org/wiki/File:Finished_meal_empty_plate_at_Highgate_Cricket_Club,_Crouch_End,_plan_view.jpg",
   "creator": "Acabashi",
@@ -1089,6 +1557,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bird_Feather_Feather_Paper_pen_Bird_feather_made_into_dipping_pen,_inkwell,_paper,_handwritten_letter,_inkblots,_etc._2505306_Edited_2020.jpg",
   "creator": "Tool Dude8mm",
   "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "ha-lavato": {
+  "page": "https://commons.wikimedia.org/wiki/File:Boy_washing_car.jpg",
+  "creator": "Fquasie",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "ha-bevuto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Empty_coffee_cup_at_Le_46,_Avignon,_France_-_20140713.jpg",
+  "creator": "Jacklee.",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "neve-caduta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Snow-covered_25e_Rue_in_winter,_Quebec_City.jpg",
+  "creator": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "ha-dipinto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Rolling_in_the_Middle_(34571931105)_(cropped).jpg",
+  "creator": "Michael Coghlan from Adelaide, Australia",
+  "license": "CC BY-SA 2.0",
   "source": "wikimedia"
  },
  "piovera": {
@@ -1139,6 +1631,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "saltera": {
+  "page": "https://commons.wikimedia.org/wiki/File:XX1088_-_Seoul_Paralympic_Games_Athletics_Australian_Athlete_Long_Jump_-_Scan_-_Crop.jpg",
+  "creator": "Don Worley",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "mangera-mela": {
+  "page": "https://commons.wikimedia.org/wiki/File:Children_-_six_to_twelve-_School_lunch_-_29580728017.jpg",
+  "creator": "National Library of Medicine",
+  "license": "No restrictions",
+  "source": "wikimedia"
+ },
+ "treno-partira": {
+  "page": "https://commons.wikimedia.org/wiki/File:Two_lovely_Thai_ladies_on_the_platform_(14739747282).jpg",
+  "creator": "shankar s. from Dubai, united arab emirates",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "dormira": {
+  "page": "https://commons.wikimedia.org/wiki/File:Pattaya_Bay,_Black_hair,_Sleep,_Thailand.jpg",
+  "creator": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
  "primavera": {
   "page": "https://commons.wikimedia.org/wiki/File:Kirsikkapuisto_during_cherry_blossom_in_Roihuvuori,_Helsinki,_2022_May_-_2.jpg",
   "creator": "Ximonic (Simo Räsänen)",
@@ -1185,6 +1701,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Distraction_-_Flickr_-_susanjanegolding.jpg",
   "creator": "Susan Jane Golding from New York City, United States",
   "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "vento": {
+  "page": "https://commons.wikimedia.org/wiki/File:Windy_Hill_Wind_Farm.jpg",
+  "creator": "Leonard Low",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "nuvoloso": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cloudy_sky_2_.jpg",
+  "creator": "Romjan Ahmad Siaam",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "fa-caldo": {
+  "page": "https://commons.wikimedia.org/wiki/File:2015-06-30_hot_times,_summer_in_the_city_-_Flickr_-_Robert_Couse-Baker.jpg",
+  "creator": "Robert Couse-Baker from Sacramento, California",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "arcobaleno": {
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%B4%D1%83%D0%B3%D0%B0_%D0%BD%D0%B0%D0%B4_%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%BC%D0%B8_%D0%BA%D0%BE%D0%BD%D1%83%D1%81%D0%B0%D0%BC%D0%B8.jpg",
+  "creator": "Ted.ns",
+  "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
  "natale": {
@@ -1235,6 +1775,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "fuochi": {
+  "page": "https://commons.wikimedia.org/wiki/File:Summerfest_2008_fireworks_7077.jpg",
+  "creator": "Dori",
+  "license": "CC BY-SA 3.0 us",
+  "source": "wikimedia"
+ },
+ "palloncini": {
+  "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Dreifaltigkeitskirmes_--_2018_--_2679.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "presepe": {
+  "page": "https://commons.wikimedia.org/wiki/File:Marktzeuln_Christmas_crib-20190106-RM-164712.jpg",
+  "creator": "Ermell",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "panettone": {
+  "page": "https://commons.wikimedia.org/wiki/File:Panettone_-_Nicolettone_2017_-_IMG_7085_(31752542285).jpg",
+  "creator": "N i c o l a from Fiumicino (Rome), Italy",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
  "amici-ridono": {
   "page": "https://commons.wikimedia.org/wiki/File:DSC_7185_Three_friends_laugh_and_chat_at_a_table_in_a_cozy_restaurant_as_a_man_stands_by_their_booth_joining_the_conversation_over_wine_bottles_and_drinks.jpg",
   "creator": "PattayaPatrol",
@@ -1281,6 +1845,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:3_beer_glasses_toast.jpg",
   "creator": "Benreis",
   "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "guardano-film": {
+  "page": "https://commons.wikimedia.org/wiki/File:Audience_in_Kino-Palatsi_cinema_in_Helsinki_in_1930.jpg",
+  "creator": "Daniel Atelier",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "mangiano-pizza": {
+  "page": "https://commons.wikimedia.org/wiki/File:20230304_Carla_Vern%C3%B3n_and_Antonio_Vern%C3%B3n_at_Pizzeria_Lola_03.jpg",
+  "creator": "TonyTheTiger",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "giocano-calcio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Children_playing_football_01.jpg",
+  "creator": "Francis ackson soko",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "fanno-picnic": {
+  "page": "https://commons.wikimedia.org/wiki/File:Stillstad_family_picnic,_1894.jpg",
+  "creator": "Seattle Municipal Archives",
+  "license": "CC BY 2.0",
   "source": "wikimedia"
  },
  "cinema": {
@@ -1331,6 +1919,30 @@
   "license": "Public domain",
   "source": "wikimedia"
  },
+ "gelateria": {
+  "page": "https://commons.wikimedia.org/wiki/File:Gelateria_Paganelli,_Milano.jpg",
+  "creator": "Kent Wang",
+  "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
+ "bowling": {
+  "page": "https://commons.wikimedia.org/wiki/File:2017_Harry_S_Truman_Bowling_Alley_-_(Old)_Eisenhower_Executive_Office_Building.jpg",
+  "creator": "Photographer of The White House or executive branch, a U.S. federal employee",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "luna-park": {
+  "page": "https://commons.wikimedia.org/wiki/File:Illuminated_Ferris_wheel,_bouncing_castle_and_carousel_at_night_in_a_funfair_in_Vientiane,_Laos.jpg",
+  "creator": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "karaoke": {
+  "page": "https://commons.wikimedia.org/wiki/File:Karaoke_night_at_Cuna_de_Artistas,_Loja.jpg",
+  "creator": "Martín Vasco",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "calcio": {
   "page": "https://commons.wikimedia.org/wiki/File:FK_Slavia_Orlov%C3%A1_v_MSK_Fr%C3%BDdek-M%C3%ADstek_(girls_U-15)_(19_August_2020)_04.jpg",
   "creator": "Tadeáš Bednarz",
@@ -1377,6 +1989,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Berlin-Marathon_2015_Runners_14.jpg",
   "creator": "Denis Barthel",
   "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "golf": {
+  "page": "https://commons.wikimedia.org/wiki/File:Golf_Swing_-_Sun_Rivers.jpg",
+  "creator": "David Wise",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "boxe": {
+  "page": "https://commons.wikimedia.org/wiki/File:US_Navy_110215-N-2610F-097_Master-at-Arms_Seaman_Rhonda_McGee,_left,_spars_with_Patricia_Cuevas_during_an_exhibition_match_in_the_preliminary_round.jpg",
+  "creator": "U.S. Navy photo by Mass Communication Specialist 2nd Class Elliott Fabrizio",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "pattinaggio": {
+  "page": "https://commons.wikimedia.org/wiki/File:2025-12-12_Deutsche_Meisterschaften_im_Eiskunstlaufen_2026_in_Oberstdorf_by_Sandro_Halank%E2%80%93148.jpg",
+  "creator": "Sandro Halank, Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "rugby": {
+  "page": "https://commons.wikimedia.org/wiki/File:ST_vs_Benetton_Rugby_-_2013-01-13_-_14.jpg",
+  "creator": "Pierre-Selim",
+  "license": "CC BY 3.0",
   "source": "wikimedia"
  },
  "arrabbiato": {
@@ -1427,6 +2063,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "preoccupata": {
+  "page": "https://commons.wikimedia.org/wiki/File:A_Lebanese_woman_talks_to_two_Syrian_refugee_girls_at_an_information_session_about_gender-based_violence_and_early_marriage_in_southern_Lebanon_(14496198189).jpg",
+  "creator": "DFID - UK Department for International Development",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "confuso": {
+  "page": "https://commons.wikimedia.org/wiki/File:Confused_Man_with_a_Camera.JPG",
+  "creator": "Mike8411251995",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "timido": {
+  "page": "https://commons.wikimedia.org/wiki/File:Shy_Afghan_boy_watches_Marines_(4618090279).jpg",
+  "creator": "Marines from Arlington, VA, United States",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "urla": {
+  "page": "https://commons.wikimedia.org/wiki/File:Man_with_a_beard_raging_inside_the_car.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
  "pasta": {
   "page": "https://commons.wikimedia.org/wiki/File:At_Sardinia_2024_048.jpg",
   "creator": "Photograph by Mike Peel (www.mikepeel.net).",
@@ -1473,6 +2133,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Steak_tartare,_vegetable_crisps_and_toasted_bread_-_Petit_Pois_Restaurant_2024-07-11.jpg",
   "creator": "Andy Li",
   "license": "CC0",
+  "source": "wikimedia"
+ },
+ "insalata": {
+  "page": "https://commons.wikimedia.org/wiki/File:At_New_York_City_2024_120.jpg",
+  "creator": "Photograph by Mike Peel (www.mikepeel.net).",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "lasagne": {
+  "page": "https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg",
+  "creator": "jules / stonesoup",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "panino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Sandwiches_Vienna.jpg",
+  "creator": "Jebulon",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "patatine": {
+  "page": "https://commons.wikimedia.org/wiki/File:DoughnDolce_Beef_Sandwich.jpg",
+  "creator": "Vincent60030",
+  "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
  "piatto": {
@@ -1523,6 +2207,30 @@
   "license": "Public domain",
   "source": "wikimedia"
  },
+ "tovaglia": {
+  "page": "https://commons.wikimedia.org/wiki/File:White_tablecloth_on_restaurant_table_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+  "creator": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "caraffa": {
+  "page": "https://commons.wikimedia.org/wiki/File:Soma_carafe.jpg",
+  "creator": "TheMadBulldog",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "pentola": {
+  "page": "https://commons.wikimedia.org/wiki/File:Pot_(IMG_0261).jpg",
+  "creator": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "padella": {
+  "page": "https://commons.wikimedia.org/wiki/File:Frying_Pan_2_2019-03-21.jpg",
+  "creator": "FASTILY",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "porta-menu": {
   "page": "https://commons.wikimedia.org/wiki/File:King_David_Hotel_waiter.jpg",
   "creator": "",
@@ -1569,6 +2277,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Woman_washing_dishes_in_kitchen.jpg",
   "creator": "Shixart1985",
   "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "legge-menu": {
+  "page": "https://commons.wikimedia.org/wiki/File:Reading_the_restaurant_menu_(49945263211).jpg",
+  "creator": "Pedro Ribeiro Simões from Lisboa, Portugal",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "paga-conto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Pay_the_bill.jpg",
+  "creator": "Benreis",
+  "license": "CC BY 3.0",
+  "source": "wikimedia"
+ },
+ "bevono-vino": {
+  "page": "https://commons.wikimedia.org/wiki/File:DSC_7059_A_group_of_friends_laugh_and_chat_over_drinks_and_dinner_at_a_cozy_restaurant_with_warm_brick_walls_and_a_red_tablecloth_setting_the_scene.jpg",
+  "creator": "PattayaPatrol",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "cuoco-zuppa": {
+  "page": "https://commons.wikimedia.org/wiki/File:TCM_airmen_complete_renovation_of_school_120705-F-KX404-029.jpg",
+  "creator": "Senior Airman Brett Clashman",
+  "license": "Public domain",
   "source": "wikimedia"
  },
  "spiaggia": {
@@ -1619,6 +2351,30 @@
   "license": "CC BY-SA 3.0",
   "source": "wikimedia"
  },
+ "costume": {
+  "page": "https://commons.wikimedia.org/wiki/File:Catherine_Spaak,_1968.jpg",
+  "creator": "Angelo Frontoni",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "barca-vela": {
+  "page": "https://commons.wikimedia.org/wiki/File:Moonbeam_-_Brest_2008-10.jpg",
+  "creator": "Ludovic Péron",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "mare": {
+  "page": "https://commons.wikimedia.org/wiki/File:Porto_Covo_July_2011-6.jpg",
+  "creator": "Alvesgaspar",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "conchiglia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Flexopecten_ponticus_2008_G1.jpg",
+  "creator": "George Chernilevsky",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
  "cucina": {
   "page": "https://commons.wikimedia.org/wiki/File:Modern_kitchen_gnangarra.JPG",
   "creator": "User:Gnangarra",
@@ -1665,6 +2421,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tiled_roof_in_Dubrovnik.jpg",
   "creator": "László Szalai (Beyond silence)",
   "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "corridoio": {
+  "page": "https://commons.wikimedia.org/wiki/File:University_Park_MMB_Q4_Biology.jpg",
+  "creator": "mattbuck (category)",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "cantina": {
+  "page": "https://commons.wikimedia.org/wiki/File:Westfield_winery_baskerville_gnangarra.JPG",
+  "creator": "Gnangarra",
+  "license": "CC BY 2.5 au",
+  "source": "wikimedia"
+ },
+ "garage": {
+  "page": "https://commons.wikimedia.org/wiki/File:Houston_and_Pierre_Streets_Residential_Historic_District_Riley_Co_KS_805_Houston_St_garage.jpg",
+  "creator": "SharonPapierdreams",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "soffitta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Heiligengrabe,_Kloster_Stift_zum_Heiligengrabe,_Dachgeschoss_im_Ostfl%C3%BCgel_der_Abtei_--_2017_--_7402-8.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
  "letto": {
@@ -1715,6 +2495,30 @@
   "license": "CC BY 2.0",
   "source": "wikimedia"
  },
+ "poltrona": {
+  "page": "https://commons.wikimedia.org/wiki/File:Armchair_Josephine,_by_Jacob,_Mus%C3%A9e_de_Malmaison.png",
+  "creator": "François-Honoré-Georges Jacob-Desmalter",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "forno": {
+  "page": "https://commons.wikimedia.org/wiki/File:Hands_open_oven_door_to_take_out_baked_food_from_inside_in_a_modern_kitchen.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "lavatrice": {
+  "page": "https://commons.wikimedia.org/wiki/File:Washing-machine.jpg",
+  "creator": "Baruzza",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "scaffale": {
+  "page": "https://commons.wikimedia.org/wiki/File:Bredevoort_(NL),_Antiquariat_--_2018_--_1784.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "testa": {
   "page": "https://commons.wikimedia.org/wiki/File:A_silhouette_of_a_human_head,_seen_in_profile._Watercolour,_Wellcome_V0009713.jpg",
   "creator": "",
@@ -1761,6 +2565,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Woman_with_long_blond_hair.jpg",
   "creator": "wht_wolf9653 from Lincoln, NE, United States",
   "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
+ "braccio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Extended_arm.jpg",
+  "creator": "Genusfotografen (Tomas Gunnarsson) / Wikimedia Sverige",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "gamba": {
+  "page": "https://commons.wikimedia.org/wiki/File:Legs.jpg",
+  "creator": "Matthew Bowden www.digitallyrefreshing.com",
+  "license": "Attribution",
+  "source": "wikimedia"
+ },
+ "denti": {
+  "page": "https://commons.wikimedia.org/wiki/File:Polly_vacher_closeup_arp.jpg",
+  "creator": "Adrian Pingstone (Arpingstone)",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "ginocchio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Blausen_0597_KneeAnatomy_Side.png",
+  "creator": "BruceBlaus. When using this image in external sources it can be cited as:\n\nBlausen.com staff (2014). \"Medical gallery of",
+  "license": "CC BY 3.0",
   "source": "wikimedia"
  },
  "mal-di-testa": {
@@ -1811,6 +2639,30 @@
   "license": "CC BY 2.0",
   "source": "wikimedia"
  },
+ "tosse": {
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_coughing.png",
+  "creator": "MelConfidentiel",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "mal-di-denti": {
+  "page": "https://commons.wikimedia.org/wiki/File:A_man_suffering_from_Toothache.png",
+  "creator": "https://www.myupchar.com/en",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "sciroppo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Sirop_toux.jpg",
+  "creator": "Warp3",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "starnutisce": {
+  "page": "https://commons.wikimedia.org/wiki/File:Sneeze.JPG",
+  "creator": "James Gathany",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
  "albero": {
   "page": "https://commons.wikimedia.org/wiki/File:124_Single_Camel_Thorn_tree_with_Plains_zebra_in_the_background_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
   "creator": "Giles Laurent",
@@ -1856,6 +2708,30 @@
  "cielo": {
   "page": "https://commons.wikimedia.org/wiki/File:Cirrus_uncinus_clouds_in_the_morning_sky.jpg",
   "creator": "ADARSHluck",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "grotta": {
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%AE%D1%80%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D0%B5%D1%89%D0%B5%D1%80%D0%B0.jpg",
+  "creator": "Azmanova Natalia",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "collina": {
+  "page": "https://commons.wikimedia.org/wiki/File:Endless_hills_of_Pienza1.jpg",
+  "creator": "Tom Ek",
+  "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
+ "prato": {
+  "page": "https://commons.wikimedia.org/wiki/File:Galt%C3%BCr_-_Jamtal_01.jpg",
+  "creator": "Basotxerri",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "nuvole": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_Russia._img_058.jpg",
+  "creator": "Dmitry Makeev",
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
@@ -1907,6 +2783,30 @@
   "license": "CC BY-SA 3.0",
   "source": "wikimedia"
  },
+ "tigre": {
+  "page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_2.jpg",
+  "creator": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "lupo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Scandinavian_grey_wolf_Canis_lupus.jpg",
+  "creator": "Malene Thyssen",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "zebra": {
+  "page": "https://commons.wikimedia.org/wiki/File:Equus_zebra_hartmannae_-_Etosha_2015.jpg",
+  "creator": "Yathin S Krishnappa",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "pinguino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Wikimania_2018,_Cape_Town_(_1050603).jpg",
+  "creator": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "terra": {
   "page": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
   "creator": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans",
@@ -1952,6 +2852,30 @@
  "ghiacciaio": {
   "page": "https://commons.wikimedia.org/wiki/File:Parque_estatal_Chugach,_Alaska,_Estados_Unidos,_2017-08-22,_DD_77.jpg",
   "creator": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "savana": {
+  "page": "https://commons.wikimedia.org/wiki/File:Herd_Bush_Elephants_Lupande_Zambia_Jul23_A7C_06143.jpg",
+  "creator": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but please mention me as the author.  I would",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "foresta-pluviale": {
+  "page": "https://commons.wikimedia.org/wiki/File:Palawan_Island,_Tropical_rainforest,_Philippines.jpg",
+  "creator": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "canale": {
+  "page": "https://commons.wikimedia.org/wiki/File:Ponte_di_Rialto_Venice_1.jpg",
+  "creator": "kallerna",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "costa": {
+  "page": "https://commons.wikimedia.org/wiki/File:Coastline_as_seen_from_Chimney_Rock,_Point_Reyes_National_Seashore.jpg",
+  "creator": "Frank Schulenburg",
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
@@ -2003,6 +2927,30 @@
   "license": "Public domain",
   "source": "wikimedia"
  },
+ "adolescente": {
+  "page": "https://commons.wikimedia.org/wiki/File:Semporna_Sabah_Bajau-teenager-waiting-for-bussiness-01.jpg",
+  "creator": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "foglie-cadono": {
+  "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_St.-Viktor-Kirche_--_2015_--_9906.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "bruco": {
+  "page": "https://commons.wikimedia.org/wiki/File:Phlogophora_meticulosa_(caterpillar)-20260404-RM-151609.jpg",
+  "creator": "Reinhold Möller Ermell",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "donna-incinta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Pregnant_woman_holding_her_belly_01.jpg",
+  "creator": "Juanedc",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
  "si-sveglia": {
   "page": "https://commons.wikimedia.org/wiki/File:Red_Clock.jpg",
   "creator": "Wilfredo Rodríguez (Wilfredor)",
@@ -2048,6 +2996,30 @@
  "esce-di-casa": {
   "page": "https://commons.wikimedia.org/wiki/File:L%C3%BCbeck,_An_der_Mauer_150-152_--_2017_--_0454.jpg",
   "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "beve-caffe": {
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_enjoys_coffee_in_a_cafe_while_sitting_at_a_table_with_food_and_water_bottle_during_morning_hours.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "lava-faccia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_washes_her_face_at_a_bathroom_sink.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "prende-autobus": {
+  "page": "https://commons.wikimedia.org/wiki/File:Boarding_the_bus..jpg",
+  "creator": "Ineslacarne",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "spegne-sveglia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Classic_alarm_clock_20180513.jpg",
+  "creator": "Santeri Viinamäki",
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
@@ -2099,6 +3071,30 @@
   "license": "CC BY 4.0",
   "source": "wikimedia"
  },
+ "cuffie": {
+  "page": "https://commons.wikimedia.org/wiki/File:2023_S%C5%82uchawki_Sennheiser_HD_540.jpg",
+  "creator": "Jacek Halicki",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "caricabatterie": {
+  "page": "https://commons.wikimedia.org/wiki/File:Micro_USB_phone_charger.jpg",
+  "creator": "Reinraum",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "dentifricio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Toothbrush,_Toothpaste,_Dental_Care_(571741).jpg",
+  "creator": "Steve Buissinne, South Africa",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "fazzoletto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Box_of_Scotties_tissues.jpg",
+  "creator": "",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
  "pulisce-pavimento": {
   "page": "https://commons.wikimedia.org/wiki/File:Grace_Shrock-Hurst_mops_floor_Our_Community_Place_in_Harrisonburg_VA_May_2008.jpg",
   "creator": "Artaxerxes",
@@ -2145,6 +3141,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Christmas_table_(Serbian_cuisine).jpg",
   "creator": "Petar Milošević",
   "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "stende-bucato": {
+  "page": "https://commons.wikimedia.org/wiki/File:Folding_Clothesline_in_Perth,_Western_Australia,_2026.jpg",
+  "creator": "Aussie Clotheslines &amp; Letterboxes",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "fa-la-spesa": {
+  "page": "https://commons.wikimedia.org/wiki/File:A_woman_choosing_canned_food_at_Lotus_Supermarket,_GR_Shopping_Mall,_Beijing_(20210730192423).jpg",
+  "creator": "N509FZ",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "lava-finestre": {
+  "page": "https://commons.wikimedia.org/wiki/File:Window_Cleaner_(26920202060).jpg",
+  "creator": "Michael Coghlan from Adelaide, Australia",
+  "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
+ "taglia-erba": {
+  "page": "https://commons.wikimedia.org/wiki/File:Lawn_Mowing_DVIDS119604.jpg",
+  "creator": "Staff Sgt. Brian Jopek",
+  "license": "Public domain",
   "source": "wikimedia"
  },
  "guarda-tv": {
@@ -2195,6 +3215,30 @@
   "license": "CC0",
   "source": "wikimedia"
  },
+ "chiude-porta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Persons_hand_touching_a_door_handle_in_an_indoor_setting_with_low_light.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "guarda-stelle": {
+  "page": "https://commons.wikimedia.org/wiki/File:Observing_space_(Unsplash).jpg",
+  "creator": "Jonatan Pie r3dmax",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "legge-storia": {
+  "page": "https://commons.wikimedia.org/wiki/File:A_single_mother_reading_a_book_to_her_two_children_(P055043-925678).jpg",
+  "creator": "Oscar del Pozo / European Commission Audiovisual Service",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "sbadiglia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Macaca_fuscata_juvenile_yawning.jpg",
+  "creator": "Daisuke Tashiro",
+  "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
  "banca": {
   "page": "https://commons.wikimedia.org/wiki/File:Standard_Chartered_Bank_Building_(Grindlays_Bank).jpg",
   "creator": "Ingo Mehling",
@@ -2241,6 +3285,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Rupert_Street_Car_Park,_Bristol_-_PXL_20260508_143037419.jpg",
   "creator": "Tadeusz Hare",
   "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "lavanderia": {
+  "page": "https://commons.wikimedia.org/wiki/File:20260126_laundry_Pralnia_Samoobs%C5%82ugowa_LAUNDROMAT_Katowice_Opolska.jpg",
+  "creator": "Abraham",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "fioraio": {
+  "page": "https://commons.wikimedia.org/wiki/File:20250502_Kleeblattgasse_11-13_Vienna.jpg",
+  "creator": "Flocci Nivis",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "macelleria": {
+  "page": "https://commons.wikimedia.org/wiki/File:Embutidos_en_una_carniceria_del_Mercado_Municipal_de_Sao_Paulo.jpg",
+  "creator": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "edicola": {
+  "page": "https://commons.wikimedia.org/wiki/File:2005_newsstand_Rome_17814922.jpg",
+  "creator": "Anthony Majanlahti from Rome, Italy",
+  "license": "CC BY 2.0",
   "source": "wikimedia"
  },
  "partita": {
@@ -2291,6 +3359,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "maratona": {
+  "page": "https://commons.wikimedia.org/wiki/File:Berlin-Marathon_2015_Runners_71.jpg",
+  "creator": "Denis Barthel",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "processione": {
+  "page": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_Sorrows_procession_Carroll_Gardens_3.jpg",
+  "creator": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "mercatino": {
+  "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Arkaden_an_der_M%C3%BCnsterstra%C3%9Fe,_Weihnachtsmarkt_--_2013_--_5305.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "regata": {
+  "page": "https://commons.wikimedia.org/wiki/File:Sailing_at_the_Baltasound_regatta_-_geograph.org.uk_-_5038109.jpg",
+  "creator": "Mike Pennington",
+  "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
  "gatto-sul-tavolo": {
   "page": "https://commons.wikimedia.org/wiki/File:Cat_on_table_at_a_cat_cafe.jpg",
   "creator": "Emma Neru",
@@ -2337,6 +3429,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:The_Van_Moerkerken_Family_MET_DP146463.jpg",
   "creator": "Gerard ter Borch",
   "license": "CC0",
+  "source": "wikimedia"
+ },
+ "gatto-sotto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cat_at_reserved_table.jpg",
+  "creator": "David Baron",
+  "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
+ "cane-cuccia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Meldu%C4%8Diai,_%C5%A1uns_b%C5%ABda.JPG",
+  "creator": "Vilensija",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "mela-cestino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Apples_in_basket_2018_G1.jpg",
+  "creator": "George Chernilevsky",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "libro-sedia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_reading_a_book_while_sitting_in_a_cozy_chair_in_a_wooden_cabin.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
   "source": "wikimedia"
  },
  "spedisce-pacco": {
@@ -2387,6 +3503,30 @@
   "license": "CC BY-SA 2.0",
   "source": "wikimedia"
  },
+ "cassaforte": {
+  "page": "https://commons.wikimedia.org/wiki/File:Bank_safe_Lisbon_October_2014-1a.jpg",
+  "creator": "Alvesgaspar",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "cartolina-posta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Vintage_Occidental_Hotel_postcard,_Muskegon,_MI.jpg",
+  "creator": "Brandon Bartoszek",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "timbro": {
+  "page": "https://commons.wikimedia.org/wiki/File:Germany_Seal-of-Nerother-Wandervogel-Heidenheim-02.jpg",
+  "creator": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "fila": {
+  "page": "https://commons.wikimedia.org/wiki/File:Bregenz-Vorarlberg_(ship)-queue-01ASD.jpg",
+  "creator": "Asurnipal",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "colosseo": {
   "page": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg",
   "creator": "Diliff",
@@ -2433,6 +3573,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Point_Cabrillo_Lighthouse,_on_an_early_morning_in_February.jpg",
   "creator": "Frank Schulenburg",
   "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "ponte-vecchio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Ponte_Vecchio_Arno_Florence.jpg",
+  "creator": "Jebulon",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "pantheon": {
+  "page": "https://commons.wikimedia.org/wiki/File:Rome_Pantheon_facade_and_Piazza_della_Rotonda.jpg",
+  "creator": "Nicholas Hartmann",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "arena-verona": {
+  "page": "https://commons.wikimedia.org/wiki/File:Verona_Arena_(Arena_di_Verona).jpg",
+  "creator": "Kevin Poh",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "san-marco": {
+  "page": "https://commons.wikimedia.org/wiki/File:Piazza_San_Marco_from_Giudecca_Canal.jpg",
+  "creator": "kallerna",
+  "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
  "fanno-foto": {
@@ -2483,6 +3647,30 @@
   "license": "Public domain",
   "source": "wikimedia"
  },
+ "mangiano-gelato": {
+  "page": "https://commons.wikimedia.org/wiki/File:Ice_cream_baby.jpg",
+  "creator": "Lars Plougmann",
+  "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
+ "guardano-panorama": {
+  "page": "https://commons.wikimedia.org/wiki/File:Stegastein_viewpoint_-_panoramio.jpg",
+  "creator": "TomasEE",
+  "license": "CC BY 3.0",
+  "source": "wikimedia"
+ },
+ "salgono-torre": {
+  "page": "https://commons.wikimedia.org/wiki/File:U.S._Sailors_climb_the_stairs_of_a_tower_at_Naval_Air_Facility_Atsugi,_Japan,_Sept_120911-N-TO330-0839.jpg",
+  "creator": "MC2 Justin Smelley",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "passeggiata-turisti": {
+  "page": "https://commons.wikimedia.org/wiki/File:Toomem%C3%A4gi_ja_Inglisild_kevadel.jpg",
+  "creator": "Tusklikupreili",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "altalena": {
   "page": "https://commons.wikimedia.org/wiki/File:004_2021_09_23_Einsamkeit.jpg",
   "creator": "Friedrich Haag",
@@ -2531,6 +3719,30 @@
   "license": "CC BY 2.5",
   "source": "wikimedia"
  },
+ "mongolfiera": {
+  "page": "https://commons.wikimedia.org/wiki/File:Hot-air_balloon_in_Tambov_-_02.jpg",
+  "creator": "Alexander Novikov",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "trampolino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Trampoline_jumping_-_3.JPG",
+  "creator": "Alex and Jarek Tuszyński",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "montagne-russe": {
+  "page": "https://commons.wikimedia.org/wiki/File:Seaworld-Orlando-Kraken-1629.jpg",
+  "creator": "Loadmaster (David R. Tribble)\n\n\n\n\n\n\nThis image was made by Loadmaster (David R. Tribble).\nEmail the author:  David R. Tr",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "ruota-panoramica": {
+  "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Schlossplatz,_Fr%C3%BChjahrssend_--_2019_--_4150.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "reception": {
   "page": "https://commons.wikimedia.org/wiki/File:Entrance_lounge_and_reception_desks_of_the_Carlton_Hotel_Downtown_Core_Singapore.jpg",
   "creator": "Basile Morin",
@@ -2576,6 +3788,30 @@
  "chiave-camera": {
   "page": "https://commons.wikimedia.org/wiki/File:Hotel_Room_Magnetic_Stripe_Key_Card_-_Sheraton_(43777103072).jpg",
   "creator": "Tony Webster from Minneapolis, Minnesota, United States",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "minibar": {
+  "page": "https://commons.wikimedia.org/wiki/File:Kooltech_Automatic_Minibar_40liter.jpg",
+  "creator": "Kooltech at English Wikipedia",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "vasca": {
+  "page": "https://commons.wikimedia.org/wiki/File:Spa_bath_and_chairs_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+  "creator": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "terrazza": {
+  "page": "https://commons.wikimedia.org/wiki/File:NCSU_Hunt_Library_rooftop_study_area_2013-01.jpg",
+  "creator": "Rhododendrites",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "campanello-hotel": {
+  "page": "https://commons.wikimedia.org/wiki/File:Achnagairn_Castle_hotel,_Kirkhill_near_Inverness_Scotland_(29918627015).jpg",
+  "creator": "Dave Conner from Inverness, Scotland",
   "license": "CC BY 2.0",
   "source": "wikimedia"
  },
@@ -2627,6 +3863,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "macellaio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Butcher_cutting_meet.jpg",
+  "creator": "A7med3ssam9",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "fotografo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Photographer_with_Camera_and_Tripod_(51832409816).jpg",
+  "creator": "ShenandoahNPS",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "elettricista": {
+  "page": "https://commons.wikimedia.org/wiki/File:Blue_Grass_Chemical_Agent-Destruction_Pilot_Plant_Control_and_Support_Building_(8290892991).jpg",
+  "creator": "PEO ACWA",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "tassista": {
+  "page": "https://commons.wikimedia.org/wiki/File:Public_transport_share_taxi_in_Maracaibo_city,_Zulia,_Venezuela.jpg",
+  "creator": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
  "scienziato": {
   "page": "https://commons.wikimedia.org/wiki/File:Engin_Umut_Akkaya_-_In_the_Lab.JPG",
   "creator": "Yigit Altay",
@@ -2673,6 +3933,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Police-officers-01.jpg",
   "creator": "CEphoto, Uwe Aranas",
   "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "avvocato": {
+  "page": "https://commons.wikimedia.org/wiki/File:Diana_Ellis_-_19_Oct_2011.jpg",
+  "creator": "Extraordinary Chambers in the Courts of Cambodia",
+  "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
+ "soldato": {
+  "page": "https://commons.wikimedia.org/wiki/File:Soldier_onboard_M77_Ulv%C3%B6n_in_Lysekil_1.jpg",
+  "creator": "W.carter",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "astronauta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Chinese_IVA_space_suit_at_NMC_03.jpg",
+  "creator": "Shujianyang",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "chirurgo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Plastic_surgeon_wearing_surgical_headlight.jpg",
+  "creator": "Tyler Frew MD",
+  "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
  "chitarra": {
@@ -2723,6 +4007,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "balla-tango": {
+  "page": "https://commons.wikimedia.org/wiki/File:Luciana_y_Jos%C3%A9.jpg",
+  "creator": "Ariel Ambrosino",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "fa-surf": {
+  "page": "https://commons.wikimedia.org/wiki/File:Henry_Espinoza_Panta_smashing_a_wave_at_Lobitos.jpg",
+  "creator": "Freddy Sinarahua",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "scala-montagna": {
+  "page": "https://commons.wikimedia.org/wiki/File:BBC_televising_rock_climbing_at_Ynys_Gybi_(1547377).jpg",
+  "creator": "Geoff Charles",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "gioca-bowling": {
+  "page": "https://commons.wikimedia.org/wiki/File:20240428_Armed_Forces_Sports_Bowling_Championship_-_bowling_form.jpg",
+  "creator": "U.S. Department of Defense photographer",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
  "violino": {
   "page": "https://commons.wikimedia.org/wiki/File:Alina_Pogostkina-20130225-RM-194336.jpg",
   "creator": "Ermell",
@@ -2768,6 +4076,30 @@
  "sassofono": {
   "page": "https://commons.wikimedia.org/wiki/File:A_Saxophone.jpg",
   "creator": "Sally V",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "arpa": {
+  "page": "https://commons.wikimedia.org/wiki/File:Instrumentos_Medievales,_Xacobeo,_Las_huellas_del_Camino_-_Arpa.jpg",
+  "creator": "Keinmy",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "fisarmonica": {
+  "page": "https://commons.wikimedia.org/wiki/File:Charron_Freres_Accordion.jpg",
+  "creator": "Uberprutser",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "violoncello": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cello_player_at_BlizzCon_2010_04.jpg",
+  "creator": "Morten Skovgaard",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "direttore": {
+  "page": "https://commons.wikimedia.org/wiki/File:Pedro_Lopez_conducting_the_Trinity_Orchestra,_22_March_2017.jpg",
+  "creator": "Katie O'Neill",
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
@@ -2819,6 +4151,30 @@
   "license": "CC BY 3.0",
   "source": "wikimedia"
  },
+ "rotonda": {
+  "page": "https://commons.wikimedia.org/wiki/File:2024_Rondo_na_ul._Ko%C5%9Bciuszki_w_K%C5%82odzku_(2).jpg",
+  "creator": "Jacek Halicki",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "cabina-telefonica": {
+  "page": "https://commons.wikimedia.org/wiki/File:Telephone_booth_in_the_Scottish_Highlands.jpg",
+  "creator": "Karora",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "pista-ciclabile": {
+  "page": "https://commons.wikimedia.org/wiki/File:RedBikeLane.JPG",
+  "creator": "Arne Hückelheim",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "idrante": {
+  "page": "https://commons.wikimedia.org/wiki/File:Fire_hydrant_at_the_University_of_Victoria,_BC_(DSCF5631).jpg",
+  "creator": "Trougnouf (Benoit Brummer)",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
  "fattoria": {
   "page": "https://commons.wikimedia.org/wiki/File:Georgstra%C3%9Fe_8_in_Eckfleth_(Elsfleth,_2023).jpg",
   "creator": "JoachimKohler-HB",
@@ -2865,6 +4221,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_-_Landschaft_Markgr%C3%A4flerland1.jpg",
   "creator": "Taxiarchos228",
   "license": "CC BY 3.0",
+  "source": "wikimedia"
+ },
+ "capra": {
+  "page": "https://commons.wikimedia.org/wiki/File:Capra_aegagrus_hircus_in_isla_Margarita.jpg",
+  "creator": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "asino": {
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D1%80%D1%8B%D0%B1%D1%83%D0%BB%D0%B0%D0%BA,_%D0%BE%D1%81%D1%91%D0%BB.jpg",
+  "creator": "Nikolai Bulykin",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "anatra": {
+  "page": "https://commons.wikimedia.org/wiki/File:Male_mallard_duck_2.jpg",
+  "creator": "Acarpentier",
+  "license": "CC BY 3.0",
+  "source": "wikimedia"
+ },
+ "gallo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Rooster_portrait,_France.jpg",
+  "creator": "Clément Bardot",
+  "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
  "martello": {
@@ -2915,6 +4295,30 @@
   "license": "CC BY 2.0",
   "source": "wikimedia"
  },
+ "sega": {
+  "page": "https://commons.wikimedia.org/wiki/File:Taking_for_Granted.jpg",
+  "creator": "Cody Walker",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "pinza": {
+  "page": "https://commons.wikimedia.org/wiki/File:2023_Kombinerki_(2).jpg",
+  "creator": "Jacek Halicki",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "chiodi": {
+  "page": "https://commons.wikimedia.org/wiki/File:Rostige_N%C3%A4gel_--_2021_--_4236_(bw).jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "chiave-inglese": {
+  "page": "https://commons.wikimedia.org/wiki/File:Chrome_Vanadium_Adjustable_Wrench.jpg",
+  "creator": "User: MrX",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
  "traslocano": {
   "page": "https://commons.wikimedia.org/wiki/File:Moving-boxes.jpg",
   "creator": "MoveON moving",
@@ -2961,6 +4365,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Girl_walking_dog_001.jpg",
   "creator": "Sardaka",
   "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "postino-posta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Mail_carrier_Valentyna_in_Mysailivka.jpg",
+  "creator": "Leonid LogvynenkoIf you have any questions please contact with me. Other photos see here.Якщо у Вас є якісь запитання бу",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "giocano-pallone": {
+  "page": "https://commons.wikimedia.org/wiki/File:FK_Slavia_Orlov%C3%A1_v_MSK_Fr%C3%BDdek-M%C3%ADstek_(girls_U-15)_(19_August_2020)_05.jpg",
+  "creator": "Tadeáš Bednarz",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "gatto-tetto": {
+  "page": "https://commons.wikimedia.org/wiki/File:20191205_Kot_na_targu_przypraw_w_Starym_Delhi_0707_6758.jpg",
+  "creator": "Jakub Hałun",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "vicino-erba": {
+  "page": "https://commons.wikimedia.org/wiki/File:Man_prepares_to_mow_the_lawn_in_a_backyard.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
   "source": "wikimedia"
  },
  "collana": {
@@ -3011,6 +4439,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "braccialetto": {
+  "page": "https://commons.wikimedia.org/wiki/File:BijouEgyptien_MHNT.ETH.2012.24.31.jpg",
+  "creator": "Roger Culos",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "occhiali-sole": {
+  "page": "https://commons.wikimedia.org/wiki/File:2008-07-27_Sunglasses.jpg",
+  "creator": "Ildar Sagdejev (Specious)",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "spilla": {
+  "page": "https://commons.wikimedia.org/wiki/File:Londesborough_Brooch_(BM).JPG",
+  "creator": "Jononmac46",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "berretto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Beanie_hat_by_Polo_Ralph_Lauren.jpg",
+  "creator": "Menswear Market",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
  "barba": {
   "page": "https://commons.wikimedia.org/wiki/File:Man_shaving.jpg",
   "creator": "Sethronious",
@@ -3057,6 +4509,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_mother_painting_her_daughters_nails_with_a_red_nailpolish.jpg",
   "creator": "Shixart1985",
   "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "lava-capelli": {
+  "page": "https://commons.wikimedia.org/wiki/File:Lush_shampoo_bar.jpg",
+  "creator": "RuanaLush",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "asciuga-capelli": {
+  "page": "https://commons.wikimedia.org/wiki/File:Heat_Products_and_Styling_Hair.jpg",
+  "creator": "geehairimages",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "rasoio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Wacker_Rasiermesser_auf_Streichriemen.jpg",
+  "creator": "Frank Schulenburg",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "shampoo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Dove_shampoo_bottle_in_black_background.jpg",
+  "creator": "Ranjima np",
+  "license": "CC0",
   "source": "wikimedia"
  },
  "passeggiata": {
@@ -3107,6 +4583,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "nuota-piscina": {
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_Sailors_from_the_Royal_New_Zealand_navy_and_U.S._Navy_dive_into_the_pool..jpg",
+  "creator": "Official Navy Page from United States of America",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "mangia-frutta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Businesswoman_prepares_food_with_fresh_ingredients_in_a_modern_kitchen.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "flessioni": {
+  "page": "https://commons.wikimedia.org/wiki/File:Personal_training_push-ups_on_dumbbells.jpg",
+  "creator": "PTPioneer",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "idromassaggio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Whirlpool_jacuzzi.jpg",
+  "creator": "Nikkolo",
+  "license": "CC BY-SA 1.0",
+  "source": "wikimedia"
+ },
  "capelli-ricci": {
   "page": "https://commons.wikimedia.org/wiki/File:Girl_of_Venezuela.jpg",
   "creator": "Wilfredo Rodríguez (Wilfredor)",
@@ -3153,6 +4653,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:FrecklesAfterSummertime.jpg",
   "creator": "Drymartini38",
   "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "tatuaggio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Volk_tattoo_nbk.jpg",
+  "creator": "Alex cornev",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "capelli-rossi": {
+  "page": "https://commons.wikimedia.org/wiki/File:Red-haired_Siblings.jpg",
+  "creator": "Dpulitzer",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "baffi": {
+  "page": "https://commons.wikimedia.org/wiki/File:Head-and-shoulders_portrait_of_a_man_with_handlebar_mustache,_facing_front_LCCN2005692503.jpg",
+  "creator": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "trecce": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cornrows_Into_Braided_Bun.JPG",
+  "creator": "Stilfehler",
+  "license": "CC BY-SA 3.0",
   "source": "wikimedia"
  },
  "fabbrica": {
@@ -3203,6 +4727,30 @@
   "license": "CC BY-SA 3.0",
   "source": "wikimedia"
  },
+ "carrello-elevatore": {
+  "page": "https://commons.wikimedia.org/wiki/File:Yale_forklift_-_2013.JPG",
+  "creator": "High Contrast",
+  "license": "CC BY 3.0 de",
+  "source": "wikimedia"
+ },
+ "operaio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Construction_Photography_of_Workers_on_Site_by_Construction_Photographer_Daniel_Mekis.jpg",
+  "creator": "Boudoirphotographyguide",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "ruspa": {
+  "page": "https://commons.wikimedia.org/wiki/File:Caterpillar_330_excavator_on_a_pile_of_dirt.jpg",
+  "creator": "Matthew T Rader",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "bancale": {
+  "page": "https://commons.wikimedia.org/wiki/File:Wooden-pallets_stacked_8.jpg",
+  "creator": "W.carter",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
  "contratto": {
   "page": "https://commons.wikimedia.org/wiki/File:Legal_Contract_%26_Signature_-_Warm_Tones.jpg",
   "creator": "Blogtrepreneur",
@@ -3249,6 +4797,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Older_woman_enjoying_a_video_call_at_home_while_smiling_and_expressing_gratitude.jpg",
   "creator": "Shixart1985",
   "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "stretta-di-mano": {
+  "page": "https://commons.wikimedia.org/wiki/File:Business_man_and_woman_handshake_in_work_office.jpg",
+  "creator": "perzon seo",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "portatile": {
+  "page": "https://commons.wikimedia.org/wiki/File:Laptop_der_Marke_exone_go_20240203_HOF06886_RAW-Export_000276.png",
+  "creator": "PantheraLeo1359531",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "agenda": {
+  "page": "https://commons.wikimedia.org/wiki/File:Axenda.JPG",
+  "creator": "PepedoCouto",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "sala-riunioni": {
+  "page": "https://commons.wikimedia.org/wiki/File:Conference_room_table_(Unsplash).jpg",
+  "creator": "Breather breather",
+  "license": "CC0",
   "source": "wikimedia"
  },
  "raccolto": {
@@ -3299,6 +4871,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "mais": {
+  "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Maisfeld_am_Sythener_Hellweg_--_2021_--_0616.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "mietitrebbia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Claas_Lexion_480-20080806-RM-133435.jpg",
+  "creator": "Ermell",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "girasole": {
+  "page": "https://commons.wikimedia.org/wiki/File:Sonnenblume_Helianthus_1.JPG",
+  "creator": "böhringer friedrich",
+  "license": "CC BY-SA 2.5",
+  "source": "wikimedia"
+ },
+ "serra": {
+  "page": "https://commons.wikimedia.org/wiki/File:Small_greenhouse_with_grapevines_escaping.jpg",
+  "creator": "W.carter",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
  "porto": {
   "page": "https://commons.wikimedia.org/wiki/File:Tour_boats_in_Mesa_Gialos_harbour_-_Fira_-_Santorini_-_Greece_-_03.jpg",
   "creator": "Norbert Nagel",
@@ -3345,6 +4941,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_EineWeltLaden_--_2020_--_2463-7.jpg",
   "creator": "Dietmar Rabich",
   "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "cassiere": {
+  "page": "https://commons.wikimedia.org/wiki/File:Extra_Coop_supermarket,_Bergen_Storsenter,_Norway_2017-11-01_cashier_checkout_a.jpg",
+  "creator": "Wolfmann",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "mercato-pesce": {
+  "page": "https://commons.wikimedia.org/wiki/File:Fish_market_Roing_Arunachal_DSCN3607.JPG",
+  "creator": "A. J. T. Johnsingh, WWF-India and NCF",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "registratore": {
+  "page": "https://commons.wikimedia.org/wiki/File:Antique_cash_register_in_a_cafe,_Darjeeling.jpg",
+  "creator": "Subhrajyoti07",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "treno-merci": {
+  "page": "https://commons.wikimedia.org/wiki/File:Pacific_National_freight_train_Virginia,_SA.jpg",
+  "creator": "Tomoyn",
+  "license": "CC BY 4.0",
   "source": "wikimedia"
  },
  "quadro": {
@@ -3395,6 +5015,30 @@
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
+ "cavalletto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Young_boy_painting_on_canvas_outdoors_on_an_easel_02.jpg",
+  "creator": "A S M Jobaer",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "statua": {
+  "page": "https://commons.wikimedia.org/wiki/File:Marble_Statue_of_Pius_VI.jpg",
+  "creator": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "galleria": {
+  "page": "https://commons.wikimedia.org/wiki/File:Gallery_of_Polish_Painting_and_European_Decorative_Arts,_National_Museum_in_Kielce,_czerwiec_2025,_SOULinPIX_092.jpg",
+  "creator": "Krzysztof Popławski",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "ritratto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Oval_portrait_miniature_of_Gustave_Duchesne_oil_painting_by_Valentine_Manchon_Duchesne_in_1886.jpg",
+  "creator": "Valentine Manchon Duchesne",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
  "microscopio": {
   "page": "https://commons.wikimedia.org/wiki/File:Barbara_McClintock_(1902-1992)_shown_in_her_laboratory_in_1947.jpg",
   "creator": "Smithsonian Institution/Science Service; Restored by Adam Cuerden",
@@ -3440,6 +5084,30 @@
  "pianeta": {
   "page": "https://commons.wikimedia.org/wiki/File:Saturn_from_Cassini_Orbiter_(2004-10-06).jpg",
   "creator": "NASA/JPL/Space Science Institute",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "laboratorio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Doctor_looking_in_the_microscope.jpg",
+  "creator": "Nenad Stojkovic",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "lente": {
+  "page": "https://commons.wikimedia.org/wiki/File:Magnifying_glass_with_focus_on_paper.png",
+  "creator": "Niabot",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "fossile": {
+  "page": "https://commons.wikimedia.org/wiki/File:Perisphinctes_ammonite.jpg",
+  "creator": "Masur",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "razzo": {
+  "page": "https://commons.wikimedia.org/wiki/File:STS-125_Atlantis_Liftoff_02.jpg",
+  "creator": "Scott Andrews, Canon",
   "license": "Public domain",
   "source": "wikimedia"
  },
@@ -3491,6 +5159,30 @@
   "license": "No restrictions",
   "source": "wikimedia"
  },
+ "lezione": {
+  "page": "https://commons.wikimedia.org/wiki/File:David_Silver%27s_lecture_to_students_at_Adam_Mickiewicz_University_1.jpg",
+  "creator": "David Silver",
+  "license": "CC BY-SA 2.0",
+  "source": "wikimedia"
+ },
+ "mensa": {
+  "page": "https://commons.wikimedia.org/wiki/File:Magdalen_College_Dining_Hall,_Oxford,_UK_-_Diliff.jpg",
+  "creator": "Diliff",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "diploma": {
+  "page": "https://commons.wikimedia.org/wiki/File:Nursing_Pinning_Ceremony_Fall_32015_(24609417745).jpg",
+  "creator": "Nazareth College from Rochester, NY, USA",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
+ "bacheca": {
+  "page": "https://commons.wikimedia.org/wiki/File:Notice_board,_Heald_Green.jpg",
+  "creator": "Benjamin Shaw",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "balletto": {
   "page": "https://commons.wikimedia.org/wiki/File:Don_Quijote_de_la_Mancha_en_el_Teatro_Teresa_Carre%C3%B1o,_Caracas,_Venezuela_3.jpg",
   "creator": "Theatrical Artwork by Laura Fiorucci. Picture by  Wilfredo Rodríguez (Wilfredor)",
@@ -3539,6 +5231,30 @@
   "license": "Public domain",
   "source": "wikimedia"
  },
+ "palcoscenico": {
+  "page": "https://commons.wikimedia.org/wiki/File:Slottsteatern_Gripsholm_2016_01.jpg",
+  "creator": "ArildV",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "pubblico": {
+  "page": "https://commons.wikimedia.org/wiki/File:Lyric_Theatre_audience_for_2023_Wicked_-_01.jpg",
+  "creator": "Chris.sherlock2",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "mago": {
+  "page": "https://commons.wikimedia.org/wiki/File:Mick-peck-new-zealand-magician-wiki-1500.jpg",
+  "creator": "Phantomwiki",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "ballerina": {
+  "page": "https://commons.wikimedia.org/wiki/File:Xian_China_Cultural-Performance-05.jpg",
+  "creator": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
  "ambulanza": {
   "page": "https://commons.wikimedia.org/wiki/File:Force_Traveller_Kuoni_ambulance,_2008.JPG",
   "creator": "Bahnfrend",
@@ -3584,6 +5300,30 @@
  "uscita": {
   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_ehem._Sondermunitionslager_Visbeck,_Site_Security_Control_Center_--_2024_--_5515.jpg",
   "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "fumo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Dampflokomotive_897513.jpg",
+  "creator": "Michael Gäbler",
+  "license": "CC BY 3.0",
+  "source": "wikimedia"
+ },
+ "sirena": {
+  "page": "https://commons.wikimedia.org/wiki/File:3_Chargers_Smaller_Version.jpg",
+  "creator": "GPDII at English Wikipedia",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "torcia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Leuchtende_Taschenlampe.jpg",
+  "creator": "kaʁstn Disk/Cat",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "fischietto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Referee_Barnstar.png",
+  "creator": "Jerium",
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
@@ -3635,6 +5375,30 @@
   "license": "CC BY 4.0",
   "source": "wikimedia"
  },
+ "defibrillatore": {
+  "page": "https://commons.wikimedia.org/wiki/File:Indoor_AED_at_library_Leuven.jpg",
+  "creator": "Landolso",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "mascherina": {
+  "page": "https://commons.wikimedia.org/wiki/File:Man_with_a_protective_mask,_Czechia_April_2020_01.jpg",
+  "creator": "Tadeáš Bednarz",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "pomata": {
+  "page": "https://commons.wikimedia.org/wiki/File:Diprosalic_ointment_tube.jpeg",
+  "creator": "Cnbrb",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "stetoscopio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Doctors_stethoscope_1.jpg",
+  "creator": "Stethoscopes",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
  "temporale": {
   "page": "https://commons.wikimedia.org/wiki/File:Lightning_Pritzerbe_01_(MK).jpg",
   "creator": "Mathias Krumbholz",
@@ -3681,6 +5445,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Leuste,_B%C3%A4ume_im_Nebel_--_2020_--_5042_(bw).jpg",
   "creator": "Dietmar Rabich",
   "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "grandine": {
+  "page": "https://commons.wikimedia.org/wiki/File:Gr%C3%AAle.jpg",
+  "creator": "Kevain25460",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "tornado": {
+  "page": "https://commons.wikimedia.org/wiki/File:Funnel_cloud_close_to_Wiener_Neustadt,_Lower_Austria,_Austria.JPG",
+  "creator": "Sascha Vogt",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "valanga": {
+  "page": "https://commons.wikimedia.org/wiki/File:Avalanche_on_Everest.jpg",
+  "creator": "Chagai at English Wikipedia",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "onda": {
+  "page": "https://commons.wikimedia.org/wiki/File:Big_wave_breaking_in_Santa_Cruz.jpg",
+  "creator": "Brocken Inaglory",
+  "license": "CC BY-SA 3.0",
   "source": "wikimedia"
  },
  "chiama-aiuto": {
@@ -3731,6 +5519,30 @@
   "license": "CC BY-SA 3.0",
   "source": "wikimedia"
  },
+ "chiama-ambulanza": {
+  "page": "https://commons.wikimedia.org/wiki/File:Emergency_Ambulance_(Sa%C4%9Fl%C4%B1k_Bakanl%C4%B1%C4%9F%C4%B1)_(T%C3%BCrkiye).jpg",
+  "creator": "Zalasem1",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "cane-cerca": {
+  "page": "https://commons.wikimedia.org/wiki/File:DSC09851_Search_and_Rescue_Dog,_Austrian_Red_Cross_Perchtoldsdorf,_2024-10.jpg",
+  "creator": "Aciarium",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "pompiere-scala": {
+  "page": "https://commons.wikimedia.org/wiki/File:Firefighter_Drills_(7699360).jpg",
+  "creator": "U.S. Space Force photo by Senior Airman Danielle McBride",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "medico-cuore": {
+  "page": "https://commons.wikimedia.org/wiki/File:Child_receives_checkup_from_doctor_in_a_clinic.jpg",
+  "creator": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "wikimedia"
+ },
  "madre-figlio": {
   "page": "https://commons.wikimedia.org/wiki/File:Young_mother_smiling_while_holding_her_baby_in_Laos.jpg",
   "creator": "Basile Morin",
@@ -3779,6 +5591,30 @@
   "license": "Public domain",
   "source": "wikimedia"
  },
+ "padre-figlio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Father_and_Son_(Imagicity_282).jpg",
+  "creator": "Graham Crumb",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "madre-figlia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Henri-Pierre_Danloux_-_Portrait_of_a_Mother_and_Daughter_-_2008.286_-_Cleveland_Museum_of_Art.tif",
+  "creator": "Henri-Pierre Danloux",
+  "license": "CC0",
+  "source": "wikimedia"
+ },
+ "nonno-nipote": {
+  "page": "https://commons.wikimedia.org/wiki/File:Bratan_Bali_Indonesia_Grandfather-and-grandson-after-Puja-01.jpg",
+  "creator": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "tre-generazioni": {
+  "page": "https://commons.wikimedia.org/wiki/File:Family_photo_of_three_generations_of_the_Anishchyk_family_(1940).jpg",
+  "creator": "Vilnius Belarusian Museum named after Ivan Lutskevich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "volontari": {
   "page": "https://commons.wikimedia.org/wiki/File:Volunteers_cleaning_up_the_grounds_of_the_park._(9878f75d-1dd8-b71b-0b02-711f0d856e60).JPG",
   "creator": "NPS Photo",
@@ -3824,6 +5660,30 @@
  "voto": {
   "page": "https://commons.wikimedia.org/wiki/File:Ballot_dropped_into_ballot_box_2024_Swedish_EU_election_at_St%C3%A5ngen%C3%A4sskolan,_Brastad.jpg",
   "creator": "W.carter",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "banda-musicale": {
+  "page": "https://commons.wikimedia.org/wiki/File:Band_of_the_Welsh_Guards,_Buckingham_Palace,_London_-_Diliff.jpg",
+  "creator": "Diliff",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "fontanella": {
+  "page": "https://commons.wikimedia.org/wiki/File:Drinking_fountain_on_St._Peter%27s_square_in_Rome,_near_the_obelisk.jpg",
+  "creator": "Dieterdreist",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "festa-quartiere": {
+  "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_B%C3%BCrgerfest_2013_--_2013_--_3139.jpg",
+  "creator": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "pulizia-spiaggia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Beach-cleanup-reusable-bags-no-plastic-bags-by-ocean-blue-project.jpg",
+  "creator": "Ocean Blue Project, Inc.",
   "license": "CC BY-SA 4.0",
   "source": "wikimedia"
  },
@@ -3875,6 +5735,30 @@
   "license": "CC BY 4.0",
   "source": "wikimedia"
  },
+ "cena-natale": {
+  "page": "https://commons.wikimedia.org/wiki/File:Seven_brothers%27_Christmas_in_Kittil%C3%A4%27s_Raattama_village_in_1992_(JOKAJUK3D_L-1).tif",
+  "creator": "Jukka Kuusisto",
+  "license": "CC BY 4.0",
+  "source": "wikimedia"
+ },
+ "gita-famiglia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Bamberger_cousins_final_get-together_at_Sonnenhaus_Lichtenfels_summer_1937.jpg",
+  "creator": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "source": "wikimedia"
+ },
+ "foto-famiglia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Rama_Sethu_Family_Photo.JPG",
+  "creator": "Ramasethu2001",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "film-insieme": {
+  "page": "https://commons.wikimedia.org/wiki/File:Iranian_family_in_the_1970s.png",
+  "creator": "Farzad Khorasani",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
  "da-mangiare-gatto": {
   "page": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B,_%D0%BA%D0%BE%D1%88%D0%BA%D0%B8_%D0%B2%D0%BE_%D0%B4%D0%B2%D0%BE%D1%80%D0%B5_%D0%9F%D0%B0%D0%BD%D1%84%D0%B8%D0%BB%D0%BE%D0%B2%D0%B0_114.jpg",
   "creator": "Nikolai Bulykin",
@@ -3921,6 +5805,30 @@
   "page": "https://commons.wikimedia.org/wiki/File:Spur-thighed_tortoise_(Testudo_graeca_ibera)_Babadag.jpg",
   "creator": "Charles J. Sharp",
   "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "gabbia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Peking_birds_Pet_shop-20131231-RM-110137.jpg",
+  "creator": "Ermell",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "guinzaglio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Girl_walking_dog_002.jpg",
+  "creator": "Sardaka",
+  "license": "CC BY-SA 4.0",
+  "source": "wikimedia"
+ },
+ "ciotola": {
+  "page": "https://commons.wikimedia.org/wiki/File:Large_Dog_food_bowl.jpg",
+  "creator": "Ohiopetwatch",
+  "license": "CC BY-SA 3.0",
+  "source": "wikimedia"
+ },
+ "gattino": {
+  "page": "https://commons.wikimedia.org/wiki/File:1-month-old_kittens_32.jpg",
+  "creator": "0x010C",
+  "license": "CC BY-SA 2.0",
   "source": "wikimedia"
  }
 }

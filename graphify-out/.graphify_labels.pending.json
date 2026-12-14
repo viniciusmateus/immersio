@@ -1,7 +1,8 @@
 {
-  "4": "Speak.tsx",
+  "4": "score.ts",
   "8": "course.ts",
   "12": "Lições de 12 frases sem repetição, fala sem modelo e áudio companion — design",
   "13": "Review Focus",
-  "14": "CLAUDE.md"
+  "14": "CLAUDE.md",
+  "15": "Companion.tsx"
 }

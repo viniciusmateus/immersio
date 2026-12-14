@@ -1,1 +1,12 @@
-{"0": "Exercícios e Conteúdo", "1": "Navegação e Estudo", "2": "Player de Lição e Ajustes", "3": "Scripts de Mídia (Python)", "4": "Plano de Lição e Testes", "5": "App, Perfis e Topbar", "6": "Dependências npm", "7": "Specs de Design e Deploy", "8": "Fala e Pronúncia", "9": "Config TypeScript", "10": "Barra de Progresso", "11": "Tipos do Vite"}
+{
+  "0": "Exercícios e Conteúdo",
+  "1": "Navegação e Estudo",
+  "2": "Player de Lição e Ajustes",
+  "3": "Scripts de Mídia (Python)",
+  "5": "App, Perfis e Topbar",
+  "6": "Dependências npm",
+  "7": "Specs de Design e Deploy",
+  "9": "Config TypeScript",
+  "10": "Barra de Progresso",
+  "11": "Tipos do Vite"
+}
