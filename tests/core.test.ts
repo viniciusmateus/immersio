@@ -154,3 +154,12 @@ test('reading mode: pictures are chosen in silence', () => {
   const plan = buildPlan('t', concepts, 'read', true) as { kind: string; silent?: boolean }[];
   assert.ok(plan.filter((s) => s.kind === 'pick-image').every((s) => s.silent));
 });
+
+test('speaking result: a hint counts as help, a first-try pass with no hint is clean', async () => {
+  const { speakResult } = await import('../src/lib/score.ts');
+  assert.deepEqual(speakResult(true, 1, false), { correct: 1, wrong: 0, skipped: false });
+  assert.deepEqual(speakResult(true, 1, true), { correct: 1, wrong: 1, skipped: false });
+  assert.deepEqual(speakResult(true, 3, false), { correct: 1, wrong: 2, skipped: false });
+  assert.deepEqual(speakResult(false, 3, false), { correct: 0, wrong: 3, skipped: false });
+  assert.deepEqual(speakResult(false, 0, true), { correct: 0, wrong: 1, skipped: false });
+});

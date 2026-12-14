@@ -162,6 +162,7 @@ kbd {
 /* ---------- speak ---------- */
 .speak { display: grid; justify-items: center; gap: 14px; text-align: center; }
 .speak__phrase { font: 500 clamp(26px, 3.4vw, 38px)/1.2 Fraunces, serif; }
+.speak__phrase.is-hidden { color: var(--ink-3); }
 .w-ok { color: var(--ok); }
 .w-bad { color: var(--bad); text-decoration: underline wavy; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
 .speak__listen { display: flex; gap: 4px; }

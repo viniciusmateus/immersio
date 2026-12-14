@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { say, sfx, stop as stopAudio } from '../lib/audio';
 import { COURSE } from '../lib/course';
-import { grade, LEVELS, type Grade } from '../lib/score';
+import { grade, LEVELS, speakResult, type Grade } from '../lib/score';
 import { getSettings, useSettings } from '../lib/settings';
 import { listen, micExclusive, setMicExclusive, speechSupported, type Listening } from '../lib/speech';
 import type { SpeakScreen } from '../types';
@@ -14,6 +14,8 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /**
  * Listen to the native speaker, say it, get word-by-word feedback. Passing advances on its own.
  * When the native audio ends a chime + pulsing mic signal "your turn"; with auto-mic on, listening starts by itself.
+ * Free (`screen.free`): only the picture, no model first; the learner recalls and says it. The phrase and the native
+ * voice come after the answer (or on "Dica", which counts as help).
  */
 export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScreen>) {
   const settings = useSettings();
@@ -25,6 +27,11 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
   const [message, setMessage] = useState('');
   const [mine, setMine] = useState<string | null>(null);
   const tries = useRef(0);
+  /** Free screens: the phrase is shown and the model plays only once answered or hinted. */
+  const [shown, setShown] = useState(!screen.free);
+  const shownRef = useRef(shown);
+  shownRef.current = shown;
+  const hinted = useRef(false);
   const session = useRef<Listening | null>(null);
   const finished = useRef(false);
   /** Bumped to cancel any pending automatic step (prompt → cue → listen). */
@@ -38,9 +45,11 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
   /** Play the native speaker, then signal the learner's turn (and listen, if auto). */
   const prompt = useCallback(async () => {
     const my = ++seq.current;
-    setPhase('prompt');
-    await say(screen.target);
-    if (seq.current !== my) return;
+    if (shownRef.current) {
+      setPhase('prompt');
+      await say(screen.target);
+      if (seq.current !== my) return;
+    }
     sfx.cue();
     setPhase('cue');
     if (!autoOn()) return;
@@ -64,7 +73,7 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
     (passed: boolean) => {
       if (finished.current) return;
       finished.current = true;
-      onDone({ correct: passed ? 1 : 0, wrong: passed ? Math.max(0, tries.current - 1) : tries.current, skipped: false });
+      onDone(speakResult(passed, tries.current, hinted.current));
     },
     [onDone],
   );
@@ -107,11 +116,25 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
     const g = grade(text(screen.target), alternatives, lv);
     setResult(g);
     setPhase('graded');
+    const reveal = !shownRef.current; // free screen: now the native voice, as reward and correction
+    if (reveal) setShown(true);
     if (g.pass) {
       sfx.right();
-      setTimeout(() => finish(true), 1800);
+      const my = seq.current;
+      if (reveal) {
+        await wait(500);
+        if (seq.current === my) await say(screen.target);
+      }
+      setTimeout(() => seq.current === my && finish(true), reveal ? 700 : 1800);
     } else {
       sfx.wrong();
+      if (reveal) {
+        const my = seq.current;
+        await wait(500);
+        if (seq.current !== my) return;
+        await say(screen.target);
+        if (seq.current !== my) return;
+      }
       if (tries.current < lv.tries && autoOn()) {
         // Show the red words for a moment, then hear the native again and try once more.
         const my = seq.current;
@@ -139,20 +162,32 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
   const left = level.tries - tries.current;
   const cue = phase === 'cue';
   const pct = result ? Math.round(result.score * 100) : 0;
+  const hint = () => {
+    hinted.current = true;
+    setShown(true);
+    shownRef.current = true;
+    prompt(); // the model now, then the learner's turn
+  };
 
   return (
     <div className="stage stage--split">
       <PhotoCard id={screen.target} big caption={null} />
       <div className="speak">
-        <p className="stage__prompt">Fale a frase</p>
-        <div className="speak__phrase">
-          {result
+        <p className="stage__prompt">{shown ? 'Fale a frase' : 'Diga o que você vê'}</p>
+        <div className={`speak__phrase ${shown ? '' : 'is-hidden'}`}>
+          {!shown ? '?' : result
             ? result.words.map((w, i) => <span key={i} className={w.ok ? 'w-ok' : 'w-bad'}>{w.word} </span>)
             : text(screen.target)}
         </div>
         <div className="speak__listen">
-          <SpeakerButton id={screen.target} label="Ouvir o nativo" />
-          <SpeakerButton id={screen.target} slow />
+          {shown ? (
+            <>
+              <SpeakerButton id={screen.target} label="Ouvir o nativo" />
+              <SpeakerButton id={screen.target} slow />
+            </>
+          ) : (
+            <button className="btn btn--ghost" onClick={hint} disabled={phase === 'listening'}>Dica</button>
+          )}
           {mine && (
             <button className="icon-btn" title="Ouvir minha voz" aria-label="Ouvir minha voz" onClick={() => new Audio(mine).play()}>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><circle cx="12" cy="8" r="4" /><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" /></svg>

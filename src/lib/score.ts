@@ -123,3 +123,9 @@ export function attemptsText(list: { pct: number; ms: number }[]): string {
   }
   return t;
 }
+
+/** How a speaking screen counts: retries are mistakes, and asking for the hint means it wasn't said from memory. */
+export function speakResult(passed: boolean, tries: number, hinted: boolean) {
+  const wrong = passed ? Math.max(0, tries - 1) : tries;
+  return { correct: passed ? 1 : 0, wrong: hinted ? Math.max(1, wrong) : wrong, skipped: false };
+}
