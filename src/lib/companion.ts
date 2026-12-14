@@ -14,6 +14,12 @@ export function markAt(marks: Mark[], t: number): number {
   return found;
 }
 
+/** Where a play starts: the beginning of a random phrase, so each session begins somewhere new. */
+export function randomStart(marks: Mark[], rnd: () => number = Math.random): number {
+  if (!marks.length) return 0;
+  return marks[Math.min(marks.length - 1, Math.floor(rnd() * marks.length))].start;
+}
+
 export const marksUrl = (base: string, lang: string, unitId: string) => `${base}audio/${lang}/unit-${unitId}.json`;
 
 /**

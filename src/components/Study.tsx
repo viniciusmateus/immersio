@@ -32,6 +32,9 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
   const doneMain = LESSONS.filter((l) => stepInfo(l.id, 'main').done).length;
   const pct = Math.min(100, Math.round((done / studyGoal) * 100));
   let n = 0;
+  // "Ouvir": the unit you're on now (where the next new step is), with the others one tap away.
+  const nextNew = queue.find((q) => q.kind === 'new');
+  const here = COURSE.units.find((u) => u.lessons.some((l) => l.id === nextNew?.lessonId)) ?? COURSE.units[0];
 
   return (
     <>
@@ -44,6 +47,28 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
             <div className="goal__row"><b>Meta de hoje</b><span>{done}/{studyGoal} passos</span></div>
             <div className="bar"><div style={{ width: `${pct}%` }} /></div>
             <small>{done >= studyGoal ? 'Meta concluída! Bom trabalho.' : 'Ajuste o tamanho da meta em Configurações (engrenagem).'}</small>
+          </div>
+        </section>
+
+        <section className="lsn">
+          <div className="lsn__head is-open listen-head"><span>Ouvir<small>Frases de todas as lições da unidade, misturadas · toca até com a tela bloqueada</small></span></div>
+          <ul className="mcards">
+            <li>
+              <a className="mcard listen-card" href={`#/companion/${here.id}`}>
+                <span className="mcard__icon mcard__icon--photo"><img src={imageUrl(coverId(here.lessons[0]))} alt="" /></span>
+                <span className="mcard__text">
+                  <em>Unidade atual</em>
+                  <b>{here.title}</b>
+                  <small>Áudio em laço: cada frase duas vezes, com tempo para repetir</small>
+                </span>
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden><path d="M8 5.5v13l11-6.5z" /></svg>
+              </a>
+            </li>
+          </ul>
+          <div className="listen-chips" aria-label="Ouvir outra unidade">
+            {COURSE.units.filter((u) => u.id !== here.id).map((u) => (
+              <a key={u.id} className="chip" href={`#/companion/${u.id}`}>{u.title}</a>
+            ))}
           </div>
         </section>
 

@@ -1,14 +1,15 @@
 """Audio companion: one looping track per unit, built from the phrase audio already generated.
 
   python scripts/companion.py [lang]
-  -> public/audio/<lang>/unit-<id>.mp3   every phrase of the unit: phrase, 2.5 s pause, phrase, 3 s pause
+  -> public/audio/<lang>/unit-<id>.mp3   every phrase of the unit, lessons mixed in a random order
+                                        (seeded by the unit id): phrase, 2.5 s pause, phrase, 3 s pause
      public/audio/<lang>/unit-<id>.json  [{"id", "start"}] start time (s) of each phrase, to show its picture
 
 One file per unit so it keeps playing with the screen off (timers stop in the background; an <audio loop> doesn't).
 No encoder needed: the phrase files are constant-bitrate MP3, so their frames are joined as they are and
 the pauses are silent frames of the same format. Standard library only.
 """
-import json, sys
+import json, random, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,27 +65,43 @@ def silence(h, seconds):
     return h.to_bytes(4, "big") + bytes(size - 4), n
 
 
+def mixed(unit):
+    """The unit's phrases in a random order (same order on every build), never two from the same lesson in a row
+    when another lesson still has phrases left."""
+    rng = random.Random(unit["id"])
+    pools = [list(l["concepts"]) for l in unit["lessons"]]
+    for p in pools:
+        rng.shuffle(p)
+    out, last = [], None
+    while any(pools):
+        # pick among the other lessons, weighted by what they have left (so no lesson is left over at the end)
+        choices = [i for i, p in enumerate(pools) if p and i != last] or [i for i, p in enumerate(pools) if p]
+        i = rng.choices(choices, weights=[len(pools[j]) for j in choices])[0]
+        out.append(pools[i].pop())
+        last = i
+    return out
+
+
 def main(lang):
     course = json.loads((ROOT / "content" / f"{lang}.json").read_text("utf-8"))
     out = ROOT / "public" / "audio" / lang
     for unit in course["units"]:
         track, marks, n_frames, fmt = bytearray(), [], 0, None
-        for lesson in unit["lessons"]:
-            for c in lesson["concepts"]:
-                fs = list(frames((out / f"{c['id']}.mp3").read_bytes()))
-                head = fs[0][0] & 0xFFFEFC00  # sync, version, layer, bitrate, sample rate (padding/mode bits vary)
-                if fmt is None:
-                    fmt = head
-                    rate, per = spec(fs[0][0])
-                elif head != fmt:
-                    raise SystemExit(f"{c['id']}: different MP3 format, can't join without re-encoding")
-                marks.append({"id": c["id"], "start": round(n_frames * per / rate, 3)})
-                for pause in (FIRST_PAUSE, SECOND_PAUSE):
-                    for _, f in fs:
-                        track += f
-                    quiet, n = silence(fs[0][0], pause)
-                    track += quiet * n
-                    n_frames += len(fs) + n
+        for c in mixed(unit):
+            fs = list(frames((out / f"{c['id']}.mp3").read_bytes()))
+            head = fs[0][0] & 0xFFFEFC00  # sync, version, layer, bitrate, sample rate (padding/mode bits vary)
+            if fmt is None:
+                fmt = head
+                rate, per = spec(fs[0][0])
+            elif head != fmt:
+                raise SystemExit(f"{c['id']}: different MP3 format, can't join without re-encoding")
+            marks.append({"id": c["id"], "start": round(n_frames * per / rate, 3)})
+            for pause in (FIRST_PAUSE, SECOND_PAUSE):
+                for _, f in fs:
+                    track += f
+                quiet, n = silence(fs[0][0], pause)
+                track += quiet * n
+                n_frames += len(fs) + n
         (out / f"unit-{unit['id']}.mp3").write_bytes(bytes(track))
         (out / f"unit-{unit['id']}.json").write_text(json.dumps(marks, ensure_ascii=False), "utf-8")
         print(f"unit-{unit['id']}: {len(marks)} phrases, {n_frames * per / rate / 60:.1f} min")

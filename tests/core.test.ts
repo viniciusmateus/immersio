@@ -193,3 +193,12 @@ test('companion: the track URL changes whenever the unit track changes (no stale
   assert.equal(trackUrl('/x/', 'it', 'u1', a), trackUrl('/x/', 'it', 'u1', [...a]));
   assert.notEqual(trackUrl('/x/', 'it', 'u1', a), trackUrl('/x/', 'it', 'u1', b));
 });
+
+test('companion: each play starts at a random phrase (the start of that phrase, never mid-word)', async () => {
+  const { randomStart } = await import('../src/lib/companion.ts');
+  const marks = [{ id: 'a', start: 0 }, { id: 'b', start: 7.5 }, { id: 'c', start: 15.1 }];
+  assert.equal(randomStart(marks, () => 0), 0);
+  assert.equal(randomStart(marks, () => 0.5), 7.5);
+  assert.equal(randomStart(marks, () => 0.99), 15.1);
+  assert.equal(randomStart([], () => 0.5), 0);
+});

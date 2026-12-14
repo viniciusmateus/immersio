@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { stop as stopLessonAudio } from '../lib/audio';
 import { COURSE, concept, imageUrl } from '../lib/course';
-import { markAt, marksUrl, MEDIA_CACHE, offlineUrls, type Mark } from '../lib/companion';
+import { markAt, marksUrl, MEDIA_CACHE, offlineUrls, randomStart, type Mark } from '../lib/companion';
 
 const BASE = import.meta.env.BASE_URL;
 const LANG = COURSE.language;
 
 /**
- * Audio companion of a unit: all its phrases, each said twice with room to repeat, looping forever.
+ * Audio companion of a unit: all its phrases, mixed across its lessons, each said twice with room to repeat, looping forever.
  * One <audio loop> file, so it keeps going with the screen off; lock-screen controls via Media Session.
  */
 export default function Companion({ unitId, onExit }: { unitId: string; onExit: () => void }) {
@@ -59,9 +59,16 @@ export default function Companion({ unitId, onExit }: { unitId: string; onExit: 
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
   }, [playing]);
 
+  const started = useRef(false);
   const toggle = () => {
     const a = audio.current!;
     if (!marks) return;
+    // The phrases are already mixed across the unit's lessons; each session also begins at a random one.
+    if (!started.current) {
+      started.current = true;
+      a.currentTime = randomStart(marks);
+      setIndex(Math.max(0, markAt(marks, a.currentTime)));
+    }
     if (a.paused) a.play().catch(() => setPlaying(false));
     else a.pause();
   };
@@ -113,7 +120,7 @@ export default function Companion({ unitId, onExit }: { unitId: string; onExit: 
         )}
       </button>
       <p className="companion__hint">
-        Toca sem parar, cada frase duas vezes, com tempo para repetir em voz alta. Pode bloquear a tela e fazer outras coisas.
+        Toca sem parar as frases de todas as lições da unidade, misturadas, cada uma duas vezes, com tempo para repetir em voz alta. Pode bloquear a tela e fazer outras coisas.
       </p>
       <div className="companion__offline">
         {offline === 'yes' ? (

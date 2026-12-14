@@ -484,3 +484,12 @@ kbd {
 .companion__hint { margin: 0; max-width: 40ch; color: var(--ink-2); font-size: 15px; }
 .companion__offline { display: grid; gap: 6px; justify-items: center; min-height: 44px; color: var(--ink-2); }
 .companion__ok { color: var(--ok); font-weight: 600; }
+
+/* Estudar · Ouvir: the unit audio companion */
+.listen-head { cursor: default; }
+.listen-card { text-decoration: none; color: var(--ink); }
+.listen-card > svg { flex: none; color: var(--brand); }
+.listen-chips { display: flex; gap: 8px; overflow-x: auto; padding: 0 clamp(16px, 4vw, 40px) 16px; scrollbar-width: none; }
+.listen-chips::-webkit-scrollbar { display: none; }
+.listen-chips .chip { flex: none; padding: 8px 14px; border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 600 14px Figtree, sans-serif; text-decoration: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .14); white-space: nowrap; }
+.listen-chips .chip:hover { color: var(--brand); }

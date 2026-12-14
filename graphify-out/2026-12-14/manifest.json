@@ -48,9 +48,9 @@
     "semantic_hash": "04858de1195e96093a5241b9d769b4d0"
   },
   "src/components/LessonPlayer.tsx": {
-    "mtime": 1797241662.3648908,
-    "seen": 1797241664.502741,
-    "ast_hash": "26ccd560502e22e406e722c128665435",
+    "mtime": 1797241790.4281511,
+    "seen": 1797241792.045003,
+    "ast_hash": "cff99f5ee91507fb1d0c634f58e22011",
     "semantic_hash": ""
   },
   "src/components/Profiles.tsx": {
@@ -60,10 +60,10 @@
     "semantic_hash": "aabe5f17bae583f23309d57bc5cd79bb"
   },
   "src/components/SettingsPanel.tsx": {
-    "mtime": 1797030216.9515326,
-    "seen": 1797203651.1134608,
-    "ast_hash": "0c1a5d1c627c4b51c9441013578ee44c",
-    "semantic_hash": "0c1a5d1c627c4b51c9441013578ee44c"
+    "mtime": 1797241790.4281511,
+    "seen": 1797241792.045003,
+    "ast_hash": "11bd998b52754875448ab9d8e6a69764",
+    "semantic_hash": ""
   },
   "src/components/Study.tsx": {
     "mtime": 1797086652.069106,
@@ -168,10 +168,10 @@
     "semantic_hash": ""
   },
   "src/lib/settings.ts": {
-    "mtime": 1797098588.1703515,
-    "seen": 1797203651.1134608,
-    "ast_hash": "3b398aceb0afa8d27b8bacfdafb7bf9a",
-    "semantic_hash": "3b398aceb0afa8d27b8bacfdafb7bf9a"
+    "mtime": 1797241790.4281511,
+    "seen": 1797241792.045003,
+    "ast_hash": "eb1aa6597df881b22f484cf4763bb588",
+    "semantic_hash": ""
   },
   "src/lib/speech.ts": {
     "mtime": 1796982456.4469585,

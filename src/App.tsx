@@ -39,7 +39,7 @@ export default function App() {
   const leave = () => (switchProfile(null), setProfile(null));
   if (location.hash === '#/study') return <Study profile={profile} onSwitchProfile={leave} open={(id, mode) => (location.hash = `#/lesson/${id}/${mode}`)} />;
   const companion = location.hash.match(/^#\/companion\/([^/]+)$/);
-  if (companion) return <Companion key={companion[1]} unitId={companion[1]} onExit={() => (location.hash = '#/units')} />;
+  if (companion) return <Companion key={companion[1]} unitId={companion[1]} onExit={() => (history.length > 1 ? history.back() : (location.hash = '#/units'))} />;
   if (location.hash === '#/units') return <Units profile={profile} onSwitchProfile={leave} />;
 
   return route ? (
