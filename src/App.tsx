@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import Home from './components/Home';
 import LessonPlayer from './components/LessonPlayer';
 import Units from './components/Units';
+import Companion from './components/Companion';
 import Study from './components/Study';
 import Profiles from './components/Profiles';
 import { currentProfile, switchProfile, type Profile } from './lib/profiles';
 import { reloadSettings } from './lib/settings';
 import type { LessonMode } from './types';
 
-/** Hash routes: #/  and  #/lesson/<lessonId>/<mode> */
+/** Hash routes: #/  ·  #/lesson/<lessonId>/<mode>  ·  #/companion/<unitId> */
 function parse(): { lessonId: string; mode: LessonMode } | null {
   const m = location.hash.match(/^#\/lesson\/([^/]+)\/(main|listen|read|write|speak)$/);
   return m ? { lessonId: m[1], mode: m[2] as LessonMode } : null;
@@ -37,6 +38,8 @@ export default function App() {
 
   const leave = () => (switchProfile(null), setProfile(null));
   if (location.hash === '#/study') return <Study profile={profile} onSwitchProfile={leave} open={(id, mode) => (location.hash = `#/lesson/${id}/${mode}`)} />;
+  const companion = location.hash.match(/^#\/companion\/([^/]+)$/);
+  if (companion) return <Companion key={companion[1]} unitId={companion[1]} onExit={() => (location.hash = '#/units')} />;
   if (location.hash === '#/units') return <Units profile={profile} onSwitchProfile={leave} />;
 
   return route ? (

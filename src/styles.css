@@ -469,3 +469,18 @@ kbd {
 .prompt-bar__btn { display: contents; }
 .prompt-bar__btn.is-hidden > * { visibility: hidden; }
 .prompt-bar__btn > * { transition: opacity .25s var(--ease); }
+
+/* Audio companion */
+.ucard__listen { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font: 600 14px Figtree, sans-serif; color: var(--brand); text-decoration: none; }
+.companion { max-width: 560px; margin: 0 auto; padding: 16px 18px 40px; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.companion__top { justify-self: stretch; display: flex; align-items: center; justify-content: space-between; color: var(--ink-2); font-size: 14px; }
+.companion__title { margin: 0; font: 600 clamp(22px, 5vw, 30px)/1.2 Fraunces, serif; }
+.companion__card { margin: 0; width: 100%; background: var(--paper); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+.companion__card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.companion__card figcaption { padding: 14px 16px 18px; font: 500 clamp(22px, 5vw, 30px)/1.25 Fraunces, serif; }
+.companion__play { width: 78px; height: 78px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--brand); color: #fff; cursor: pointer; box-shadow: var(--shadow); transition: transform .15s var(--ease); }
+.companion__play:active { transform: scale(.94); }
+.companion__play.is-on { background: var(--unit, var(--brand)); }
+.companion__hint { margin: 0; max-width: 40ch; color: var(--ink-2); font-size: 15px; }
+.companion__offline { display: grid; gap: 6px; justify-items: center; min-height: 44px; color: var(--ink-2); }
+.companion__ok { color: var(--ok); font-weight: 600; }

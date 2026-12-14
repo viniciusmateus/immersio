@@ -26,6 +26,10 @@ export default function Units({ profile, onSwitchProfile }: { profile: Profile; 
                 <div className="bar"><div style={{ width: `${pct}%` }} /></div>
                 <span><b>{pct}%</b> · {unitDone(u)}/{u.lessons.length} lições</span>
               </div>
+              <a className="ucard__listen" href={`#/companion/${u.id}`}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3" /><rect x="3" y="14" width="4" height="6" rx="1.5" /><rect x="17" y="14" width="4" height="6" rx="1.5" /></svg>
+                Ouvir a unidade
+              </a>
             </li>
           );
         })}

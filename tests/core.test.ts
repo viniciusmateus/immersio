@@ -163,3 +163,24 @@ test('speaking result: a hint counts as help, a first-try pass with no hint is c
   assert.deepEqual(speakResult(false, 3, false), { correct: 0, wrong: 3, skipped: false });
   assert.deepEqual(speakResult(false, 0, true), { correct: 0, wrong: 1, skipped: false });
 });
+
+test('companion: the phrase playing at a given time', async () => {
+  const { markAt } = await import('../src/lib/companion.ts');
+  const marks = [{ id: 'a', start: 0 }, { id: 'b', start: 9.2 }, { id: 'c', start: 18.5 }];
+  assert.equal(markAt(marks, 0), 0);
+  assert.equal(markAt(marks, 9.19), 0);
+  assert.equal(markAt(marks, 9.2), 1);
+  assert.equal(markAt(marks, 100), 2);
+  assert.equal(markAt([], 3), -1);
+});
+
+test('companion: what to download to listen offline (track, timings, every picture)', async () => {
+  const { offlineUrls } = await import('../src/lib/companion.ts');
+  const unit = { id: 'u1', title: 'U', color: '#000', lessons: [{ id: 'l', title: 'L', concepts: [{ id: 'a', text: 'a', pt: 'a' }, { id: 'b', text: 'b', pt: 'b' }] }] };
+  assert.deepEqual(offlineUrls(unit as never, '/immersio/', 'it'), [
+    '/immersio/audio/it/unit-u1.mp3',
+    '/immersio/audio/it/unit-u1.json',
+    '/immersio/img/it/a.jpg',
+    '/immersio/img/it/b.jpg',
+  ]);
+});
