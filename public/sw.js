@@ -18,7 +18,20 @@ self.addEventListener('install', (e) => {
   );
 });
 
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+/** Build files (hashed names under /assets/) that the current page no longer loads: drop them, so the cache doesn't grow every deploy. */
+async function prune() {
+  const c = await caches.open(APP);
+  const page = await c.match(SCOPE.href);
+  if (!page) return;
+  const html = await page.text();
+  const live = new Set([...html.matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g)].map((m) => new URL(m[1], SCOPE).href));
+  for (const req of await c.keys()) {
+    const u = new URL(req.url);
+    if (u.origin === SCOPE.origin && u.pathname.startsWith(SCOPE.pathname + 'assets/') && !live.has(req.url)) await c.delete(req);
+  }
+}
+
+self.addEventListener('activate', (e) => e.waitUntil(Promise.all([self.clients.claim(), prune().catch(() => {})])));
 
 /** <audio> asks for byte ranges; a cached file answers them itself (Safari won't play a plain 200 here). */
 async function ranged(req, res) {
@@ -27,6 +40,9 @@ async function ranged(req, res) {
   const buf = await res.arrayBuffer();
   const [, a, b] = /bytes=(\d*)-(\d*)/.exec(range) || [];
   const start = a ? Number(a) : Math.max(0, buf.byteLength - Number(b));
+  if (start >= buf.byteLength) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${buf.byteLength}` } });
+  }
   const end = a && b ? Math.min(Number(b), buf.byteLength - 1) : buf.byteLength - 1;
   return new Response(buf.slice(start, end + 1), {
     status: 206,
@@ -48,8 +64,11 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(APP).then((c) => c.put(SCOPE.href, copy));
+          // Only a real page becomes the offline app (never a 404 or a server error).
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(APP).then((c) => c.put(SCOPE.href, copy)).catch(() => {});
+          }
           return res;
         })
         .catch(() => caches.match(SCOPE.href)),
@@ -90,8 +109,10 @@ self.addEventListener('fetch', (e) => {
       }
       if (track) return fetch(req);
       // Not cached: fetch the WHOLE file (an <audio> asks for a range, and a piece can't be kept), keep it, answer the range.
-      const res = await fetch(req.url, req.headers.get('range') ? {} : undefined);
-      if (res.ok && res.status === 200 && (fonts || media || url.pathname.includes('/assets/'))) keep(media ? MEDIA : APP, req.url, res.clone());
+      // Fonts keep the page's own request mode: a stylesheet <link> without crossorigin gets an opaque answer, which is still worth keeping.
+      const res = fonts ? await fetch(req) : await fetch(req.url, req.headers.get('range') ? {} : undefined);
+      const usable = (res.ok && res.status === 200) || (fonts && res.type === 'opaque');
+      if (usable && (fonts || media || url.pathname.includes('/assets/'))) keep(media ? MEDIA : APP, req.url, res.clone());
       return ranged(req, res);
     })(),
   );

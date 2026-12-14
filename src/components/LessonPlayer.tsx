@@ -8,12 +8,12 @@ import { lessonPlan, MODES } from '../lib/plan';
 import { addAttempt, clearRun, loadRun, runKey, saveRun } from '../lib/progress';
 import { useSettings } from '../lib/settings';
 import { micState, requestMic, setMicState, speechSupported } from '../lib/speech';
-import type { LessonMode, ScreenResult } from '../types';
+import type { LessonMode, Screen, ScreenResult } from '../types';
 import SettingsPanel, { GearIcon } from './SettingsPanel';
 
 /** Saved run to resume; a finished run starts over (opening "Refazer"/"Revisar" must not land on a full run). */
-function resume(key: string, length: number) {
-  const run = loadRun(key, length);
+function resume(key: string, plan: Screen[]) {
+  const run = loadRun(key, plan);
   return run && !run.results.every(Boolean) ? run : null;
 }
 
@@ -31,7 +31,7 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
   const plan = useMemo(() => lessonPlan(lesson.id, lesson.concepts, mode, speech, planContext(lesson.id)), [lesson, mode, speech]);
   const key = runKey(lesson.id, mode) + (speech ? '' : ':nomic');
 
-  const [results, setResults] = useState<(ScreenResult | null)[]>(() => resume(key, plan.length)?.results ?? Array(plan.length).fill(null));
+  const [results, setResults] = useState<(ScreenResult | null)[]>(() => resume(key, plan)?.results ?? Array(plan.length).fill(null));
   const [index, setIndex] = useState(() => Math.max(0, results.findIndex((r) => !r)));
   const [paused, setPaused] = useState(false);
   const [showText, setShowText] = useState(true);
@@ -39,14 +39,14 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
   const [nonce, setNonce] = useState(0); // remounts a screen when revisited
   // The learner confirms before moving on: a finished screen waits here for "Continuar".
   const [pending, setPending] = useState<ScreenResult | null>(null);
-  const ms = useRef(resume(key, plan.length)?.ms ?? 0);
+  const ms = useRef(resume(key, plan)?.ms ?? 0);
   const lastTick = useRef(Date.now());
 
   useEffect(() => {
-    const r = resume(key, plan.length)?.results ?? Array(plan.length).fill(null);
+    const r = resume(key, plan)?.results ?? Array(plan.length).fill(null);
     setResults(r);
     setIndex(Math.max(0, r.findIndex((x) => !x)));
-  }, [key, plan.length]);
+  }, [key, plan]);
   useEffect(() => preload(lesson.concepts.map((c) => c.id)), [lesson]);
   // Photos: the whole lesson starts loading at once; each screen opens only when its own pictures are decoded.
   useEffect(() => void lesson.concepts.forEach((c) => loadImage(c.id)), [lesson]);
@@ -76,7 +76,7 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
       const now = Date.now();
       ms.current += Math.min(now - lastTick.current, 60000); // idle gaps don't count
       lastTick.current = now;
-      saveRun(key, next, ms.current);
+      saveRun(key, next, ms.current, plan);
       setPending(null);
       setResults(next);
       // Next unanswered screen after this one, else wrap around to any one left (after jumping ahead via the dots).

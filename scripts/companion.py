@@ -53,9 +53,11 @@ def spec(h):
 
 
 def silence(h, seconds):
-    """Silent frames shaped like `h` (no padding): an all-zero side info decodes as silence."""
+    """Silent frames shaped like `h` (no padding, no CRC): an all-zero side info decodes as silence.
+    The CRC is dropped (protection bit set) so the zeros after the header are side info, not a wrong checksum;
+    phrase frames with a CRC keep theirs."""
     rate, per = spec(h)
-    h &= ~(1 << 9)
+    h = (h & ~(1 << 9)) | (1 << 16)
     ver = (h >> 19) & 3
     size = (144 if ver == 3 else 72) * BITRATES[1 if ver == 3 else 2][(h >> 12) & 15] * 1000 // rate
     n = round(seconds * rate / per)

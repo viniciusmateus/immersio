@@ -1,11 +1,15 @@
-import type { LessonMode, ScreenResult } from '../types';
+import type { LessonMode, Screen, ScreenResult } from '../types';
 import { profileKey } from './profiles';
+import { fits, planSig } from './runsig';
+
+export { fits, planSig };
 
 
 export interface Run {
   results: (ScreenResult | null)[];
   updated: number;
   ms?: number; // active time spent so far
+  plan?: string; // planSig() of the plan it was played on
 }
 type Store = Record<string, Run>; // key: `${lessonId}:${mode}`
 
@@ -19,14 +23,14 @@ const read = (): Store => {
 
 export const runKey = (lessonId: string, mode: LessonMode) => `${lessonId}:${mode}`;
 
-export function loadRun(key: string, length: number): Run | null {
+export function loadRun(key: string, plan: Screen[]): Run | null {
   const r = read()[key];
-  return r && r.results.length === length ? r : null; // plan changed -> start over
+  return r && fits(r, plan) ? r : null; // plan changed -> start over
 }
 
-export function saveRun(key: string, results: (ScreenResult | null)[], ms = 0) {
+export function saveRun(key: string, results: (ScreenResult | null)[], ms = 0, plan?: Screen[]) {
   const s = read();
-  s[key] = { results, updated: Date.now(), ms };
+  s[key] = { results, updated: Date.now(), ms, plan: plan && planSig(plan) };
   localStorage.setItem(profileKey('progress'), JSON.stringify(s));
 }
 

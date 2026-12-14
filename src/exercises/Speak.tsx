@@ -48,10 +48,10 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
 
   const autoOn = () => getSettings().autoMic && speechSupported;
 
-  /** Play the native speaker, then signal the learner's turn (and listen, if auto). */
-  const prompt = useCallback(async () => {
+  /** Play the native speaker (unless it just played), then signal the learner's turn (and listen, if auto). */
+  const prompt = useCallback(async (justHeard = false) => {
     const my = ++seq.current;
-    if (shownRef.current) {
+    if (shownRef.current && !justHeard) {
       setPhase('prompt');
       await say(screen.target);
       if (seq.current !== my) return;
@@ -65,7 +65,9 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
 
   useEffect(() => {
     if (paused) return;
-    const t = setTimeout(prompt, 350);
+    // Skipped if something already started the turn (e.g. "Dica" tapped right away): the voice plays once.
+    const at = seq.current;
+    const t = setTimeout(() => seq.current === at && prompt(), 350);
     return () => {
       clearTimeout(t);
       seq.current++;
@@ -144,9 +146,10 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
       }
       if (tries.current < lv.tries && autoOn()) {
         // Show the red words for a moment, then hear the native again and try once more.
+        // A free screen just played the native voice as the correction: straight to "your turn", not a second time.
         const my = seq.current;
         await wait(2200);
-        if (seq.current === my) prompt();
+        if (seq.current === my) prompt(reveal);
       }
     }
   }, [screen, finish, prompt]);
@@ -170,6 +173,10 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
   const cue = phase === 'cue';
   const pct = result ? Math.round(result.score * 100) : 0;
   const hint = () => {
+    // Auto-mic may already be listening: stop it, the hint comes first.
+    const s = session.current;
+    session.current = null;
+    s?.cancel();
     hinted.current = true;
     setShown(true);
     shownRef.current = true;
@@ -193,7 +200,7 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
               <SpeakerButton id={screen.target} slow />
             </>
           ) : (
-            <button className="btn btn--ghost" onClick={hint} disabled={phase === 'listening'}>Dica</button>
+            <button className="btn btn--ghost" onClick={hint}>Dica</button>
           )}
           {mine && (
             <button className="icon-btn" title="Ouvir minha voz" aria-label="Ouvir minha voz" onClick={() => new Audio(mine).play()}>

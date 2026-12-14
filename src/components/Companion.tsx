@@ -51,8 +51,13 @@ export default function Companion({ unitId, onExit }: { unitId: string; onExit: 
     return () => {
       navigator.mediaSession.setActionHandler('play', null);
       navigator.mediaSession.setActionHandler('pause', null);
+      navigator.mediaSession.playbackState = 'none';
     };
   }, []);
+  // The lock screen shows the right button (play or pause) even when the browser can't tell on its own.
+  useEffect(() => {
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+  }, [playing]);
 
   const toggle = () => {
     const a = audio.current!;
