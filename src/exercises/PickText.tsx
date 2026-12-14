@@ -1,13 +1,19 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { say, sfx } from '../lib/audio';
 import type { PickTextScreen } from '../types';
-import { PhotoCard, text, useNumberKeys, type ExerciseProps } from './shared';
+import { PhotoCard, SpeakerButton, text, useNumberKeys, type ExerciseProps } from './shared';
 
-/** One picture, four phrases: choose the one that describes it. */
+/** One picture, four phrases: choose the one that describes it. `listen`: no picture, hear the phrase and choose it written. */
 export default function PickText({ screen, paused, onDone }: ExerciseProps<PickTextScreen>) {
   const [wrongIds, setWrongIds] = useState<string[]>([]);
   const [solved, setSolved] = useState(false);
   const wrong = useRef(0);
+
+  useEffect(() => {
+    if (paused || !screen.listen) return;
+    const t = setTimeout(() => say(screen.target), 350);
+    return () => clearTimeout(t);
+  }, [screen, paused]);
 
   const pick = useCallback(
     (i: number) => {
@@ -31,9 +37,16 @@ export default function PickText({ screen, paused, onDone }: ExerciseProps<PickT
 
   return (
     <div className="stage stage--split">
-      <PhotoCard id={screen.target} big caption={null} mark={solved ? 'right' : null} />
+      {screen.listen && !solved ? (
+        <div className="listen-only">
+          <SpeakerButton id={screen.target} label="Ouvir de novo" />
+          <SpeakerButton id={screen.target} slow />
+        </div>
+      ) : (
+        <PhotoCard id={screen.target} big caption={null} mark={solved ? 'right' : null} />
+      )}
       <div className="choices">
-        <p className="stage__prompt">Qual frase descreve a imagem?</p>
+        <p className="stage__prompt">{screen.listen ? 'Qual frase você ouviu?' : 'Qual frase descreve a imagem?'}</p>
         {screen.options.map((id, i) => {
           const state = solved && id === screen.target ? 'right' : wrongIds.includes(id) ? 'wrong' : solved ? 'dim' : '';
           return (

@@ -122,3 +122,29 @@ test('main lesson: no phrase is asked again within the next 2 questions, whateve
   });
   assert.deepEqual(bad.slice(0, 10), []);
 });
+
+test('practice modes never repeat the same exercise for a phrase', () => {
+  const kind = (s: Screen) =>
+    s.kind === 'pick-image' ? (s.silent ? 'read-image' : 'hear-image') : s.kind === 'pick-text' ? (s.listen ? 'hear-text' : 'read-text') : s.kind === 'speak' ? (s.free ? 'free' : 'repeat') : s.kind;
+  const bad: string[] = [];
+  for (const { l, mode, plan } of plans) {
+    if (mode === 'main' || mode === 'write') continue;
+    const seen = new Set<string>();
+    for (const s of plan) {
+      if (!('target' in s)) continue;
+      const k = `${s.target}/${kind(s)}`;
+      if (seen.has(k)) bad.push(`${l.id} ${mode} ${k}`);
+      seen.add(k);
+    }
+  }
+  assert.deepEqual(bad.slice(0, 10), []);
+});
+
+test('listening: a round of hear -> picture, then a round of hear -> phrase', () => {
+  for (const { l, mode, plan } of plans) {
+    if (mode !== 'listen') continue;
+    const n = l.concepts.length;
+    assert.ok(plan.slice(0, n).every((s) => s.kind === 'pick-image' && s.hideText), l.id);
+    assert.ok(plan.slice(n).every((s) => s.kind === 'pick-text' && s.listen), l.id);
+  }
+});

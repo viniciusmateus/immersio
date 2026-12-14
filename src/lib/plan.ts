@@ -88,8 +88,9 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
   const order = (items: string[]) => spaced(items, asked, near);
 
   if (mode === 'listen') {
-    // Two rounds: every phrase once, then every phrase once more, in another order.
-    for (let round = 0; round < 2; round++) for (const t of order(shuffle(ids, rand))) ask({ kind: 'pick-image', target: t, options: options(t, [], ids), hideText: true });
+    // Every phrase heard twice, each time a different exercise: hear -> picture, then hear -> written phrase.
+    for (const t of order(shuffle(ids, rand))) ask({ kind: 'pick-image', target: t, options: options(t, [], ids), hideText: true });
+    for (const t of order(shuffle(ids, rand))) ask({ kind: 'pick-text', target: t, options: options(t, [], ids), listen: true });
     return out;
   }
   if (mode === 'read') {
@@ -99,8 +100,9 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
   }
   if (mode === 'write') return writePlan(shuffle(ids, rand).slice(0, 8), rand); // 8 phrases x 4 stages = 32 screens
   if (mode === 'speak') {
+    // First repeat after the native speaker, then say some of them again from the picture alone.
     for (const t of ids) ask({ kind: 'speak', target: t });
-    for (const t of order(shuffle(ids, rand)).slice(0, 6)) ask({ kind: 'speak', target: t });
+    for (const t of order(shuffle(ids, rand)).slice(0, 6)) ask({ kind: 'speak', target: t, free: true });
     return out;
   }
 

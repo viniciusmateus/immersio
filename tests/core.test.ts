@@ -56,7 +56,7 @@ test('main plan introduces before testing and options always contain the target'
 
 test('plans are deterministic per lesson+mode', () => {
   assert.deepEqual(buildPlan('L', concepts, 'listen', true), buildPlan('L', concepts, 'listen', true));
-  assert.ok(buildPlan('L', concepts, 'listen', true).every((s) => s.kind === 'pick-image' && s.hideText));
+  assert.ok(buildPlan('L', concepts, 'listen', true).every((s) => (s.kind === 'pick-image' && s.hideText) || (s.kind === 'pick-text' && s.listen)));
 });
 
 test('main plan quizzes every concept of each block of 4 right after presenting it', () => {
