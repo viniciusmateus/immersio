@@ -104,30 +104,70 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
     return out;
   }
 
-  // Blocks of up to 4 new concepts: present them 2 by 2, repeat them, then quiz EVERY one of the block.
+  /*
+   * Main lesson: every phrase climbs a ladder, one question per step, never the same kind twice:
+   * 1 recognise (hear -> picture), 2 read (picture -> phrase, or phrase -> picture in silence),
+   * 3 produce (say it from the picture with no model; without a mic: write it from the picture).
+   * Blocks of 4 new phrases: present 2 + 2, recognise each; then 2 earlier phrases climb one step.
+   * At the end, every phrase climbs whatever steps it still has.
+   */
   const blocks = chunk(ids, 4);
   if (blocks.length > 1 && blocks[blocks.length - 1].length === 1) blocks[blocks.length - 2].push(...blocks.pop()!);
   const seen: string[] = [];
-  /** How often each concept was asked, and when last: the review goes to the least practised. */
-  const times = (id: string) => asked.filter((x) => x === id).length;
-  const lastAsked = (id: string) => asked.lastIndexOf(id);
-  const leastPractised = (pool: string[]) => [...pool].sort((a, b) => times(a) - times(b) || lastAsked(a) - lastAsked(b));
+  const level = new Map<string, number>();
+  let reading = 0;
+  const climb = (t: string) => {
+    const n = (level.get(t) ?? 0) + 1;
+    level.set(t, n);
+    if (n === 1) return ask({ kind: 'pick-image', target: t, options: options(t, seen.slice(-4), seen) });
+    if (n === 2)
+      return reading++ % 2
+        ? ask({ kind: 'pick-image', target: t, options: options(t, [], seen), silent: true })
+        : ask({ kind: 'pick-text', target: t, options: options(t, [], seen) });
+    return ask(speech ? { kind: 'speak', target: t, free: true } : { kind: 'write', target: t, stage: 'see' });
+  };
+  /** Earlier phrases climb while new ones come in: the oldest go first, so the lesson ends with fewer steps left. */
+  const toClimb = (pool: string[]) => pool.filter((t) => (level.get(t) ?? 0) < 3).sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
   for (const block of blocks) {
-    for (const pair of chunk(block, 2)) {
-      out.push({ kind: 'intro', items: pair });
-      if (speech) for (const t of pair) out.push({ kind: 'speak', target: t });
-    }
+    for (const pair of chunk(block, 2)) out.push({ kind: 'intro', items: pair });
     const earlier = [...seen];
     seen.push(...block);
-    for (const t of order(shuffle(block, rand))) ask({ kind: 'pick-image', target: t, options: options(t, block, seen) });
-    // Bring back the 2 earlier concepts that went longest without a question, so earlier blocks aren't forgotten.
-    for (const t of order(leastPractised(earlier).slice(0, 2))) ask({ kind: 'pick-image', target: t, options: options(t, [], seen) });
+    for (const t of order(shuffle(block, rand))) climb(t);
+    for (const t of order(toClimb(earlier).slice(0, 4))) climb(t);
   }
-  // Review, least practised first: listening without text, reading, writing, speaking.
-  for (const t of order(leastPractised(ids).slice(0, 4))) ask({ kind: 'pick-image', target: t, options: options(t, [], ids), hideText: true });
-  for (const t of order(leastPractised(ids).slice(0, 4))) ask({ kind: 'pick-text', target: t, options: options(t, [], ids) });
-  for (const t of order(leastPractised(ids).slice(0, 2))) ask({ kind: 'write', target: t, stage: 'fill' });
-  if (speech) for (const t of order(leastPractised(ids).slice(0, 3))) ask({ kind: 'speak', target: t });
+  // The steps left, one at a time: never a phrase just asked, never two questions about the same thing in a row,
+  // a different kind of exercise from the last one when possible, the phrase with the most steps left first.
+  // A greedy pass can corner itself at the end (one phrase left with two steps): try a few tie-breaks, keep the best.
+  const tail = (jitter: () => number) => {
+    const lv = new Map(level);
+    const seq = [...asked];
+    let lastPick = [...out].reverse().find((x) => x.kind === 'pick-image' || x.kind === 'pick-text')?.target ?? '';
+    let lastKind = '';
+    let faults = 0;
+    const order: string[] = [];
+    const kindOf = (t: string) => ((lv.get(t) ?? 0) + 1 === 3 ? 'produce' : 'other');
+    const cost = (t: string) => {
+      const pick = kindOf(t) !== 'produce';
+      return (seq.slice(-2).includes(t) ? 1000 : 0) + (near(seq[seq.length - 1] ?? '', t) || (pick && !!lastPick && shareNoun(byId.get(lastPick)!, byId.get(t)!)) ? 100 : 0);
+    };
+    for (let left = ids.filter((t) => (lv.get(t) ?? 0) < 3); left.length; left = ids.filter((t) => (lv.get(t) ?? 0) < 3)) {
+      const score = (t: string) => cost(t) + (kindOf(t) === lastKind ? 10 : 0) - 30 * (3 - (lv.get(t) ?? 0)) + jitter();
+      const t = left.map((x) => [x, score(x)] as const).sort((p, q) => p[1] - q[1])[0][0];
+      faults += cost(t);
+      lastKind = kindOf(t);
+      if (lastKind !== 'produce') lastPick = t;
+      lv.set(t, (lv.get(t) ?? 0) + 1);
+      seq.push(t);
+      order.push(t);
+    }
+    return { order, faults };
+  };
+  let best = tail(() => 0);
+  for (let k = 0; k < 40 && best.faults; k++) {
+    const next = tail(() => rand() * 40);
+    if (next.faults < best.faults) best = next;
+  }
+  for (const t of best.order) climb(t);
   return out;
 }
 
@@ -151,7 +191,7 @@ export function spaced(items: string[], before: string[], near: (a: string, b: s
       if (!left.length) return [];
       for (let i = 0; i < left.length && budget-- > 0; i++) {
         const t = left[i];
-        if (!ok(t, seq)) continue;
+        if (left.indexOf(t) < i || !ok(t, seq)) continue; // same phrase twice in `left`: one try is enough
         seq.push(t);
         const rest = go([...left.slice(0, i), ...left.slice(i + 1)]);
         seq.pop();

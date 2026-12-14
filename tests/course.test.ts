@@ -89,3 +89,36 @@ test('confusable groups and photo focus points are valid', () => {
   for (const g of course.confusable ?? []) for (const id of g) assert.ok(byId.has(id), `unknown id in confusable: ${id}`);
   for (const x of byId.values() as Iterable<Concept>) if (x.focus !== undefined) assert.ok(x.focus >= 0 && x.focus <= 1, x.id);
 });
+
+/** Ladder step of a question: 1 recognise (hear -> picture), 2 read, 3 produce (speak without a model, or write from the picture). */
+const step = (s: Screen): number => {
+  if (s.kind === 'pick-image') return s.silent ? 2 : 1;
+  if (s.kind === 'pick-text') return 2;
+  if (s.kind === 'speak') return s.free ? 3 : 0;
+  if (s.kind === 'write') return s.stage === 'see' ? 3 : 0;
+  return -1;
+};
+
+for (const speech of [true, false])
+  test(`main lesson: each phrase climbs recognise -> read -> produce once, no repeated type (speech: ${speech})`, () => {
+    const bad: string[] = [];
+    lessons.forEach((l, i) => {
+      const plan = buildPlan(l.id, l.concepts, 'main', speech, ctx(i));
+      for (const x of l.concepts) {
+        const steps = plan.filter((s) => 'target' in s && s.target === x.id).map(step);
+        if (steps.join() !== '1,2,3') bad.push(`${l.id} ${x.id}: ${steps.join()}`);
+      }
+      for (const s of plan) if (s.kind === 'speak' && !speech) bad.push(`${l.id}: speak without mic`);
+      for (let k = 1; k < plan.length; k++) if (plan[k].kind === 'speak' && plan[k - 1].kind === 'intro') bad.push(`${l.id}: speak right after intro`);
+    });
+    assert.deepEqual(bad.slice(0, 10), []);
+  });
+
+test('main lesson: no phrase is asked again within the next 2 questions, whatever the exercise', () => {
+  const bad: string[] = [];
+  lessons.forEach((l, i) => {
+    const qs = buildPlan(l.id, l.concepts, 'main', true, ctx(i)).filter((s) => 'target' in s).map((s) => (s as { target: string }).target);
+    qs.forEach((t, k) => k > 0 && qs.slice(Math.max(0, k - 2), k).includes(t) && bad.push(`${l.id} #${k} ${t}`));
+  });
+  assert.deepEqual(bad.slice(0, 10), []);
+});

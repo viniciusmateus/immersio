@@ -46,7 +46,7 @@ export interface PickImageScreen { kind: 'pick-image'; target: string; options: 
 /** See one picture, click the matching phrase. */
 export interface PickTextScreen { kind: 'pick-text'; target: string; options: string[] }
 /** See a picture + phrase, say it out loud. */
-export interface SpeakScreen { kind: 'speak'; target: string }
+export interface SpeakScreen { kind: 'speak'; target: string; /** say it from the picture alone: no model before, the native voice comes after */ free?: boolean }
 
 /**
  * Type the phrase. Stages get harder: fill in missing letters (picture + audio) -> picture + audio ->
