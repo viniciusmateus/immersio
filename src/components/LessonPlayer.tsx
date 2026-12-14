@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { EXERCISES, NEEDS_MIC } from '../exercises/registry';
+import { EXERCISES } from '../exercises/registry';
 import { CheckIcon, CrossIcon, MicIcon } from '../exercises/shared';
 import { preload, sfx, stop } from '../lib/audio';
 import { imagesReady, isDecoded, loadImage, screenImages } from '../lib/images';
 import { findLesson, imageUrl, coverId, planContext } from '../lib/course';
-import { buildPlan, MODES } from '../lib/plan';
+import { lessonPlan, MODES } from '../lib/plan';
 import { addAttempt, clearRun, loadRun, runKey, saveRun } from '../lib/progress';
 import { useSettings } from '../lib/settings';
 import { micState, requestMic, setMicState, speechSupported } from '../lib/speech';
@@ -28,10 +28,7 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
   const [mic, setMic] = useState(micState());
   const speech = speechSupported && mic === 'granted';
 
-  const plan = useMemo(() => {
-    const p = buildPlan(lesson.id, lesson.concepts, mode, true, planContext(lesson.id));
-    return speech ? p : p.filter((s) => !NEEDS_MIC.includes(s.kind));
-  }, [lesson, mode, speech]);
+  const plan = useMemo(() => lessonPlan(lesson.id, lesson.concepts, mode, speech, planContext(lesson.id)), [lesson, mode, speech]);
   const key = runKey(lesson.id, mode) + (speech ? '' : ':nomic');
 
   const [results, setResults] = useState<(ScreenResult | null)[]>(() => resume(key, plan.length)?.results ?? Array(plan.length).fill(null));

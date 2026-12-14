@@ -145,19 +145,21 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
     const seq = [...asked];
     let lastPick = [...out].reverse().find((x) => x.kind === 'pick-image' || x.kind === 'pick-text')?.target ?? '';
     let lastKind = '';
+    /** Picture/phrase questions so far: a speaking turn in between doesn't make a repeat feel far away. */
+    const picks = out.filter((x) => x.kind === 'pick-image' || x.kind === 'pick-text').map((x) => (x as { target: string }).target);
     let faults = 0;
     const order: string[] = [];
     const kindOf = (t: string) => ((lv.get(t) ?? 0) + 1 === 3 ? 'produce' : 'other');
     const cost = (t: string) => {
       const pick = kindOf(t) !== 'produce';
-      return (seq.slice(-2).includes(t) ? 1000 : 0) + (near(seq[seq.length - 1] ?? '', t) || (pick && !!lastPick && shareNoun(byId.get(lastPick)!, byId.get(t)!)) ? 100 : 0);
+      return (seq.slice(-2).includes(t) || (pick && picks.slice(-2).includes(t)) ? 1000 : 0) + (near(seq[seq.length - 1] ?? '', t) || (pick && !!lastPick && shareNoun(byId.get(lastPick)!, byId.get(t)!)) ? 100 : 0);
     };
     for (let left = ids.filter((t) => (lv.get(t) ?? 0) < 3); left.length; left = ids.filter((t) => (lv.get(t) ?? 0) < 3)) {
       const score = (t: string) => cost(t) + (kindOf(t) === lastKind ? 10 : 0) - 30 * (3 - (lv.get(t) ?? 0)) + jitter();
       const t = left.map((x) => [x, score(x)] as const).sort((p, q) => p[1] - q[1])[0][0];
       faults += cost(t);
       lastKind = kindOf(t);
-      if (lastKind !== 'produce') lastPick = t;
+      if (lastKind !== 'produce') (lastPick = t), picks.push(t);
       lv.set(t, (lv.get(t) ?? 0) + 1);
       seq.push(t);
       order.push(t);
@@ -165,7 +167,7 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
     return { order, faults };
   };
   let best = tail(() => 0);
-  for (let k = 0; k < 40 && best.faults; k++) {
+  for (let k = 0; k < 60 && best.faults; k++) {
     const next = tail(() => rand() * 40);
     if (next.faults < best.faults) best = next;
   }
@@ -255,3 +257,9 @@ export const MODES: { id: LessonMode; label: string; hint: string; needsMic?: bo
   { id: 'write', label: 'Escrita', hint: 'Completar, ver, ouvir e escrever' },
   { id: 'speak', label: 'Pronúncia', hint: 'Fale cada frase', needsMic: true },
 ];
+
+/** The plan a lesson actually plays: built for the microphone it has (no mic: produce = write from the picture), never a speaking screen without one. */
+export function lessonPlan(lessonId: string, concepts: Concept[], mode: LessonMode, speech: boolean, ctx: PlanContext = {}): Screen[] {
+  const plan = buildPlan(lessonId, concepts, mode, speech, ctx);
+  return speech ? plan : plan.filter((s) => s.kind !== 'speak');
+}

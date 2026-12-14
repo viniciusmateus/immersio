@@ -175,12 +175,21 @@ test('companion: the phrase playing at a given time', async () => {
 });
 
 test('companion: what to download to listen offline (track, timings, every picture)', async () => {
-  const { offlineUrls } = await import('../src/lib/companion.ts');
+  const { offlineUrls, trackUrl } = await import('../src/lib/companion.ts');
   const unit = { id: 'u1', title: 'U', color: '#000', lessons: [{ id: 'l', title: 'L', concepts: [{ id: 'a', text: 'a', pt: 'a' }, { id: 'b', text: 'b', pt: 'b' }] }] };
   assert.deepEqual(offlineUrls(unit as never, '/immersio/', 'it'), [
-    '/immersio/audio/it/unit-u1.mp3',
+    trackUrl('/immersio/', 'it', 'u1', []),
     '/immersio/audio/it/unit-u1.json',
     '/immersio/img/it/a.jpg',
     '/immersio/img/it/b.jpg',
   ]);
+});
+
+test('companion: the track URL changes whenever the unit track changes (no stale audio from the cache)', async () => {
+  const { trackUrl } = await import('../src/lib/companion.ts');
+  const a = [{ id: 'a', start: 0 }, { id: 'b', start: 9.2 }];
+  const b = [{ id: 'a', start: 0 }, { id: 'b', start: 9.2 }, { id: 'c', start: 18.4 }];
+  assert.match(trackUrl('/immersio/', 'it', 'u1', a), /^\/immersio\/audio\/it\/unit-u1\.mp3\?v=\w+$/);
+  assert.equal(trackUrl('/x/', 'it', 'u1', a), trackUrl('/x/', 'it', 'u1', [...a]));
+  assert.notEqual(trackUrl('/x/', 'it', 'u1', a), trackUrl('/x/', 'it', 'u1', b));
 });

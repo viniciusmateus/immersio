@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { stop as stopLessonAudio } from '../lib/audio';
 import { COURSE, concept, imageUrl } from '../lib/course';
-import { markAt, MEDIA_CACHE, offlineUrls, type Mark } from '../lib/companion';
+import { markAt, marksUrl, MEDIA_CACHE, offlineUrls, type Mark } from '../lib/companion';
 
 const BASE = import.meta.env.BASE_URL;
 const LANG = COURSE.language;
@@ -13,21 +13,27 @@ const LANG = COURSE.language;
 export default function Companion({ unitId, onExit }: { unitId: string; onExit: () => void }) {
   const unit = COURSE.units.find((u) => u.id === unitId) ?? COURSE.units[0];
   const audio = useRef<HTMLAudioElement>(null);
-  const [marks, setMarks] = useState<Mark[]>([]);
+  const [marks, setMarks] = useState<Mark[] | null>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [offline, setOffline] = useState<'unknown' | 'no' | 'saving' | 'yes' | 'error'>('unknown');
   const [progress, setProgress] = useState(0);
-  const urls = offlineUrls(unit, BASE, LANG);
+  const urls = offlineUrls(unit, BASE, LANG, marks ?? []);
 
   useEffect(() => {
     stopLessonAudio();
-    fetch(urls[1]).then((r) => r.json()).then(setMarks).catch(() => setMarks([]));
-    if (!('caches' in window)) return setOffline('no');
-    caches.open(MEDIA_CACHE).then(async (c) => setOffline((await c.match(urls[0])) && (await c.match(urls[urls.length - 1])) ? 'yes' : 'no'));
+    fetch(marksUrl(BASE, LANG, unit.id)).then((r) => r.json()).then(setMarks).catch(() => setMarks([]));
   }, [unit.id]);
+  useEffect(() => {
+    if (!marks) return;
+    if (!('caches' in window)) return setOffline('no');
+    caches
+      .open(MEDIA_CACHE)
+      .then(async (c) => setOffline((await c.match(urls[0])) && (await c.match(urls[urls.length - 1])) ? 'yes' : 'no'))
+      .catch(() => setOffline('no'));
+  }, [marks]);
 
-  const current = marks[index] ? concept(marks[index].id) : unit.lessons[0].concepts[0];
+  const current = marks?.[index] ? concept(marks[index].id) : unit.lessons[0].concepts[0];
 
   // Lock screen / notification: the phrase playing and play/pause.
   useEffect(() => {
@@ -50,6 +56,7 @@ export default function Companion({ unitId, onExit }: { unitId: string; onExit: 
 
   const toggle = () => {
     const a = audio.current!;
+    if (!marks) return;
     if (a.paused) a.play().catch(() => setPlaying(false));
     else a.pause();
   };
@@ -83,13 +90,13 @@ export default function Companion({ unitId, onExit }: { unitId: string; onExit: 
       </figure>
       <audio
         ref={audio}
-        src={urls[0]}
+        src={marks ? urls[0] : undefined}
         loop
         preload="auto"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onTimeUpdate={(e) => {
-          const i = markAt(marks, e.currentTarget.currentTime);
+          const i = markAt(marks ?? [], e.currentTarget.currentTime);
           if (i >= 0 && i !== index) setIndex(i);
         }}
       />

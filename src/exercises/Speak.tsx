@@ -34,6 +34,12 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
   const hinted = useRef(false);
   const session = useRef<Listening | null>(null);
   const finished = useRef(false);
+  /** False once the screen is gone: a late timer must not answer for a screen that isn't there. */
+  const alive = useRef(false);
+  useEffect(() => {
+    alive.current = true;
+    return () => void (alive.current = false);
+  }, []);
   /** Bumped to cancel any pending automatic step (prompt → cue → listen). */
   const seq = useRef(0);
   const phaseRef = useRef(phase);
@@ -120,12 +126,13 @@ export default function Speak({ screen, paused, onDone }: ExerciseProps<SpeakScr
     if (reveal) setShown(true);
     if (g.pass) {
       sfx.right();
-      const my = seq.current;
+      // Passed: the screen always moves on (a pause or a tap on the speaker must not hold it back).
+      // Free screen: the native voice first, but never waiting on it for more than a few seconds.
       if (reveal) {
         await wait(500);
-        if (seq.current === my) await say(screen.target);
+        await Promise.race([say(screen.target), wait(4000)]);
       }
-      setTimeout(() => seq.current === my && finish(true), reveal ? 700 : 1800);
+      setTimeout(() => alive.current && finish(true), reveal ? 700 : 1800);
     } else {
       sfx.wrong();
       if (reveal) {

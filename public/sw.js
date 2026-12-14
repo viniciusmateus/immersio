@@ -61,19 +61,38 @@ self.addEventListener('fetch', (e) => {
   const ours = url.origin === SCOPE.origin && url.pathname.startsWith(SCOPE.pathname);
   if (!fonts && !ours) return;
   const media = ours && /\/(img|audio)\//.test(url.pathname);
-  const cacheName = media ? MEDIA : APP;
+  const keep = (name, key, res) => caches.open(name).then((c) => c.put(key, res)).catch(() => {});
+
+  // Companion timings: always the latest when online (they must match the track), the last copy offline.
+  if (ours && url.pathname.endsWith('.json')) {
+    e.respondWith(
+      fetch(req.url, { cache: 'no-cache' })
+        .then((res) => (res.ok && keep(MEDIA, req.url, res.clone()), res))
+        .catch(() => caches.match(req.url)),
+    );
+    return;
+  }
+
+  // A unit track not downloaded: straight from the network (a few MB, it streams); downloaded ones come from the cache.
+  const track = media && /\/unit-[^/]+\.mp3$/.test(url.pathname);
 
   e.respondWith(
     (async () => {
       const hit = await caches.match(req.url, { ignoreVary: true });
-      if (hit) return ranged(req, hit);
-      // Not cached: from the network. Whole files are kept for next time (a range is only a piece).
-      const res = await fetch(req);
-      if (res.ok && res.status === 200 && !req.headers.get('range') && (fonts || media || url.pathname.includes('/assets/'))) {
-        const copy = res.clone();
-        caches.open(cacheName).then((c) => c.put(req.url, copy)).catch(() => {});
+      if (hit) {
+        // Photos and phrase audio can be replaced in a deploy: show the copy now, refresh it for next time.
+        // (Versioned tracks, ?v=..., never change.)
+        if (media && !url.search) {
+          const refresh = fetch(req.url, { cache: 'no-cache' }).then((r) => r.ok && keep(MEDIA, req.url, r)).catch(() => {});
+          e.waitUntil?.(refresh);
+        }
+        return ranged(req, hit);
       }
-      return res;
+      if (track) return fetch(req);
+      // Not cached: fetch the WHOLE file (an <audio> asks for a range, and a piece can't be kept), keep it, answer the range.
+      const res = await fetch(req.url, req.headers.get('range') ? {} : undefined);
+      if (res.ok && res.status === 200 && (fonts || media || url.pathname.includes('/assets/'))) keep(media ? MEDIA : APP, req.url, res.clone());
+      return ranged(req, res);
     })(),
   );
 });
