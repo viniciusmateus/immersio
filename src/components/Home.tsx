@@ -102,7 +102,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
           );
         })}
         <footer className="home__foot">
-          Fotos: Wikimedia Commons (licenças livres) · <a href={`${import.meta.env.BASE_URL}img/${COURSE.language}/credits.json`} target="_blank" rel="noreferrer">créditos</a> · Vozes neurais geradas
+          Fotos: Wikimedia Commons (licenças livres) e algumas geradas por IA · <a href={`${import.meta.env.BASE_URL}img/${COURSE.language}/credits.json`} target="_blank" rel="noreferrer">créditos</a> · Vozes neurais geradas
         </footer>
       </main>
       <BottomNav active="lesson" />

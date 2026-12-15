@@ -1,17 +1,17 @@
 # Graph Report - immersio  (2026-12-14)
 
 ## Corpus Check
-- 55 files · ~46,073 words
+- 56 files · ~48,019 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .css 1)
 
 ## Summary
-- 417 nodes · 1066 edges · 16 communities (13 shown, 3 thin omitted)
+- 422 nodes · 1086 edges · 16 communities (13 shown, 3 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 34 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `782ec24d`
+- Built from commit: `1e204adc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,15 +30,15 @@
 - Lições de 12 frases sem repetição, fala sem modelo e áudio companion — design
 - Review Focus
 - CLAUDE.md
-- install.ts
+- Speak.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `LessonPlayer()` - 27 edges
 2. `react` - 19 edges
 3. `say()` - 18 edges
-4. `PhotoCard()` - 17 edges
-5. `Study()` - 16 edges
-6. `Speak()` - 16 edges
+4. `Study()` - 16 edges
+5. `Speak()` - 16 edges
+6. `PhotoCard()` - 15 edges
 7. `compilerOptions` - 15 edges
 8. `SpeakerButton()` - 13 edges
 9. `imageUrl()` - 13 edges
@@ -67,40 +67,40 @@
 ## Communities (16 total, 3 thin omitted)
 
 ### Community 0 - "Exercícios e Conteúdo"
-Cohesion: 0.14
-Nodes (39): react, Intro(), PickImage(), PickText(), NEEDS_MIC, ExerciseProps, Mark, MicIcon() (+31 more)
+Cohesion: 0.15
+Nodes (34): react, Intro(), PickImage(), PickText(), NEEDS_MIC, ExerciseProps, Mark, PhotoCard() (+26 more)
 
 ### Community 1 - "Navegação e Estudo"
 Cohesion: 0.15
 Nodes (33): BottomNav(), ITEMS, Home(), ICONS, nextLesson(), trailStep(), GROUPS, LESSONS (+25 more)
 
 ### Community 2 - "Player de Lição e Ajustes"
-Cohesion: 0.07
-Nodes (54): KIND_LABEL, LessonPlayer(), resume(), GearIcon(), ORDER, SettingsPanel(), EXERCISES, CheckIcon() (+46 more)
+Cohesion: 0.11
+Nodes (37): KIND_LABEL, LessonPlayer(), resume(), GearIcon(), EXERCISES, CheckIcon(), CrossIcon(), findLesson() (+29 more)
 
 ### Community 3 - "Scripts de Mídia (Python)"
 Cohesion: 0.08
-Nodes (19): main(), run(), synth(), frames(), main(), mixed(), silence(), spec() (+11 more)
+Nodes (21): main(), run(), synth(), frames(), main(), mixed(), silence(), spec() (+13 more)
 
 ### Community 4 - "score.ts"
-Cohesion: 0.11
-Nodes (25): Companion(), Mark, markAt(), marksUrl(), MEDIA_CACHE, offlineUrls(), randomStart(), trackUrl() (+17 more)
+Cohesion: 0.12
+Nodes (19): Companion(), Mark, markAt(), marksUrl(), MEDIA_CACHE, offlineUrls(), randomStart(), trackUrl() (+11 more)
 
 ### Community 5 - "App, Perfis e Topbar"
-Cohesion: 0.20
-Nodes (20): react-dom, App(), parse(), Avatar(), Profiles(), ProfileMenu(), Backup, COLORS (+12 more)
+Cohesion: 0.21
+Nodes (19): App(), parse(), Avatar(), Profiles(), ProfileMenu(), Backup, COLORS, createProfile() (+11 more)
 
 ### Community 6 - "Dependências npm"
 Cohesion: 0.07
-Nodes (27): dependencies, react, react-dom, devDependencies, @types/react, @types/react-dom, typescript, vite (+19 more)
+Nodes (28): dependencies, react, react-dom, devDependencies, @types/react, @types/react-dom, typescript, vite (+20 more)
 
 ### Community 7 - "Specs de Design e Deploy"
 Cohesion: 0.10
 Nodes (20): build job (npm ci, test, build, upload dist), deploy job (actions/deploy-pages), Deploy to GitHub Pages workflow, Curso completo, escrita, perfis e barra de progresso — design, Escrita mode: 4 stages with staircase interleaving (stage r−i), Main lesson blocks of 4 (present 2+2, repeat, quiz each of 4, mixed questions), "chunk": true fixed expressions in content/it.json, Reinforcement modes locked until main lesson completed (+12 more)
 
 ### Community 8 - "course.ts"
-Cohesion: 0.07
-Nodes (43): byId, conflicts, lessons, buildPlan(), chunk(), lessonPlan(), PlanContext, planScreens() (+35 more)
+Cohesion: 0.09
+Nodes (34): byId, conflicts, lessons, buildPlan(), chunk(), PlanContext, planScreens(), shuffle() (+26 more)
 
 ### Community 9 - "Config TypeScript"
 Cohesion: 0.12
@@ -114,9 +114,9 @@ Nodes (11): Abordagens consideradas, Companion, Conteúdo, Deixado ao construtor
 Cohesion: 0.18
 Nodes (10): Global Constraints, Lições de 12 frases, fala livre e áudio companion — plano, Review Focus, Task 0: Fechar o trabalho anterior, Task 1: Escada de degraus no modo principal, Task 2: Exercício de fala livre, Task 3: Modos de reforço sem repetir o tipo, Task 4: Vocabulário novo (+4 por lição) (+2 more)
 
-### Community 15 - "install.ts"
-Cohesion: 0.31
-Nodes (7): changed(), install(), InstallPrompt, listeners, snapshot(), standalone(), installState
+### Community 15 - "Speak.tsx"
+Cohesion: 0.08
+Nodes (43): ORDER, SettingsPanel(), MicIcon(), Phase, Speak(), wait(), useInstall(), resetProgress() (+35 more)
 
 ## Knowledge Gaps
 - **7 isolated node(s):** `@types/react`, `@types/react-dom`, `typescript`, `One-line segmented progress bar replacing wrapping dots`, `Segmented progress bar (green/yellow/red, clickable)` (+2 more)
@@ -126,17 +126,17 @@ Nodes (7): changed(), install(), InstallPrompt, listeners, snapshot(), standalon
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `Exercícios e Conteúdo` to `Navegação e Estudo`, `Player de Lição e Ajustes`, `score.ts`, `App, Perfis e Topbar`, `Dependências npm`, `install.ts`?**
-  _High betweenness centrality (0.129) - this node is a cross-community bridge._
+- **Why does `react` connect `Exercícios e Conteúdo` to `Navegação e Estudo`, `Player de Lição e Ajustes`, `score.ts`, `App, Perfis e Topbar`, `Dependências npm`, `Speak.tsx`?**
+  _High betweenness centrality (0.125) - this node is a cross-community bridge._
 - **What connects `@types/react`, `@types/react-dom`, `typescript` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Exercícios e Conteúdo` be split into smaller, more focused modules?**
-  _Cohesion score 0.14061054579093432 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14982578397212543 - nodes in this community are weakly interconnected._
 - **Why does `loadRun()` connect `Player de Lição e Ajustes` to `Review Focus`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._
-- **Should `Player de Lição e Ajustes` be split into smaller, more focused modules?**
-  _Cohesion score 0.0689484126984127 - nodes in this community are weakly interconnected._
-- **Why does `Review Focus` connect `Review Focus` to `Player de Lição e Ajustes`?**
   _High betweenness centrality (0.034) - this node is a cross-community bridge._
+- **Should `Player de Lição e Ajustes` be split into smaller, more focused modules?**
+  _Cohesion score 0.10801393728222997 - nodes in this community are weakly interconnected._
+- **Why does `Review Focus` connect `Review Focus` to `Player de Lição e Ajustes`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Should `Scripts de Mídia (Python)` be split into smaller, more focused modules?**
-  _Cohesion score 0.08383838383838384 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08313725490196078 - nodes in this community are weakly interconnected._

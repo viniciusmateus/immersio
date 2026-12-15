@@ -85,9 +85,9 @@ test('every concept has its own photo and audio (no photo used for two phrases)'
   assert.deepEqual(dup, []);
 });
 
-test('confusable groups and photo focus points are valid', () => {
+test('confusable groups and photo centres are valid', () => {
   for (const g of course.confusable ?? []) for (const id of g) assert.ok(byId.has(id), `unknown id in confusable: ${id}`);
-  for (const x of byId.values() as Iterable<Concept>) if (x.focus !== undefined) assert.ok(x.focus >= 0 && x.focus <= 1, x.id);
+  for (const x of byId.values() as Iterable<Concept>) if (x.center !== undefined) assert.ok(x.center >= 0 && x.center <= 1, x.id);
 });
 
 /** Ladder step of a question: 1 recognise (hear -> picture), 2 read, 3 produce (speak without a model, or write from the picture). */

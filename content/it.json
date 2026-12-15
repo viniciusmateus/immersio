@@ -53,14 +53,13 @@
               "text": "una donna",
               "pt": "uma mulher",
               "query": "\"portrait of a woman\" smiling photograph",
-              "focus": 0.6
+              "center": 0.33
             },
             {
               "id": "ragazzo-corre",
               "text": "Il ragazzo corre.",
               "pt": "O menino corre.",
-              "query": "plain:intitle:Unsplash running",
-              "focus": 0.27
+              "query": "plain:intitle:Unsplash running"
             },
             {
               "id": "ragazza-legge",
@@ -78,7 +77,8 @@
               "id": "donna-mangia",
               "text": "La donna mangia.",
               "pt": "A mulher come.",
-              "query": "woman eating"
+              "query": "woman eating",
+              "center": 0.607
             },
             {
               "id": "donna-corre",
@@ -169,7 +169,8 @@
               "id": "miele",
               "text": "il miele",
               "pt": "o mel",
-              "query": "honey jar"
+              "query": "honey jar",
+              "center": 0.32
             },
             {
               "id": "bambino-latte",
@@ -206,21 +207,20 @@
               "text": "un uccello",
               "pt": "um pássaro",
               "query": "bird on branch",
-              "focus": 0.75
+              "center": 0.633
             },
             {
               "id": "macchina",
               "text": "una macchina",
               "pt": "um carro",
-              "query": "plain:intitle:white car",
-              "focus": 0.3
+              "query": "plain:intitle:white car"
             },
             {
               "id": "porta",
               "text": "una porta",
               "pt": "uma porta",
-              "query": "front door house closed",
-              "focus": 0.75
+              "query": "wooden front door entrance",
+              "prompt": "a single closed wooden front door painted dark green, set in a light stone house wall, the whole door visible"
             },
             {
               "id": "un-fiore",
@@ -232,15 +232,14 @@
               "id": "mela-verde",
               "text": "una mela verde",
               "pt": "uma maçã verde",
-              "query": "plain:intitle:Granny Smith",
-              "focus": 0.35
+              "query": "green apple white background",
+              "prompt": "exactly one single green Granny Smith apple on a plain light background, only one apple"
             },
             {
               "id": "macchina-rossa",
               "text": "una macchina rossa",
               "pt": "um carro vermelho",
-              "query": "red car",
-              "focus": 0.4
+              "query": "red car"
             },
             {
               "id": "fiore-giallo",
@@ -259,7 +258,8 @@
               "text": "un topo",
               "pt": "um rato",
               "query": "house mouse Mus musculus",
-              "voice": "it-IT-ElsaNeural"
+              "voice": "it-IT-ElsaNeural",
+              "center": 0.584
             }
           ]
         },
@@ -325,7 +325,8 @@
               "id": "molte-macchine",
               "text": "molte macchine",
               "pt": "muitos carros",
-              "query": "parking lot many cars"
+              "query": "parking lot many cars",
+              "center": 0.411
             },
             {
               "id": "due-ragazze",
@@ -356,7 +357,7 @@
               "text": "un cane piccolo",
               "pt": "um cachorro pequeno",
               "query": "chihuahua dog",
-              "focus": 0.65
+              "center": 0.7
             },
             {
               "id": "casa-grande",
@@ -381,19 +382,21 @@
               "text": "La bambina è triste.",
               "pt": "A menina está triste.",
               "query": "sad girl crying",
-              "focus": 0.35
+              "center": 0.34
             },
             {
               "id": "gatto-dorme",
               "text": "Il gatto dorme.",
               "pt": "O gato dorme.",
-              "query": "cat sleeping"
+              "query": "cat sleeping",
+              "center": 0.589
             },
             {
               "id": "cane-salta",
               "text": "Il cane salta.",
               "pt": "O cachorro pula.",
-              "query": "dog agility jump"
+              "query": "dog agility jump",
+              "center": 0.411
             },
             {
               "id": "cavallo-corre",
@@ -417,7 +420,8 @@
               "id": "bambino-ride",
               "text": "Il bambino ride.",
               "pt": "O menino ri.",
-              "query": "boy laughing"
+              "query": "boy laughing",
+              "center": 0.393
             }
           ]
         }
@@ -443,14 +447,13 @@
               "text": "Buongiorno!",
               "pt": "Bom dia!",
               "query": "sunrise morning coffee",
-              "focus": 0.35
+              "center": 0.393
             },
             {
               "id": "buonanotte",
               "text": "Buonanotte!",
               "pt": "Boa noite! (ao dormir)",
-              "query": "baby sleeping",
-              "focus": 0.4
+              "query": "baby sleeping"
             },
             {
               "id": "grazie",
@@ -526,7 +529,7 @@
               "text": "Tu sei un bambino.",
               "pt": "Você é um menino.",
               "query": "mother with child",
-              "focus": 0.6
+              "center": 0.606
             },
             {
               "id": "lui-medico",
@@ -550,15 +553,14 @@
               "id": "loro-famiglia",
               "text": "Loro sono una famiglia.",
               "pt": "Eles são uma família.",
-              "query": "happy family",
-              "focus": 0.6
+              "query": "happy family"
             },
             {
               "id": "lei-studentessa",
               "text": "Lei è una studentessa.",
               "pt": "Ela é estudante.",
               "query": "student girl books",
-              "focus": 0.3
+              "center": 0.367
             },
             {
               "id": "lui-cuoco",
@@ -570,13 +572,15 @@
               "id": "lui-pilota",
               "text": "Lui è un pilota.",
               "pt": "Ele é piloto.",
-              "query": "airline pilot cockpit"
+              "query": "pilot portrait uniform",
+              "prompt": "portrait of one male airline pilot in uniform with cap, sitting alone in the cockpit, looking at the camera"
             },
             {
               "id": "lei-cantante",
               "text": "Lei è una cantante.",
               "pt": "Ela é cantora.",
-              "query": "woman singer concert microphone"
+              "query": "woman singer concert microphone",
+              "center": 0.6
             },
             {
               "id": "voi-fratelli",
@@ -740,7 +744,8 @@
               "id": "sveglia",
               "text": "la sveglia",
               "pt": "o despertador",
-              "query": "alarm clock bell"
+              "query": "alarm clock bell",
+              "center": 0.634
             },
             {
               "id": "pranzo",
@@ -789,7 +794,8 @@
               "id": "quaderno",
               "text": "il quaderno",
               "pt": "o caderno",
-              "query": "notebook"
+              "query": "spiral notebook",
+              "prompt": "close-up of one single spiral-bound school notebook lying open showing lined pages with handwriting, on a desk"
             },
             {
               "id": "lavagna",
@@ -819,7 +825,8 @@
               "id": "righello",
               "text": "il righello",
               "pt": "a régua",
-              "query": "ruler measuring"
+              "query": "ruler measuring",
+              "prompt": "close-up of exactly one single wooden school ruler with centimetre markings, filling the frame width, on a white desk"
             },
             {
               "id": "pennarelli",
@@ -862,7 +869,7 @@
               "text": "Il ragazzo studia.",
               "pt": "O rapaz estuda.",
               "query": "student studying desk",
-              "focus": 0.7
+              "center": 0.6
             },
             {
               "id": "alza-la-mano",
@@ -905,7 +912,8 @@
               "id": "cancella-lavagna",
               "text": "Lei cancella la lavagna.",
               "pt": "Ela apaga a lousa.",
-              "query": "erasing blackboard"
+              "query": "plain:woman erasing blackboard",
+              "prompt": "a woman teacher wiping a chalkboard clean with a felt eraser in a classroom, half of the board already erased"
             },
             {
               "id": "bambini-cantano",
@@ -930,7 +938,7 @@
               "text": "il computer",
               "pt": "o computador",
               "query": "computer keyboard monitor",
-              "focus": 0.6
+              "center": 0.42
             },
             {
               "id": "scrivania",
@@ -942,8 +950,7 @@
               "id": "telefono",
               "text": "il telefono",
               "pt": "o telefone",
-              "query": "telephone",
-              "focus": 0.6
+              "query": "telephone"
             },
             {
               "id": "riunione",
@@ -961,8 +968,7 @@
               "id": "negozio-lavoro",
               "text": "il commesso",
               "pt": "o vendedor",
-              "query": "shop assistant counter",
-              "focus": 0.7
+              "query": "shop assistant counter"
             },
             {
               "id": "cantiere",
@@ -1005,13 +1011,14 @@
               "text": "Lui lavora al computer.",
               "pt": "Ele trabalha no computador.",
               "query": "man working on laptop",
-              "focus": 0.65
+              "center": 0.633
             },
             {
               "id": "lei-telefona",
               "text": "Lei telefona.",
               "pt": "Ela telefona.",
-              "query": "woman talking on phone office"
+              "query": "woman talking on phone office",
+              "center": 0.411
             },
             {
               "id": "cuoco-cucina",
@@ -1030,52 +1037,55 @@
               "text": "Il meccanico lavora.",
               "pt": "O mecânico trabalha.",
               "query": "mechanic repairing car",
-              "focus": 0.65
+              "center": 0.589
             },
             {
               "id": "dottoressa",
               "text": "la dottoressa",
               "pt": "a médica",
               "query": "female doctor patient",
-              "focus": 0.33
+              "center": 0.303
             },
             {
               "id": "muratore",
               "text": "il muratore",
               "pt": "o pedreiro",
               "query": "bricklayer",
-              "focus": 0.4
+              "center": 0.32
             },
             {
               "id": "cameriere",
               "text": "il cameriere",
               "pt": "o garçom",
-              "query": "waiter carrying tray",
-              "focus": 0.35
+              "query": "waiter carrying tray"
             },
             {
               "id": "medico-visita",
               "text": "Il medico visita un bambino.",
               "pt": "O médico examina uma criança.",
-              "query": "doctor examining child"
+              "query": "doctor examining child",
+              "center": 0.589
             },
             {
               "id": "cameriera-caffe",
               "text": "La cameriera porta il caffè.",
               "pt": "A garçonete traz o café.",
-              "query": "waitress serving coffee"
+              "query": "waitress serving coffee",
+              "center": 0.633
             },
             {
               "id": "idraulico",
               "text": "l'idraulico",
               "pt": "o encanador",
-              "query": "plumber at work"
+              "query": "plumber at work",
+              "center": 0.589
             },
             {
               "id": "barista",
               "text": "il barista",
               "pt": "o barista",
-              "query": "barista making espresso"
+              "query": "barista making espresso",
+              "center": 0.411
             }
           ]
         }
@@ -1094,7 +1104,8 @@
               "id": "camicia",
               "text": "la camicia",
               "pt": "a camisa",
-              "query": "shirt on hanger"
+              "query": "dress shirt isolated",
+              "prompt": "one single light blue men's dress shirt on a wooden hanger against a plain wall, only one shirt"
             },
             {
               "id": "pantaloni",
@@ -1112,8 +1123,7 @@
               "id": "scarpe",
               "text": "le scarpe",
               "pt": "os sapatos",
-              "query": "pair of shoes",
-              "focus": 0.4
+              "query": "pair of shoes"
             },
             {
               "id": "cappello",
@@ -1209,9 +1219,9 @@
               "id": "carta-di-credito",
               "text": "la carta di credito",
               "pt": "o cartão de crédito",
-              "query": "plain:intitle:credit card",
+              "query": "plain:credit card isolated",
               "chunk": true,
-              "focus": 0.6
+              "prompt": "close-up of exactly one single credit card with a gold chip, filling most of the frame, lying on a dark wooden table"
             },
             {
               "id": "scontrino",
@@ -1229,7 +1239,8 @@
               "id": "sconto",
               "text": "lo sconto",
               "pt": "o desconto",
-              "query": "sale discount sign shop"
+              "query": "sale discount sign shop",
+              "center": 0.722
             },
             {
               "id": "prezzo",
@@ -1278,7 +1289,8 @@
               "id": "pomodoro",
               "text": "il pomodoro",
               "pt": "o tomate",
-              "query": "tomato"
+              "query": "tomato isolated white background",
+              "prompt": "exactly one single ripe red tomato on a plain light background, only one tomato"
             },
             {
               "id": "carota",
@@ -1291,7 +1303,7 @@
               "text": "la patata",
               "pt": "a batata",
               "query": "potatoes",
-              "focus": 0.75
+              "center": 0.581
             },
             {
               "id": "lattuga",
@@ -1315,7 +1327,8 @@
               "id": "limone",
               "text": "il limone",
               "pt": "o limão",
-              "query": "lemon fruit"
+              "query": "lemon fruit whole",
+              "prompt": "exactly one single whole yellow lemon on a plain light background, only one lemon, not cut"
             },
             {
               "id": "anguria",
@@ -1339,7 +1352,8 @@
               "id": "paga-carta",
               "text": "Lui paga con la carta.",
               "pt": "Ele paga com cartão.",
-              "query": "paying with card terminal"
+              "query": "paying with card terminal",
+              "prompt": "a man paying with a credit card at a shop card terminal"
             },
             {
               "id": "quanto-costa",
@@ -1353,7 +1367,7 @@
               "text": "Lei guarda i vestiti.",
               "pt": "Ela olha as roupas.",
               "query": "woman shopping clothes store",
-              "focus": 0.35
+              "center": 0.34
             },
             {
               "id": "commesso-aiuta",
@@ -1365,7 +1379,8 @@
               "id": "porta-borse",
               "text": "Lei porta le borse.",
               "pt": "Ela carrega as sacolas.",
-              "query": "plain:intitle:shopping bags"
+              "query": "plain:intitle:shopping bags",
+              "prompt": "a woman walking on the street carrying heavy shopping bags in both hands"
             },
             {
               "id": "negozio-chiuso",
@@ -1377,13 +1392,15 @@
               "id": "pesa-frutta",
               "text": "Lei compra la frutta.",
               "pt": "Ela compra fruta.",
-              "query": "weighing fruit scale market"
+              "query": "weighing fruit scale market",
+              "prompt": "a woman buying fruit at a market stall, handing money to the vendor, fruit in her basket"
             },
             {
               "id": "paga-contanti",
               "text": "Lei paga in contanti.",
               "pt": "Ela paga em dinheiro.",
-              "query": "paying cash banknotes hand"
+              "query": "paying cash banknotes hand",
+              "prompt": "a woman paying with cash banknotes at a shop counter, handing the money to the cashier"
             },
             {
               "id": "negozio-aperto",
@@ -1395,13 +1412,15 @@
               "id": "compra-scarpe",
               "text": "Lui compra le scarpe.",
               "pt": "Ele compra os sapatos.",
-              "query": "plain:shoe shop customer"
+              "query": "plain:man trying on shoes",
+              "prompt": "a man in a shoe store holding a pair of shoes and paying the shop assistant at the counter"
             },
             {
               "id": "pesa-mele",
               "text": "Lei pesa le mele.",
               "pt": "Ela pesa as maçãs.",
-              "query": "weighing fruit scale market"
+              "query": "plain:woman weighing apples",
+              "prompt": "a woman weighing red apples on a scale at a market stall, apples on the scale pan"
             }
           ]
         }
@@ -1420,7 +1439,8 @@
               "id": "aereo",
               "text": "l'aereo",
               "pt": "o avião",
-              "query": "airplane"
+              "query": "airplane",
+              "center": 0.575
             },
             {
               "id": "treno",
@@ -1486,7 +1506,8 @@
               "id": "monopattino",
               "text": "il monopattino",
               "pt": "o patinete",
-              "query": "kick scooter"
+              "query": "kick scooter child",
+              "prompt": "exactly one single kick scooter standing on a sidewalk, only one scooter"
             }
           ]
         },
@@ -1522,7 +1543,8 @@
               "id": "passaporto",
               "text": "il passaporto",
               "pt": "o passaporte",
-              "query": "passport"
+              "query": "plain:intitle:passport cover",
+              "prompt": "close-up of one single closed passport with a gold embossed coat of arms and the word PASSPORT on its dark red cover, filling most of the frame"
             },
             {
               "id": "mappa",
@@ -1541,7 +1563,7 @@
               "text": "l'hotel",
               "pt": "o hotel",
               "query": "hotel building",
-              "focus": 0.4
+              "center": 0.35
             },
             {
               "id": "biglietteria",
@@ -1597,7 +1619,7 @@
               "text": "il semaforo",
               "pt": "o semáforo",
               "query": "traffic light",
-              "focus": 0.4
+              "center": 0.35
             },
             {
               "id": "piazza",
@@ -1657,22 +1679,20 @@
               "id": "treno-arriva",
               "text": "Il treno arriva.",
               "pt": "O trem chega.",
-              "query": "train arriving platform",
-              "focus": 0.6
+              "query": "train arriving platform"
             },
             {
               "id": "aereo-decolla",
               "text": "L'aereo decolla.",
               "pt": "O avião decola.",
-              "query": "airplane taking off",
-              "focus": 0.6
+              "query": "airplane taking off"
             },
             {
               "id": "aspetta-autobus",
               "text": "Lei aspetta l'autobus.",
               "pt": "Ela espera o ônibus.",
               "query": "woman waiting bus stop",
-              "focus": 0.72
+              "center": 0.654
             },
             {
               "id": "guida-macchina",
@@ -1702,13 +1722,15 @@
               "id": "prende-taxi",
               "text": "Lei prende un taxi.",
               "pt": "Ela pega um táxi.",
-              "query": "woman hailing taxi"
+              "query": "woman hailing taxi",
+              "center": 0.544
             },
             {
               "id": "compra-biglietto",
               "text": "Lui compra un biglietto.",
               "pt": "Ele compra uma passagem.",
-              "query": "buying ticket machine station"
+              "query": "buying ticket machine station",
+              "center": 0.367
             },
             {
               "id": "nave-parte",
@@ -1720,13 +1742,15 @@
               "id": "corre-treno",
               "text": "Lei corre per il treno.",
               "pt": "Ela corre para pegar o trem.",
-              "query": "plain:man running train station"
+              "query": "plain:woman running train platform",
+              "prompt": "a young woman running along a station platform to catch a train that is about to leave, carrying a bag"
             },
             {
               "id": "dorme-aereo",
               "text": "Lui dorme in aereo.",
               "pt": "Ele dorme no avião.",
-              "query": "plain:airplane passenger"
+              "query": "plain:man sleeping airplane seat",
+              "prompt": "a man asleep in an airplane window seat, eyes closed, head resting on a small pillow, inside the cabin"
             }
           ]
         }
@@ -1752,8 +1776,9 @@
               "id": "bicchiere-rotto",
               "text": "Il piatto si è rotto.",
               "pt": "O prato quebrou.",
-              "query": "broken glass on floor",
-              "chunk": true
+              "query": "broken plate",
+              "chunk": true,
+              "prompt": "one white ceramic dinner plate broken into a few pieces on a kitchen floor"
             },
             {
               "id": "foglie-cadute",
@@ -1798,7 +1823,8 @@
               "id": "ha-lavato",
               "text": "Ha lavato la macchina.",
               "pt": "Lavou o carro.",
-              "query": "plain:washing car"
+              "query": "plain:washing car",
+              "center": 0.607
             },
             {
               "id": "ha-bevuto",
@@ -1816,7 +1842,8 @@
               "id": "ha-dipinto",
               "text": "Ha dipinto la porta.",
               "pt": "Pintou a porta.",
-              "query": "plain:painting wall roller"
+              "query": "plain:painting wall roller",
+              "prompt": "a freshly painted bright blue front door with a paint brush and an open paint can on the ground in front of it"
             }
           ]
         },
@@ -1848,8 +1875,7 @@
               "id": "aereo-partira",
               "text": "L'aereo partirà.",
               "pt": "O avião vai partir.",
-              "query": "passengers boarding airplane",
-              "focus": 0.7
+              "query": "passengers boarding airplane"
             },
             {
               "id": "si-sposeranno",
@@ -1879,7 +1905,8 @@
               "id": "saltera",
               "text": "Salterà.",
               "pt": "Vai pular.",
-              "query": "athlete about to jump"
+              "query": "athlete about to jump",
+              "prompt": "an athlete crouching at the edge of a long jump runway about to jump, ready position"
             },
             {
               "id": "mangera-mela",
@@ -1922,7 +1949,7 @@
               "text": "l'autunno",
               "pt": "o outono",
               "query": "autumn trees colorful",
-              "focus": 0.33
+              "center": 0.393
             },
             {
               "id": "inverno",
@@ -1958,7 +1985,8 @@
               "id": "vento",
               "text": "C'è vento.",
               "pt": "Está ventando.",
-              "query": "windy trees blowing"
+              "query": "windy trees blowing",
+              "center": 0.588
             },
             {
               "id": "nuvoloso",
@@ -2196,7 +2224,8 @@
               "id": "pizzeria",
               "text": "la pizzeria",
               "pt": "a pizzaria",
-              "query": "pizzeria interior oven"
+              "query": "pizzeria interior oven",
+              "center": 0.38
             },
             {
               "id": "gelateria",
@@ -2240,7 +2269,7 @@
               "text": "il tennis",
               "pt": "o tênis",
               "query": "tennis player",
-              "focus": 0.35
+              "center": 0.32
             },
             {
               "id": "nuoto",
@@ -2265,7 +2294,7 @@
               "text": "lo sci",
               "pt": "o esqui",
               "query": "alpine skier",
-              "focus": 0.65
+              "center": 0.6
             },
             {
               "id": "ciclismo",
@@ -2283,7 +2312,8 @@
               "id": "golf",
               "text": "il golf",
               "pt": "o golfe",
-              "query": "golf swing"
+              "query": "golf swing",
+              "center": 0.4
             },
             {
               "id": "boxe",
@@ -2320,7 +2350,7 @@
               "text": "È sorpresa.",
               "pt": "Está surpresa.",
               "query": "surprised woman",
-              "focus": 0.3
+              "center": 0.365
             },
             {
               "id": "ha-paura",
@@ -2333,7 +2363,7 @@
               "text": "Sono innamorati.",
               "pt": "Estão apaixonados.",
               "query": "couple in love",
-              "focus": 0.6
+              "center": 0.589
             },
             {
               "id": "annoiato",
@@ -2375,13 +2405,15 @@
               "id": "timido",
               "text": "È timido.",
               "pt": "É tímido.",
-              "query": "plain:shy child"
+              "query": "plain:shy child",
+              "center": 0.339
             },
             {
               "id": "urla",
               "text": "Urla.",
               "pt": "Grita.",
-              "query": "man shouting"
+              "query": "man shouting",
+              "center": 0.589
             }
           ]
         }
@@ -2460,7 +2492,8 @@
               "id": "panino",
               "text": "il panino",
               "pt": "o sanduíche",
-              "query": "panino sandwich"
+              "query": "plain:intitle:panino",
+              "prompt": "exactly one single Italian panino sandwich with ham and cheese on a wooden board, only one sandwich"
             },
             {
               "id": "patatine",
@@ -2491,7 +2524,8 @@
               "id": "coltello",
               "text": "il coltello",
               "pt": "a faca",
-              "query": "kitchen knife"
+              "query": "chef knife isolated",
+              "prompt": "exactly one single kitchen chef's knife lying on a wooden cutting board, only one knife"
             },
             {
               "id": "cucchiaio",
@@ -2503,7 +2537,8 @@
               "id": "bicchiere",
               "text": "il bicchiere",
               "pt": "o copo",
-              "query": "tumbler glass"
+              "query": "glass of water",
+              "prompt": "exactly one single clear drinking glass of water on a table, only one glass"
             },
             {
               "id": "tazza",
@@ -2521,7 +2556,8 @@
               "id": "bottiglia",
               "text": "la bottiglia",
               "pt": "a garrafa",
-              "query": "bottle"
+              "query": "glass bottle isolated",
+              "prompt": "exactly one single green glass bottle standing on a table, only one bottle"
             },
             {
               "id": "tovaglia",
@@ -2558,7 +2594,7 @@
               "text": "Il cameriere porta il menù.",
               "pt": "O garçom traz o cardápio.",
               "query": "waiter giving menu",
-              "focus": 0.68
+              "center": 0.633
             },
             {
               "id": "il-conto",
@@ -2578,14 +2614,14 @@
               "id": "pizzaiolo",
               "text": "il pizzaiolo",
               "pt": "o pizzaiolo",
-              "query": "pizza chef oven",
-              "focus": 0.6
+              "query": "pizza chef oven"
             },
             {
               "id": "taglia-pane",
               "text": "Lui taglia il pane.",
               "pt": "Ele corta o pão.",
-              "query": "cutting bread knife"
+              "query": "cutting bread knife",
+              "prompt": "a man slicing a loaf of bread with a bread knife on a wooden board in a kitchen"
             },
             {
               "id": "versa-vino",
@@ -2604,7 +2640,7 @@
               "text": "Lavano i piatti.",
               "pt": "Lavam a louça.",
               "query": "washing dishes sink",
-              "focus": 0.6
+              "prompt": "two people washing dishes together at a kitchen sink, one washing and one drying"
             },
             {
               "id": "legge-menu",
@@ -2616,7 +2652,8 @@
               "id": "paga-conto",
               "text": "Lei paga il conto.",
               "pt": "Ela paga a conta.",
-              "query": "paying bill restaurant"
+              "query": "paying bill restaurant",
+              "prompt": "a woman at a restaurant table paying the bill, handing her card to the waiter"
             },
             {
               "id": "bevono-vino",
@@ -2628,7 +2665,8 @@
               "id": "cuoco-zuppa",
               "text": "Il cuoco assaggia la zuppa.",
               "pt": "O cozinheiro prova a sopa.",
-              "query": "plain:chef cooking pot kitchen"
+              "query": "plain:chef cooking pot kitchen",
+              "prompt": "a chef in white uniform and hat tasting soup from a spoon over a pot on the stove"
             }
           ]
         },
@@ -2670,13 +2708,15 @@
               "id": "prende-il-sole",
               "text": "Prende il sole.",
               "pt": "Toma sol.",
-              "query": "sunbathing"
+              "query": "sunbathing",
+              "prompt": "one single person sunbathing, lying on a towel on the beach, eyes closed"
             },
             {
               "id": "nuota-mare",
               "text": "Nuota nel mare.",
               "pt": "Nada no mar.",
-              "query": "swimming in the sea"
+              "query": "swimming in the sea",
+              "prompt": "one single person swimming in the open sea, only one swimmer"
             },
             {
               "id": "castello-sabbia",
@@ -2812,14 +2852,14 @@
               "id": "divano",
               "text": "il divano",
               "pt": "o sofá",
-              "query": "plain:intitle:couch",
-              "focus": 0.7
+              "query": "plain:intitle:couch"
             },
             {
               "id": "sedia",
               "text": "la sedia",
               "pt": "a cadeira",
-              "query": "wooden chair"
+              "query": "wooden chair isolated",
+              "prompt": "exactly one single wooden chair standing in an empty room, only one chair"
             },
             {
               "id": "tavolo",
@@ -2831,8 +2871,7 @@
               "id": "lampada",
               "text": "la lampada",
               "pt": "a luminária",
-              "query": "table lamp",
-              "focus": 0.68
+              "query": "table lamp"
             },
             {
               "id": "armadio",
@@ -2844,7 +2883,8 @@
               "id": "frigorifero",
               "text": "il frigorifero",
               "pt": "a geladeira",
-              "query": "refrigerator kitchen"
+              "query": "refrigerator",
+              "prompt": "one single white refrigerator standing in a kitchen, the whole fridge visible, only one fridge"
             },
             {
               "id": "televisione",
@@ -2898,14 +2938,14 @@
               "id": "piede",
               "text": "il piede",
               "pt": "o pé",
-              "query": "human foot",
-              "focus": 0.35
+              "query": "human foot"
             },
             {
               "id": "occhi",
               "text": "gli occhi",
               "pt": "os olhos",
-              "query": "human eyes close up"
+              "query": "plain:human eyes close-up face",
+              "prompt": "close-up of a young woman's face looking straight at the camera, both eyes fully visible and symmetrical, framed from forehead to nose"
             },
             {
               "id": "bocca",
@@ -2918,7 +2958,7 @@
               "text": "il naso",
               "pt": "o nariz",
               "query": "plain:intitle:nose human",
-              "focus": 0.35
+              "center": 0.32
             },
             {
               "id": "orecchio",
@@ -2936,13 +2976,15 @@
               "id": "braccio",
               "text": "il braccio",
               "pt": "o braço",
-              "query": "plain:human arm"
+              "query": "plain:human arm",
+              "center": 0.607
             },
             {
               "id": "gamba",
               "text": "la gamba",
               "pt": "a perna",
-              "query": "plain:human leg"
+              "query": "plain:human leg",
+              "center": 0.6
             },
             {
               "id": "denti",
@@ -3003,8 +3045,7 @@
               "text": "Ha il braccio ingessato.",
               "pt": "Está com o braço engessado.",
               "query": "plain:intitle:arm cast",
-              "chunk": true,
-              "focus": 0.35
+              "chunk": true
             },
             {
               "id": "fa-ginnastica",
@@ -3078,7 +3119,7 @@
               "text": "il vulcano",
               "pt": "o vulcão",
               "query": "volcano",
-              "focus": 0.4
+              "center": 0.455
             },
             {
               "id": "cascata",
@@ -3090,7 +3131,8 @@
               "id": "isola",
               "text": "l'isola",
               "pt": "a ilha",
-              "query": "island"
+              "query": "island",
+              "center": 0.561
             },
             {
               "id": "cielo",
@@ -3145,7 +3187,7 @@
               "text": "la giraffa",
               "pt": "a girafa",
               "query": "giraffe",
-              "focus": 0.32
+              "center": 0.429
             },
             {
               "id": "scimmia",
@@ -3218,7 +3260,7 @@
               "text": "il mappamondo",
               "pt": "o globo",
               "query": "desk globe",
-              "focus": 0.75
+              "prompt": "one desk globe of the Earth on a stand on a wooden desk, the whole globe visible"
             },
             {
               "id": "bandiera",
@@ -3342,7 +3384,8 @@
               "id": "adolescente",
               "text": "un adolescente",
               "pt": "um adolescente",
-              "query": "teenager"
+              "query": "teenager",
+              "center": 0.62
             },
             {
               "id": "foglie-cadono",
@@ -3360,7 +3403,8 @@
               "id": "donna-incinta",
               "text": "una donna incinta",
               "pt": "uma mulher grávida",
-              "query": "plain:pregnant woman belly"
+              "query": "plain:pregnant woman belly",
+              "center": 0.589
             }
           ]
         }
@@ -3379,7 +3423,8 @@
               "id": "si-sveglia",
               "text": "Si sveglia.",
               "pt": "Acorda.",
-              "query": "alarm clock"
+              "query": "alarm clock",
+              "prompt": "a woman waking up in bed in the morning, stretching her arms, sunlight from the window"
             },
             {
               "id": "lava-denti",
@@ -3387,7 +3432,7 @@
               "pt": "Escova os dentes.",
               "query": "brushing teeth",
               "chunk": true,
-              "focus": 0.6
+              "center": 0.589
             },
             {
               "id": "doccia",
@@ -3399,7 +3444,8 @@
               "id": "si-veste",
               "text": "Si veste.",
               "pt": "Se veste.",
-              "query": "man buttoning shirt"
+              "query": "plain:man getting dressed shirt",
+              "prompt": "a man getting dressed in his bedroom, buttoning his shirt"
             },
             {
               "id": "colazione",
@@ -3423,13 +3469,15 @@
               "id": "esce-di-casa",
               "text": "Esce di casa.",
               "pt": "Sai de casa.",
-              "query": "woman leaving house"
+              "query": "plain:woman leaving house door",
+              "prompt": "a woman stepping out of her front door leaving home in the morning, closing the door behind her, bag on shoulder"
             },
             {
               "id": "beve-caffe",
               "text": "Beve il caffè.",
               "pt": "Bebe o café.",
-              "query": "woman drinking coffee morning"
+              "query": "woman drinking coffee morning",
+              "center": 0.456
             },
             {
               "id": "lava-faccia",
@@ -3447,7 +3495,8 @@
               "id": "spegne-sveglia",
               "text": "Spegne la sveglia.",
               "pt": "Desliga o despertador.",
-              "query": "plain:alarm clock"
+              "query": "plain:alarm clock",
+              "prompt": "a sleepy man in bed reaching out his hand to switch off a ringing alarm clock on the nightstand"
             }
           ]
         },
@@ -3478,7 +3527,7 @@
               "text": "gli occhiali",
               "pt": "os óculos",
               "query": "eyeglasses",
-              "focus": 0.35
+              "center": 0.363
             },
             {
               "id": "ombrello",
@@ -3490,7 +3539,8 @@
               "id": "spazzolino",
               "text": "lo spazzolino",
               "pt": "a escova de dentes",
-              "query": "toothbrush"
+              "query": "toothbrush isolated",
+              "prompt": "close-up of exactly one single toothbrush with blue bristles, filling most of the frame, on a white bathroom sink"
             },
             {
               "id": "asciugamano",
@@ -3514,13 +3564,15 @@
               "id": "caricabatterie",
               "text": "il caricabatterie",
               "pt": "o carregador",
-              "query": "phone charger cable"
+              "query": "phone charger cable",
+              "center": 0.32
             },
             {
               "id": "dentifricio",
               "text": "il dentifricio",
               "pt": "a pasta de dente",
-              "query": "plain:toothpaste on toothbrush"
+              "query": "plain:toothpaste on toothbrush",
+              "center": 0.589
             },
             {
               "id": "fazzoletto",
@@ -3540,13 +3592,14 @@
               "pt": "Limpa o chão.",
               "query": "mopping floor",
               "chunk": true,
-              "focus": 0.6
+              "center": 0.6
             },
             {
               "id": "stira",
               "text": "Stira la camicia.",
               "pt": "Passa a camisa.",
-              "query": "ironing shirt"
+              "query": "ironing shirt",
+              "prompt": "a woman ironing a white shirt on an ironing board"
             },
             {
               "id": "bucato",
@@ -3564,13 +3617,15 @@
               "id": "innaffia",
               "text": "Innaffia le piante.",
               "pt": "Rega as plantas.",
-              "query": "watering can"
+              "query": "watering can",
+              "prompt": "a woman watering potted plants with a watering can"
             },
             {
               "id": "fa-il-letto",
               "text": "Fa il letto.",
               "pt": "Arruma a cama.",
-              "query": "plain:intitle:bed sheets"
+              "query": "plain:intitle:bed sheets",
+              "prompt": "a man making the bed, spreading the duvet smoothly over the bed"
             },
             {
               "id": "aspirapolvere",
@@ -3583,19 +3638,22 @@
               "id": "apparecchia",
               "text": "Apparecchia la tavola.",
               "pt": "Põe a mesa.",
-              "query": "setting the table"
+              "query": "setting the table",
+              "prompt": "a woman setting the table, placing plates and glasses on a dining table"
             },
             {
               "id": "stende-bucato",
               "text": "Stende il bucato.",
               "pt": "Estende a roupa.",
-              "query": "hanging laundry clothesline"
+              "query": "hanging laundry clothesline",
+              "center": 0.65
             },
             {
               "id": "fa-la-spesa",
               "text": "Fa la spesa.",
               "pt": "Faz compras.",
-              "query": "woman shopping supermarket aisle"
+              "query": "woman shopping supermarket aisle",
+              "prompt": "a woman pushing a shopping cart in a supermarket aisle, taking a product from the shelf"
             },
             {
               "id": "lava-finestre",
@@ -3607,7 +3665,8 @@
               "id": "taglia-erba",
               "text": "Taglia l'erba.",
               "pt": "Corta a grama.",
-              "query": "lawn mowing"
+              "query": "lawn mowing",
+              "center": 0.661
             }
           ]
         },
@@ -3632,20 +3691,21 @@
               "text": "Spegne la luce.",
               "pt": "Apaga a luz.",
               "query": "light switch",
-              "chunk": true
+              "chunk": true,
+              "prompt": "a hand pressing a light switch on a wall, turning off the light"
             },
             {
               "id": "dorme",
               "text": "Dorme.",
               "pt": "Dorme.",
-              "query": "plain:intitle:sleeping man",
-              "focus": 0.4
+              "query": "plain:intitle:sleeping man"
             },
             {
               "id": "ascolta-musica",
               "text": "Ascolta la musica.",
               "pt": "Escuta música.",
-              "query": "listening music headphones"
+              "query": "listening music headphones",
+              "prompt": "a young man listening to music with headphones, eyes closed, enjoying it"
             },
             {
               "id": "videogiochi",
@@ -3665,7 +3725,7 @@
               "text": "Scrive un messaggio.",
               "pt": "Escreve uma mensagem.",
               "query": "texting smartphone",
-              "focus": 0.35
+              "center": 0.34
             },
             {
               "id": "chiude-porta",
@@ -3745,7 +3805,7 @@
               "text": "il benzinaio",
               "pt": "o posto de gasolina",
               "query": "gas station",
-              "focus": 0.3
+              "center": 0.43
             },
             {
               "id": "parcheggio",
@@ -3806,7 +3866,7 @@
               "text": "la conferenza",
               "pt": "a conferência",
               "query": "conference audience speaker",
-              "focus": 0.6
+              "center": 0.544
             },
             {
               "id": "festival",
@@ -3867,33 +3927,34 @@
               "text": "Il gatto è sul tavolo.",
               "pt": "O gato está sobre a mesa.",
               "query": "cat on table",
-              "focus": 0.4
+              "center": 0.411
             },
             {
               "id": "cane-sotto",
               "text": "Il cane è sul divano.",
               "pt": "O cachorro está no sofá.",
               "query": "plain:intitle:dog lying",
-              "focus": 0.65
+              "center": 0.42
             },
             {
               "id": "gatto-scatola",
               "text": "Il gatto è nella scatola.",
               "pt": "O gato está na caixa.",
-              "query": "cat in cardboard box",
-              "focus": 0.35
+              "query": "cat in cardboard box"
             },
             {
               "id": "dietro-albero",
               "text": "Il bambino è dietro l'albero.",
               "pt": "O menino está atrás da árvore.",
-              "query": "plain:intitle:behind tree child"
+              "query": "plain:child hiding behind tree",
+              "prompt": "a little boy hiding behind the trunk of a big tree in a park, peeking out from behind it"
             },
             {
               "id": "davanti-casa",
               "text": "La macchina è davanti alla casa.",
               "pt": "O carro está na frente da casa.",
-              "query": "car parked in front of house"
+              "query": "car parked in front of house",
+              "prompt": "exactly one single car parked in front of a house, only one car"
             },
             {
               "id": "libri-scaffale",
@@ -3907,7 +3968,8 @@
               "text": "Il quadro è sul muro.",
               "pt": "O quadro está na parede.",
               "query": "plain:intitle:paintings on wall",
-              "chunk": true
+              "chunk": true,
+              "prompt": "one framed painting hanging on a plain empty wall, only one picture"
             },
             {
               "id": "tra-due",
@@ -3919,25 +3981,29 @@
               "id": "gatto-sotto",
               "text": "Il gatto è sotto il tavolo.",
               "pt": "O gato está debaixo da mesa.",
-              "query": "plain:cat under table"
+              "query": "plain:cat under table",
+              "center": 0.393
             },
             {
               "id": "cane-cuccia",
               "text": "Il cane è nella cuccia.",
               "pt": "O cachorro está na casinha.",
-              "query": "plain:dog in doghouse"
+              "query": "plain:dog lying in kennel",
+              "prompt": "a friendly dog lying inside a classic wooden dog house with a pitched red roof and an arched doorway, the dog's head poking out of the doorway, in a garden"
             },
             {
               "id": "mela-cestino",
               "text": "La mela è nel cestino.",
               "pt": "A maçã está na cesta.",
-              "query": "apples in basket"
+              "query": "plain:one apple in basket",
+              "prompt": "exactly one single red apple inside an empty wicker basket, only one apple"
             },
             {
               "id": "libro-sedia",
               "text": "Il libro è sulla sedia.",
               "pt": "O livro está na cadeira.",
-              "query": "plain:book on wooden chair"
+              "query": "plain:book on chair",
+              "prompt": "one closed book lying on the seat of an empty wooden chair, no people"
             }
           ]
         },
@@ -3949,9 +4015,9 @@
               "id": "spedisce-pacco",
               "text": "Lui spedisce un pacco.",
               "pt": "Ele envia um pacote.",
-              "query": "plain:intitle:post office counter",
+              "query": "plain:man post office parcel",
               "chunk": true,
-              "focus": 0.65
+              "prompt": "a man at a post office counter handing a cardboard parcel to the clerk to send it"
             },
             {
               "id": "francobollo",
@@ -3976,7 +4042,7 @@
               "text": "Lei preleva i soldi.",
               "pt": "Ela saca dinheiro.",
               "query": "plain:intitle:using ATM",
-              "focus": 0.6
+              "center": 0.544
             },
             {
               "id": "monete",
@@ -4045,7 +4111,7 @@
               "pt": "a Torre de Pisa",
               "query": "leaning tower of pisa",
               "chunk": true,
-              "focus": 0.33
+              "center": 0.34
             },
             {
               "id": "duomo",
@@ -4059,7 +4125,7 @@
               "text": "la gondola",
               "pt": "a gôndola",
               "query": "gondola venice",
-              "focus": 0.4
+              "center": 0.429
             },
             {
               "id": "trevi",
@@ -4086,7 +4152,7 @@
               "text": "il faro",
               "pt": "o farol",
               "query": "lighthouse",
-              "focus": 0.35
+              "center": 0.357
             },
             {
               "id": "ponte-vecchio",
@@ -4135,7 +4201,8 @@
               "id": "souvenir",
               "text": "Compra un souvenir.",
               "pt": "Compra uma lembrança.",
-              "query": "souvenir shop"
+              "query": "souvenir shop",
+              "prompt": "a tourist at a souvenir shop counter buying a small snow globe souvenir, shelves full of souvenirs and postcards behind"
             },
             {
               "id": "visitano-museo",
@@ -4166,7 +4233,8 @@
               "id": "cartolina",
               "text": "Scrive una cartolina.",
               "pt": "Escreve um cartão-postal.",
-              "query": "postcard"
+              "query": "postcard",
+              "prompt": "a woman sitting at a cafe table writing a postcard with a pen"
             },
             {
               "id": "mangiano-gelato",
@@ -4208,8 +4276,7 @@
               "id": "scivolo",
               "text": "lo scivolo",
               "pt": "o escorregador",
-              "query": "playground slide",
-              "focus": 0.35
+              "query": "playground slide"
             },
             {
               "id": "picnic",
@@ -4221,13 +4288,15 @@
               "id": "aquilone",
               "text": "l'aquilone",
               "pt": "a pipa",
-              "query": "kite flying"
+              "query": "kite flying sky",
+              "prompt": "exactly one single colorful kite flying in a blue sky, only one kite"
             },
             {
               "id": "pesca",
               "text": "Pesca nel lago.",
               "pt": "Pesca no lago.",
-              "query": "fishing lake"
+              "query": "fishing lake",
+              "center": 0.429
             },
             {
               "id": "giostra",
@@ -4251,7 +4320,8 @@
               "id": "mongolfiera",
               "text": "la mongolfiera",
               "pt": "o balão",
-              "query": "hot air balloon"
+              "query": "hot air balloon",
+              "center": 0.633
             },
             {
               "id": "trampolino",
@@ -4313,8 +4383,7 @@
               "id": "facchino",
               "text": "il facchino",
               "pt": "o carregador",
-              "query": "hotel porter luggage",
-              "focus": 0.35
+              "query": "hotel porter luggage"
             },
             {
               "id": "balcone",
@@ -4351,7 +4420,8 @@
               "id": "campanello-hotel",
               "text": "il campanello",
               "pt": "a campainha",
-              "query": "plain:hotel reception bell"
+              "query": "plain:intitle:service bell",
+              "prompt": "close-up of one single shiny silver service bell on a hotel reception desk, filling most of the frame"
             }
           ]
         }
@@ -4370,28 +4440,29 @@
               "id": "pompiere",
               "text": "il pompiere",
               "pt": "o bombeiro",
-              "query": "firefighter"
+              "query": "firefighter",
+              "center": 0.423
             },
             {
               "id": "pilota",
               "text": "il pilota",
               "pt": "o piloto",
               "query": "airline pilot cockpit",
-              "focus": 0.33
+              "center": 0.32
             },
             {
               "id": "infermiera",
               "text": "l'infermiera",
               "pt": "a enfermeira",
               "query": "nurse hospital",
-              "focus": 0.4
+              "center": 0.6
             },
             {
               "id": "veterinario",
               "text": "il veterinario",
               "pt": "o veterinário",
               "query": "veterinarian dog",
-              "focus": 0.35
+              "center": 0.429
             },
             {
               "id": "giardiniere",
@@ -4421,13 +4492,15 @@
               "id": "macellaio",
               "text": "il macellaio",
               "pt": "o açougueiro",
-              "query": "butcher cutting meat shop"
+              "query": "butcher cutting meat shop",
+              "center": 0.589
             },
             {
               "id": "fotografo",
               "text": "il fotografo",
               "pt": "o fotógrafo",
-              "query": "plain:photographer camera"
+              "query": "plain:photographer camera",
+              "center": 0.589
             },
             {
               "id": "elettricista",
@@ -4439,7 +4512,8 @@
               "id": "tassista",
               "text": "il tassista",
               "pt": "o taxista",
-              "query": "taxi driver"
+              "query": "taxi driver",
+              "center": 0.633
             }
           ]
         },
@@ -4469,7 +4543,8 @@
               "id": "imbianchino",
               "text": "l'imbianchino",
               "pt": "o pintor de paredes",
-              "query": "painting wall roller"
+              "query": "painting wall roller",
+              "center": 0.643
             },
             {
               "id": "falegname",
@@ -4481,25 +4556,29 @@
               "id": "sarta",
               "text": "la sarta",
               "pt": "a costureira",
-              "query": "seamstress sewing machine"
+              "query": "seamstress sewing machine",
+              "center": 0.589
             },
             {
               "id": "panettiere",
               "text": "il panettiere",
               "pt": "o padeiro",
-              "query": "baker bread oven"
+              "query": "baker bread oven",
+              "center": 0.653
             },
             {
               "id": "poliziotto",
               "text": "il poliziotto",
               "pt": "o policial",
-              "query": "police officer"
+              "query": "police officer portrait",
+              "prompt": "portrait of one single police officer in uniform standing on a city street, only one person"
             },
             {
               "id": "avvocato",
               "text": "l'avvocato",
               "pt": "o advogado",
-              "query": "plain:lawyer"
+              "query": "plain:lawyer",
+              "center": 0.543
             },
             {
               "id": "soldato",
@@ -4531,13 +4610,14 @@
               "pt": "Toca violão.",
               "query": "playing guitar",
               "chunk": true,
-              "focus": 0.4
+              "center": 0.394
             },
             {
               "id": "pianoforte",
               "text": "Suona il pianoforte.",
               "pt": "Toca piano.",
-              "query": "playing piano"
+              "query": "playing piano",
+              "center": 0.6
             },
             {
               "id": "giardinaggio",
@@ -4591,7 +4671,8 @@
               "id": "scala-montagna",
               "text": "Scala la montagna.",
               "pt": "Escala a montanha.",
-              "query": "plain:rock climbing"
+              "query": "rock climber mountain",
+              "prompt": "a mountaineer with rope and helmet climbing a steep rocky mountain face"
             },
             {
               "id": "gioca-bowling",
@@ -4615,8 +4696,7 @@
               "id": "batteria",
               "text": "la batteria",
               "pt": "a bateria",
-              "query": "drum kit",
-              "focus": 0.65
+              "query": "drum kit"
             },
             {
               "id": "tromba",
@@ -4653,7 +4733,7 @@
               "text": "il sassofono",
               "pt": "o saxofone",
               "query": "saxophone",
-              "focus": 0.6
+              "center": 0.607
             },
             {
               "id": "arpa",
@@ -4677,7 +4757,8 @@
               "id": "direttore",
               "text": "il direttore d'orchestra",
               "pt": "o maestro",
-              "query": "plain:orchestra conductor"
+              "query": "plain:orchestra conductor",
+              "center": 0.589
             }
           ]
         }
@@ -4796,14 +4877,14 @@
               "text": "il maiale",
               "pt": "o porco",
               "query": "pig",
-              "focus": 0.65
+              "center": 0.571
             },
             {
               "id": "gallina",
               "text": "la gallina",
               "pt": "a galinha",
               "query": "chicken hen",
-              "focus": 0.35
+              "center": 0.34
             },
             {
               "id": "trattore",
@@ -4827,13 +4908,15 @@
               "id": "capra",
               "text": "la capra",
               "pt": "a cabra",
-              "query": "goat"
+              "query": "goat",
+              "center": 0.583
             },
             {
               "id": "asino",
               "text": "l'asino",
               "pt": "o burro",
-              "query": "donkey"
+              "query": "donkey",
+              "center": 0.4
             },
             {
               "id": "anatra",
@@ -4857,7 +4940,8 @@
               "id": "martello",
               "text": "il martello",
               "pt": "o martelo",
-              "query": "hammer tool"
+              "query": "hammer tool",
+              "center": 0.589
             },
             {
               "id": "cacciavite",
@@ -4882,7 +4966,7 @@
               "text": "le forbici",
               "pt": "a tesoura",
               "query": "scissors",
-              "focus": 0.6
+              "center": 0.6
             },
             {
               "id": "trapano",
@@ -4901,8 +4985,7 @@
               "text": "Ripara il rubinetto.",
               "pt": "Conserta a torneira.",
               "query": "plumber",
-              "chunk": true,
-              "focus": 0.65
+              "chunk": true
             },
             {
               "id": "sega",
@@ -4963,13 +5046,15 @@
               "id": "apre-finestra",
               "text": "La finestra è aperta.",
               "pt": "A janela está aberta.",
-              "query": "woman at open window"
+              "query": "woman at open window",
+              "prompt": "one old wooden window with white frames wide open, both shutters swung outward, on a rustic house wall"
             },
             {
               "id": "campanello",
               "text": "Suona il campanello.",
               "pt": "Toca a campainha.",
-              "query": "doorbell"
+              "query": "doorbell",
+              "center": 0.411
             },
             {
               "id": "fiori-balcone",
@@ -4981,14 +5066,14 @@
               "id": "porta-cane",
               "text": "Porta a spasso il cane.",
               "pt": "Passeia com o cachorro.",
-              "query": "walking the dog leash",
-              "focus": 0.6
+              "query": "walking the dog leash"
             },
             {
               "id": "postino-posta",
               "text": "Il postino porta la posta.",
               "pt": "O carteiro traz a correspondência.",
-              "query": "plain:postman"
+              "query": "plain:postman",
+              "prompt": "a mailman in uniform delivering letters into a house mailbox"
             },
             {
               "id": "giocano-pallone",
@@ -5000,7 +5085,8 @@
               "id": "gatto-tetto",
               "text": "Il gatto è sul tetto.",
               "pt": "O gato está no telhado.",
-              "query": "cat on roof"
+              "query": "cat on roof",
+              "center": 0.411
             },
             {
               "id": "vicino-erba",
@@ -5067,7 +5153,8 @@
               "id": "stivali",
               "text": "gli stivali",
               "pt": "as botas",
-              "query": "boots"
+              "query": "pair of leather boots",
+              "prompt": "a pair of brown leather boots, two boots side by side on a wooden floor"
             },
             {
               "id": "braccialetto",
@@ -5116,15 +5203,14 @@
               "id": "lava-mani",
               "text": "Si lava le mani.",
               "pt": "Lava as mãos.",
-              "query": "washing hands",
-              "focus": 0.4
+              "query": "washing hands"
             },
             {
               "id": "profumo",
               "text": "il profumo",
               "pt": "o perfume",
               "query": "perfume bottle",
-              "focus": 0.3
+              "prompt": "exactly one single glass perfume bottle on a plain light background, only one bottle"
             },
             {
               "id": "specchio",
@@ -5161,7 +5247,8 @@
               "id": "asciuga-capelli",
               "text": "Si asciuga i capelli.",
               "pt": "Seca o cabelo.",
-              "query": "woman blow drying hair"
+              "query": "woman blow drying hair",
+              "prompt": "a woman drying her hair with a hair dryer"
             },
             {
               "id": "rasoio",
@@ -5191,7 +5278,8 @@
               "id": "medita",
               "text": "Medita.",
               "pt": "Medita.",
-              "query": "meditation"
+              "query": "meditation",
+              "center": 0.411
             },
             {
               "id": "corre-parco",
@@ -5203,20 +5291,22 @@
               "id": "palestra",
               "text": "Va in palestra.",
               "pt": "Vai à academia.",
-              "query": "plain:intitle:fitness centre"
+              "query": "plain:intitle:fitness centre",
+              "prompt": "a man with a sports bag walking into a gym, dumbbells, treadmills and weight machines clearly visible around him"
             },
             {
               "id": "beve-acqua",
               "text": "Beve molta acqua.",
               "pt": "Bebe muita água.",
-              "query": "woman drinking glass of water"
+              "query": "woman drinking glass of water",
+              "center": 0.411
             },
             {
               "id": "stretching",
               "text": "Fa stretching.",
               "pt": "Faz alongamento.",
               "query": "woman stretching legs",
-              "focus": 0.6
+              "center": 0.589
             },
             {
               "id": "massaggio",
@@ -5234,13 +5324,15 @@
               "id": "nuota-piscina",
               "text": "Nuota in piscina.",
               "pt": "Nada na piscina.",
-              "query": "swimmer pool lane"
+              "query": "swimmer pool lane",
+              "prompt": "one single swimmer doing front crawl in an indoor swimming pool lane, seen from the side, lane ropes visible"
             },
             {
               "id": "mangia-frutta",
               "text": "Mangia la frutta.",
               "pt": "Come frutas.",
-              "query": "woman eating apple"
+              "query": "woman eating apple",
+              "prompt": "a woman eating fruit, taking a bite of an apple, a bowl of fruit in front of her"
             },
             {
               "id": "flessioni",
@@ -5283,7 +5375,7 @@
               "text": "Porta gli occhiali.",
               "pt": "Usa óculos.",
               "query": "person wearing glasses",
-              "focus": 0.65
+              "center": 0.62
             },
             {
               "id": "occhi-azzurri",
@@ -5301,7 +5393,8 @@
               "id": "capelli-lunghi",
               "text": "Ha i capelli lunghi.",
               "pt": "Tem cabelo comprido.",
-              "query": "long hair woman back"
+              "query": "long hair woman back",
+              "center": 0.589
             },
             {
               "id": "lentiggini",
@@ -5319,7 +5412,8 @@
               "id": "capelli-rossi",
               "text": "Ha i capelli rossi.",
               "pt": "Tem cabelo ruivo.",
-              "query": "red hair portrait"
+              "query": "red-haired woman portrait",
+              "prompt": "portrait of one single woman with long red hair, only one person"
             },
             {
               "id": "baffi",
@@ -5331,7 +5425,8 @@
               "id": "trecce",
               "text": "Ha le trecce.",
               "pt": "Tem tranças.",
-              "query": "girl braids hairstyle"
+              "query": "girl braids hairstyle",
+              "center": 0.6
             }
           ]
         }
@@ -5374,13 +5469,15 @@
               "id": "camion",
               "text": "il camion",
               "pt": "o caminhão",
-              "query": "truck"
+              "query": "truck",
+              "center": 0.563
             },
             {
               "id": "gru",
               "text": "la gru",
               "pt": "o guindaste",
-              "query": "construction crane"
+              "query": "construction crane",
+              "prompt": "one single tall construction crane on a building site, the whole crane visible"
             },
             {
               "id": "container",
@@ -5392,8 +5489,7 @@
               "id": "casco",
               "text": "il casco",
               "pt": "o capacete",
-              "query": "hard hat",
-              "focus": 0.6
+              "query": "hard hat"
             },
             {
               "id": "carrello-elevatore",
@@ -5405,7 +5501,8 @@
               "id": "operaio",
               "text": "l'operaio",
               "pt": "o operário",
-              "query": "plain:construction worker"
+              "query": "plain:construction worker",
+              "center": 0.678
             },
             {
               "id": "ruspa",
@@ -5430,7 +5527,8 @@
               "text": "Firmano il contratto.",
               "pt": "Assinam o contrato.",
               "query": "signing contract pen",
-              "chunk": true
+              "chunk": true,
+              "prompt": "two business people signing a contract at a table, one holding a pen over the paper"
             },
             {
               "id": "grafico",
@@ -5442,7 +5540,8 @@
               "id": "stampante",
               "text": "la stampante",
               "pt": "a impressora",
-              "query": "laser printer"
+              "query": "inkjet printer",
+              "prompt": "exactly one single office printer on a desk, printing a sheet of paper, only one printer"
             },
             {
               "id": "biglietto-visita",
@@ -5466,8 +5565,7 @@
               "id": "valigetta",
               "text": "la valigetta",
               "pt": "a maleta",
-              "query": "briefcase",
-              "focus": 0.35
+              "query": "briefcase"
             },
             {
               "id": "videochiamata",
@@ -5524,7 +5622,7 @@
               "pt": "as turbinas eólicas",
               "query": "wind turbines",
               "chunk": true,
-              "focus": 0.3
+              "center": 0.367
             },
             {
               "id": "pannelli-solari",
@@ -5605,7 +5703,8 @@
               "id": "caricano",
               "text": "Caricano il camion.",
               "pt": "Carregam o caminhão.",
-              "query": "loading truck"
+              "query": "loading truck",
+              "center": 0.588
             },
             {
               "id": "merci",
@@ -5642,7 +5741,8 @@
               "id": "cassiere",
               "text": "il cassiere",
               "pt": "o caixa",
-              "query": "plain:supermarket cashier"
+              "query": "plain:supermarket cashier",
+              "prompt": "a male cashier at a supermarket checkout counter scanning a product with a barcode scanner, seen from the customer side, conveyor belt with groceries"
             },
             {
               "id": "mercato-pesce",
@@ -5661,7 +5761,8 @@
               "id": "treno-merci",
               "text": "il treno merci",
               "pt": "o trem de carga",
-              "query": "freight train"
+              "query": "freight train",
+              "center": 0.393
             }
           ]
         }
@@ -5687,7 +5788,7 @@
               "text": "la scultura",
               "pt": "a escultura",
               "query": "marble statue sculpture",
-              "focus": 0.4
+              "center": 0.589
             },
             {
               "id": "dipinge",
@@ -5760,7 +5861,8 @@
               "id": "microscopio",
               "text": "il microscopio",
               "pt": "o microscópio",
-              "query": "microscope laboratory"
+              "query": "microscope laboratory",
+              "prompt": "one single laboratory microscope on a white table, only the microscope"
             },
             {
               "id": "telescopio",
@@ -5772,7 +5874,8 @@
               "id": "provetta",
               "text": "la provetta",
               "pt": "o tubo de ensaio",
-              "query": "test tubes"
+              "query": "test tube laboratory",
+              "prompt": "exactly one single glass test tube with blue liquid held in a laboratory test tube clamp, only one tube"
             },
             {
               "id": "esperimento",
@@ -5790,7 +5893,8 @@
               "id": "magnete",
               "text": "la calamita",
               "pt": "o ímã",
-              "query": "horseshoe magnet"
+              "query": "horseshoe magnet",
+              "center": 0.426
             },
             {
               "id": "calcolatrice",
@@ -5815,7 +5919,8 @@
               "text": "la lente d'ingrandimento",
               "pt": "a lupa",
               "query": "magnifying glass",
-              "chunk": true
+              "chunk": true,
+              "center": 0.575
             },
             {
               "id": "fossile",
@@ -5851,7 +5956,8 @@
               "id": "esame",
               "text": "l'esame",
               "pt": "a prova",
-              "query": "exam students writing"
+              "query": "exam students writing",
+              "center": 0.607
             },
             {
               "id": "professore",
@@ -5947,7 +6053,8 @@
               "id": "burattino",
               "text": "il burattino",
               "pt": "o fantoche",
-              "query": "marionette puppet"
+              "query": "plain:intitle:Pinocchio marionette",
+              "prompt": "exactly one single wooden string marionette puppet hanging, only one puppet"
             },
             {
               "id": "poesia",
@@ -5983,7 +6090,8 @@
               "id": "ballerina",
               "text": "la ballerina",
               "pt": "a bailarina",
-              "query": "ballerina"
+              "query": "ballerina pointe solo",
+              "prompt": "one single ballerina in a white tutu dancing on pointe on a stage, only one dancer"
             }
           ]
         }
@@ -6033,15 +6141,14 @@
               "text": "l'estintore",
               "pt": "o extintor",
               "query": "fire extinguisher",
-              "focus": 0.8
+              "center": 0.72
             },
             {
               "id": "pronto-soccorso",
               "text": "il pronto soccorso",
               "pt": "o pronto-socorro",
               "query": "emergency department entrance sign hospital",
-              "chunk": true,
-              "focus": 0.3
+              "chunk": true
             },
             {
               "id": "uscita",
@@ -6090,13 +6197,15 @@
               "id": "benda",
               "text": "la benda",
               "pt": "a atadura",
-              "query": "bandage wrapped arm"
+              "query": "bandage wrapped arm",
+              "center": 0.59
             },
             {
               "id": "stampella",
               "text": "le stampelle",
               "pt": "as muletas",
-              "query": "crutches"
+              "query": "crutches",
+              "center": 0.571
             },
             {
               "id": "sedia-rotelle",
@@ -6132,13 +6241,15 @@
               "id": "defibrillatore",
               "text": "il defibrillatore",
               "pt": "o desfibrilador",
-              "query": "defibrillator AED"
+              "query": "defibrillator AED",
+              "center": 0.6
             },
             {
               "id": "mascherina",
               "text": "la mascherina",
               "pt": "a máscara",
-              "query": "surgical mask"
+              "query": "surgical mask",
+              "center": 0.429
             },
             {
               "id": "pomata",
@@ -6200,7 +6311,7 @@
               "text": "la frana",
               "pt": "o deslizamento",
               "query": "landslide",
-              "focus": 0.35
+              "center": 0.411
             },
             {
               "id": "nebbia",
@@ -6249,21 +6360,24 @@
               "id": "poliziotto-aiuta",
               "text": "Il poliziotto aiuta il turista.",
               "pt": "O policial ajuda o turista.",
-              "query": "police officer helping"
+              "query": "police officer helping",
+              "center": 0.589
             },
             {
               "id": "bagnino",
               "text": "Il bagnino salva un nuotatore.",
               "pt": "O salva-vidas resgata um nadador.",
               "query": "lifeguard rescue swimmer",
-              "chunk": true
+              "chunk": true,
+              "prompt": "a lifeguard in red pulling a struggling swimmer out of the sea to rescue him"
             },
             {
               "id": "spengono-fuoco",
               "text": "I pompieri spengono il fuoco.",
               "pt": "Os bombeiros apagam o fogo.",
               "query": "firefighters hose",
-              "chunk": true
+              "chunk": true,
+              "center": 0.34
             },
             {
               "id": "evacuano",
@@ -6295,13 +6409,15 @@
               "id": "chiama-ambulanza",
               "text": "Chiama l'ambulanza.",
               "pt": "Chama a ambulância.",
-              "query": "plain:ambulance emergency"
+              "query": "plain:ambulance emergency",
+              "prompt": "a woman on the street calling an ambulance on her phone, worried, the ambulance arriving behind her"
             },
             {
               "id": "cane-cerca",
               "text": "Il cane cerca le persone.",
               "pt": "O cão procura as pessoas.",
-              "query": "search and rescue dog"
+              "query": "search and rescue dog",
+              "center": 0.42
             },
             {
               "id": "pompiere-scala",
@@ -6357,8 +6473,7 @@
               "id": "nonno",
               "text": "il nonno",
               "pt": "o avô",
-              "query": "grandfather portrait",
-              "focus": 0.4
+              "query": "grandfather portrait"
             },
             {
               "id": "nonna",
@@ -6445,7 +6560,8 @@
               "id": "bocce",
               "text": "le bocce",
               "pt": "a bocha",
-              "query": "bocce balls game"
+              "query": "plain:intitle:boules petanque",
+              "prompt": "several bocce balls on a gravel court with the small target ball"
             },
             {
               "id": "sagra",
@@ -6589,8 +6705,7 @@
               "id": "coniglio",
               "text": "il coniglio",
               "pt": "o coelho",
-              "query": "rabbit",
-              "focus": 0.35
+              "query": "rabbit"
             },
             {
               "id": "pesce-rosso",
@@ -6608,7 +6723,8 @@
               "id": "cuccia",
               "text": "la cuccia",
               "pt": "a casinha de cachorro",
-              "query": "dog house"
+              "query": "wooden dog kennel",
+              "prompt": "one empty classic wooden dog house with a pitched red roof and an arched doorway, standing on the grass in a garden"
             },
             {
               "id": "accarezza",

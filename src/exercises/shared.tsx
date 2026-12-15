@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { concept, imageUrl } from '../lib/course';
 import { say } from '../lib/audio';
 import type { Screen, ScreenResult } from '../types';
@@ -35,7 +35,6 @@ export function PhotoCard({
   id, caption, onClick, mark, audio = true, big = false, index,
 }: { id: string; caption?: string | null; onClick?: () => void; mark?: Mark; audio?: boolean; big?: boolean; index?: number }) {
   const [loaded, setLoaded] = useState(false);
-  const img = useFocus(concept(id).focus);
   return (
     <div
       className={`card ${onClick ? 'card--clickable' : ''} ${mark ? `card--${mark}` : ''} ${big ? 'card--big' : ''}`}
@@ -51,38 +50,14 @@ export function PhotoCard({
         </div>
       )}
       <div className={`card__photo ${loaded ? 'is-loaded' : ''}`}>
-        <img ref={img} src={imageUrl(id)} alt="" draggable={false} onLoad={() => setLoaded(true)} />
+        <img className="card__fill" src={imageUrl(id)} alt="" aria-hidden draggable={false} />
+        <img className="card__img" src={imageUrl(id)} alt="" draggable={false} onLoad={() => setLoaded(true)} />
         {index !== undefined && <kbd className="card__key">{index + 1}</kbd>}
         {mark === 'right' && <span className="card__badge card__badge--right"><CheckIcon /></span>}
         {mark === 'wrong' && <span className="card__badge card__badge--wrong"><CrossIcon /></span>}
       </div>
     </div>
   );
-}
-
-/**
- * Narrow cards (phones) show only the middle of a photo. `focus` says where the subject is (0 = left, 1 = right):
- * the visible part is slid so the subject sits in the middle of the card.
- */
-function useFocus(focus = 0.5) {
-  const ref = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || focus === 0.5) return;
-    const place = () => {
-      const { clientWidth: w, clientHeight: h, naturalWidth: nw, naturalHeight: nh } = el;
-      if (!w || !h || !nw || !nh) return;
-      const shown = w / h / (nw / nh); // part of the photo's width that fits in the card
-      const x = shown >= 1 ? 0.5 : Math.min(1, Math.max(0, (focus - shown / 2) / (1 - shown)));
-      el.style.objectPosition = `${(x * 100).toFixed(1)}% 50%`;
-    };
-    const ro = new ResizeObserver(place);
-    ro.observe(el);
-    el.addEventListener('load', place);
-    place();
-    return () => (ro.disconnect(), el.removeEventListener('load', place));
-  }, [focus]);
-  return ref;
 }
 
 /** Number keys 1..n pick an option. */

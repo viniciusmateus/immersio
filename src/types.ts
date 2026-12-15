@@ -3,11 +3,12 @@ export interface Concept {
   text: string; // target-language phrase
   pt: string; // translation (only shown on demand)
   query?: string; // image search term (build scripts only)
+  prompt?: string; // when set, the picture is generated from this description (scripts/generate.py)
   voice?: string;
   /** Fixed expression or compound name ("Come stai?", "il pronto soccorso"): taught as one piece, may bring several new words. */
   chunk?: boolean;
-  /** Where the subject is in the photo, 0 = left edge, 1 = right edge (default 0.5): narrow cards keep it in view. */
-  focus?: number;
+  /** Where the subject is in the original photo, 0 = left edge, 1 = right edge (build scripts only): the 4:3 crop is centred on it. */
+  center?: number;
 }
 
 export interface Lesson {

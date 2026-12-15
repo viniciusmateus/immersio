@@ -1,8 +1,8 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
-/** Course files: drop the fields only the media scripts read (image search, TTS voice, the one-new-word exemption). */
-const SCRIPT_ONLY = new Set(['query', 'voice', 'chunk'])
+/** Course files: drop the fields only the media scripts read (image search or generation prompt, photo centre, TTS voice, the one-new-word exemption). */
+const SCRIPT_ONLY = new Set(['query', 'prompt', 'center', 'voice', 'chunk'])
 const courseForApp = (): Plugin => ({
   name: 'course-for-app',
   enforce: 'pre',

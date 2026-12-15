@@ -4,6 +4,7 @@
   python scripts/images.py build [lang]        -> public/img/<lang>/<id>.jpg from content/picks-<lang>.json (+ credits)
 
 picks-<lang>.json maps concept id -> candidate index (int). Missing ids default to 0.
+A concept's "center" (0..1, where the subject is across the original photo) centres the 4:3 crop on it.
 Change a concept's "query" in content/<lang>.json and rerun candidates to search again.
 """
 import io, json, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -108,8 +109,22 @@ def concepts(lang):
             yield lesson, lesson["concepts"]
 
 
-def cover(img):
-    return ImageOps.fit(img.convert("RGB"), (OUT_W, OUT_H), Image.LANCZOS, centering=(0.5, 0.4))
+def cover(img, center=None):
+    """4:3 crop. `center` = where the subject is across the original (0..1): the crop is slid to put it in the middle,
+    and if the subject is too near an edge for that, tightened (up to 1.33x, still >= 960 px from a 1280 px source)."""
+    img = img.convert("RGB")
+    if center is None:
+        return ImageOps.fit(img, (OUT_W, OUT_H), Image.LANCZOS, centering=(0.5, 0.4))
+    W, H = img.size
+    cw, ch = (H * 4 / 3, H) if W / H > 4 / 3 else (W, W * 3 / 4)
+    cy = (H - ch) * 0.4 + ch / 2  # vertical middle of the default crop
+    x = center * W
+    if cw / 2 > min(x, W - x):
+        cw = max(cw * 0.75, 2 * min(x, W - x))
+        ch = cw * 3 / 4
+    left = min(max(0, x - cw / 2), W - cw)
+    top = min(max(0, cy - ch / 2), H - ch)
+    return img.resize((OUT_W, OUT_H), Image.LANCZOS, box=(left, top, left + cw, top + ch))
 
 
 def fetch_concept(c, base):
@@ -193,6 +208,10 @@ def cmd_build(lang):
     known = json.loads(credits_path.read_text("utf-8")) if credits_path.exists() else {}  # licenses already looked up
     for _, cs in concepts(lang):
         for c in cs:
+            if c.get("prompt"):  # generated picture (scripts/generate.py)
+                if c["id"] in known:
+                    credits[c["id"]] = known[c["id"]]
+                continue
             meta_path = ROOT / "media-src" / "candidates" / c["id"] / "meta.json"
             idx = picks.get(c["id"], 0)
             r = json.loads(meta_path.read_text("utf-8"))["results"][idx] if meta_path.exists() else None
@@ -210,7 +229,8 @@ def cmd_build(lang):
                 r.update(license_of(r["title"]))
             credits[c["id"]] = {"page": r["foreign_landing_url"], "creator": r["creator"], "license": r["license"], "source": r["source"]}
             stamp = out_dir / f".{c['id']}.src"
-            if target.exists() and stamp.exists() and stamp.read_text() == r["url"]:
+            key = r["url"] + (f"#center={c['center']}" if c.get("center") is not None else "")
+            if target.exists() and stamp.exists() and stamp.read_text() == key:
                 continue
             # 1280px thumb first; if Wikimedia has none, the original file (thumb/x/xy/Name/NNNpx-Name -> x/xy/Name)
             original = re.sub(r"/thumb(/\w/\w\w/[^/]+)/\d+px-[^/?]+", r"\1", r["url"]).split("?")[0]
@@ -226,9 +246,9 @@ def cmd_build(lang):
                 print("! download failed for", c["id"])
                 continue
             time.sleep(0.5)
-            img = cover(Image.open(io.BytesIO(raw)))
+            img = cover(Image.open(io.BytesIO(raw)), c.get("center"))
             img.save(target, quality=82, optimize=True, progressive=True)
-            stamp.write_text(r["url"])
+            stamp.write_text(key)
             print("✓", c["id"])
     (out_dir / "credits.json").write_text(json.dumps(credits, indent=1, ensure_ascii=False), "utf-8")
     print("credits ->", out_dir / "credits.json")
