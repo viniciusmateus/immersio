@@ -98,7 +98,7 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
     for (const t of order(shuffle(ids, rand))) ask({ kind: 'pick-image', target: t, options: options(t, [], ids), silent: true });
     return out;
   }
-  if (mode === 'write') return writePlan(shuffle(ids, rand).slice(0, 8), rand); // 8 phrases x 4 stages = 32 screens
+  if (mode === 'write') return writePlan(shuffle(ids, rand).slice(0, 8), rand, near); // 8 phrases x 4 stages = 32 screens
   if (mode === 'speak') {
     // First repeat after the native speaker, then say some of them again from the picture alone.
     for (const t of ids) ask({ kind: 'speak', target: t });
@@ -212,40 +212,54 @@ export function spaced(items: string[], before: string[], near: (a: string, b: s
 export const WRITE_STAGES: WriteStage[] = ['fill', 'see-hear', 'see', 'hear'];
 
 /**
- * Writing practice as a "staircase": in round r, concept i does stage r - i. Every concept climbs
- * fill -> see+hear -> see -> hear, and each round mixes different concepts at different stages.
+ * Writing practice: every phrase climbs fill -> see+hear -> see -> hear, but the phrases take turns
+ * so the same one never comes back soon (no "un topo, un gatto, un topo, un gatto..." at the start or end):
+ * a phrase returns only after most of the others have had a turn, phrases about the same thing are not
+ * back to back, and the stages mix instead of running in blocks. Tries a few orders, keeps the most spread out.
  */
-export function writePlan(ids: string[], rand: () => number): Screen[] {
-  const order = shuffle(ids, rand);
+export function writePlan(ids: string[], rand: () => number, near: (a: string, b: string) => boolean = () => false): Screen[] {
   const S = WRITE_STAGES.length;
-  const rounds: WriteScreen[][] = [];
-  for (let r = 0; r < order.length + S - 1; r++) {
-    const round: WriteScreen[] = [];
-    for (let i = 0; i < order.length; i++) {
-      const s = r - i;
-      if (s >= 0 && s < S) round.push({ kind: 'write', target: order[i], stage: WRITE_STAGES[s] });
+  const total = ids.length * S;
+  const build = (jitter: () => number) => {
+    const done = new Map<string, number>();
+    const lastAt = new Map<string, number>();
+    const out: WriteScreen[] = [];
+    for (let step = 0; step < total; step++) {
+      const left = ids.filter((t) => (done.get(t) ?? 0) < S);
+      const low = Math.min(...left.map((t) => done.get(t) ?? 0));
+      // nobody runs more than 2 stages ahead of the slowest: the end isn't left to one or two phrases
+      const fair = left.filter((t) => (done.get(t) ?? 0) - low <= 1);
+      const prev = out[out.length - 1];
+      const score = (t: string) => {
+        const gap = step - (lastAt.get(t) ?? -99);
+        const stage = WRITE_STAGES[done.get(t) ?? 0];
+        return 10 * Math.min(gap, 5) - 12 * ((done.get(t) ?? 0) - low) - (prev && near(prev.target, t) ? 40 : 0) - (prev?.stage === stage ? 4 : 0) + jitter();
+      };
+      const t = (fair.length ? fair : left).map((x) => [x, score(x)] as const).sort((a, b) => b[1] - a[1])[0][0];
+      out.push({ kind: 'write', target: t, stage: WRITE_STAGES[done.get(t) ?? 0] });
+      done.set(t, (done.get(t) ?? 0) + 1);
+      lastAt.set(t, step);
     }
-    rounds.push(shuffle(round, rand));
+    return out;
+  };
+  /**
+   * Better = no phrase back within 5 screens, then: no pair of phrases in the same order as before (each pass
+   * feels different, not the same cycle 4 times), no near pairs back to back, the stages change often.
+   */
+  const quality = (plan: WriteScreen[]) => {
+    const gaps = plan.map((s, i) => i - plan.slice(0, i).map((x) => x.target).lastIndexOf(s.target)).filter((g, i) => g <= i);
+    const pairs = plan.slice(1).map((s, i) => `${plan[i].target}>${s.target}`);
+    const repeats = pairs.length - new Set(pairs).size;
+    const nears = plan.filter((s, i) => i > 0 && near(plan[i - 1].target, s.target)).length;
+    const changes = plan.filter((s, i) => i > 0 && plan[i - 1].stage !== s.stage).length;
+    return Math.min(5, ...gaps) * 1000 - gaps.filter((g) => g < 5).length * 100 - nears * 50 - repeats * 20 + changes * 3;
+  };
+  let best = build(() => 0);
+  for (let k = 0; k < 80; k++) {
+    const next = build(() => rand() * 30);
+    if (quality(next) > quality(best)) best = next;
   }
-  // Take them in staircase order, but never the same phrase twice in a row (stage order per phrase is kept).
-  const pending = rounds.flat();
-  const done = new Map<string, number>();
-  const out: Screen[] = [];
-  let last = '';
-  while (pending.length) {
-    const ready = (w: WriteScreen) => WRITE_STAGES.indexOf(w.stage) === (done.get(w.target) ?? 0);
-    // Staircase order first; but if one phrase holds more than half of what's left, take it now
-    // (otherwise it ends up alone at the end, repeated back to back).
-    const left = (t: string) => S - (done.get(t) ?? 0);
-    const urgent = pending.find((w) => ready(w) && w.target !== last && left(w.target) * 2 > pending.length);
-    let i = urgent ? pending.indexOf(urgent) : pending.findIndex((w) => ready(w) && w.target !== last);
-    if (i < 0) i = pending.findIndex(ready);
-    const [w] = pending.splice(i, 1);
-    done.set(w.target, (done.get(w.target) ?? 0) + 1);
-    out.push(w);
-    last = w.target;
-  }
-  return out;
+  return best;
 }
 
 const chunk = <T,>(a: T[], n: number): T[][] => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));

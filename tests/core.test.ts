@@ -69,13 +69,13 @@ test('main plan quizzes every concept of each block of 4 right after presenting 
   for (const s of firstPicks as any[]) assert.deepEqual(new Set(s.options), new Set(['a', 'b', 'c', 'd']));
 });
 
-test('write plan: every concept climbs all stages in order, stages interleave', () => {
+test('write plan: every concept climbs all stages in order, phrases take turns', () => {
   const ids = ['a', 'b', 'c', 'd', 'e', 'f'];
   for (const seed of ['x', 'y', 'z', 'w', 'q', 'L1', 'u3l2:write']) {
   const plan = writePlan(ids, rng(seed)) as any[];
   assert.equal(plan.length, ids.length * WRITE_STAGES.length);
   for (const id of ids) assert.deepEqual(plan.filter((s) => s.target === id).map((s) => s.stage), WRITE_STAGES);
-  for (let i = 1; i < plan.length; i++) assert.notEqual(plan[i].target, plan[i - 1].target);
+  for (let i = 1; i < plan.length; i++) assert.ok(!plan.slice(Math.max(0, i - 4), i).some((s) => s.target === plan[i].target), seed);
   }
 });
 

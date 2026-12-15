@@ -174,3 +174,12 @@ test('without a microphone, the lesson played still has every phrase reach "prod
     assert.equal(plan.filter((s) => s.kind === 'write' && s.stage === 'see').length, l.concepts.length, l.id);
   });
 });
+
+test('writing practice takes turns: no phrase back within 4 screens, no stuck "un topo, un gatto, un topo..." loop', () => {
+  const bad: string[] = [];
+  lessons.forEach((l, i) => {
+    const qs = buildPlan(l.id, l.concepts, 'write', true, ctx(i)).map((s) => (s as { target: string }).target);
+    qs.forEach((t, k) => k > 0 && qs.slice(Math.max(0, k - 4), k).includes(t) && bad.push(`${l.id} #${k} ${t}`));
+  });
+  assert.deepEqual(bad, []);
+});
