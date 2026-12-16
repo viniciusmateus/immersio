@@ -814,7 +814,8 @@
               "id": "matita",
               "text": "la matita",
               "pt": "o lápis",
-              "query": "pencils"
+              "query": "pencils",
+              "prompt": "exactly one single yellow wooden pencil with a pink eraser tip, lying diagonally on a plain white desk, only one pencil"
             },
             {
               "id": "gomma",
@@ -877,7 +878,8 @@
               "text": "Lei alza la mano.",
               "pt": "Ela levanta a mão.",
               "query": "student raising hand classroom",
-              "chunk": true
+              "chunk": true,
+              "prompt": "one schoolgirl about ten years old sitting at her school desk raising one hand high to ask a question, she is the only person in the picture"
             },
             {
               "id": "studenti-scrivono",
@@ -907,7 +909,8 @@
               "id": "ragazza-libro",
               "text": "La ragazza legge un libro.",
               "pt": "A garota lê um livro.",
-              "query": "girl reading book"
+              "query": "girl reading book",
+              "prompt": "one teenage girl about sixteen years old sitting on a sofa reading a book, only one person"
             },
             {
               "id": "cancella-lavagna",
@@ -1266,7 +1269,8 @@
               "id": "banana",
               "text": "la banana",
               "pt": "a banana",
-              "query": "banana"
+              "query": "banana",
+              "prompt": "exactly one single ripe yellow banana lying on a plain white table, only one banana"
             },
             {
               "id": "arancia",
@@ -1335,7 +1339,8 @@
               "id": "anguria",
               "text": "l'anguria",
               "pt": "a melancia",
-              "query": "watermelon"
+              "query": "watermelon",
+              "prompt": "exactly one single whole round watermelon, uncut, on a plain light wooden table, only one watermelon"
             }
           ]
         },
@@ -1792,7 +1797,8 @@
               "id": "ha-dormito",
               "text": "Ha dormito bene.",
               "pt": "Dormiu bem.",
-              "query": "waking up bed"
+              "query": "waking up bed",
+              "prompt": "one man in his thirties sitting up in bed in the morning, stretching his arms with a happy well-rested smile, sunlight through the window, only one person, no animals"
             },
             {
               "id": "hanno-vinto",
@@ -2634,7 +2640,8 @@
               "id": "bambino-gelato",
               "text": "Il bambino mangia il gelato.",
               "pt": "O menino toma sorvete.",
-              "query": "child eating ice cream"
+              "query": "child eating ice cream",
+              "prompt": "one little boy about six years old eating an ice cream cone, licking it, only one child in the picture"
             },
             {
               "id": "lavano-piatti",
@@ -2933,7 +2940,8 @@
               "id": "mano",
               "text": "la mano",
               "pt": "a mão",
-              "query": "human hand"
+              "query": "human hand",
+              "prompt": "one open adult human hand, palm facing the camera, fingers spread, on a plain light grey background, only the hand"
             },
             {
               "id": "piede",
@@ -2997,7 +3005,8 @@
               "id": "ginocchio",
               "text": "il ginocchio",
               "pt": "o joelho",
-              "query": "plain:human knee"
+              "query": "plain:human knee",
+              "prompt": "close-up of one bent human knee of a person in shorts sitting on green grass, the knee in the centre of the picture"
             }
           ]
         },
@@ -3015,7 +3024,8 @@
               "id": "febbre",
               "text": "Ha la febbre.",
               "pt": "Está com febre.",
-              "query": "thermometer fever"
+              "query": "thermometer fever",
+              "prompt": "one sick young woman lying in bed under a blanket with a thermometer in her mouth, flushed red cheeks, tired eyes, only one person"
             },
             {
               "id": "ospedale",
@@ -3679,7 +3689,8 @@
               "id": "guarda-tv",
               "text": "Guarda la televisione.",
               "pt": "Assiste televisão.",
-              "query": "watching television sofa"
+              "query": "watching television sofa",
+              "prompt": "one man sitting on a sofa in a living room in the evening watching television, the television screen clearly visible in front of him, remote control in his hand, only one person, no animals"
             },
             {
               "id": "legge-a-letto",
@@ -3983,7 +3994,8 @@
               "text": "Il gatto è sotto il tavolo.",
               "pt": "O gato está debaixo da mesa.",
               "query": "plain:cat under table",
-              "center": 0.393
+              "center": 0.393,
+              "prompt": "one cat lying on the floor directly underneath a wooden dining table, the whole table visible above the cat, no chairs in front, only one cat"
             },
             {
               "id": "cane-cuccia",
@@ -4241,7 +4253,8 @@
               "id": "mangiano-gelato",
               "text": "Mangiano un gelato.",
               "pt": "Tomam um sorvete.",
-              "query": "people eating gelato cone"
+              "query": "people eating gelato cone",
+              "prompt": "two adult friends standing side by side outdoors in a town square, each eating an ice cream cone, both clearly visible"
             },
             {
               "id": "guardano-panorama",
@@ -4328,7 +4341,8 @@
               "id": "trampolino",
               "text": "il trampolino",
               "pt": "a cama elástica",
-              "query": "trampoline jumping"
+              "query": "trampoline jumping",
+              "prompt": "one child jumping high in the air on a round backyard trampoline with a safety net, the whole trampoline visible"
             },
             {
               "id": "montagne-russe",
@@ -4532,7 +4546,8 @@
               "id": "architetto",
               "text": "l'architetto",
               "pt": "o arquiteto",
-              "query": "plain:intitle:architect"
+              "query": "plain:intitle:architect",
+              "prompt": "one architect standing at a large desk studying building blueprints, a small white architectural model of a house on the desk, office with daylight, only one person"
             },
             {
               "id": "giornalista",
@@ -4545,7 +4560,8 @@
               "text": "l'imbianchino",
               "pt": "o pintor de paredes",
               "query": "painting wall roller",
-              "center": 0.643
+              "center": 0.643,
+              "prompt": "one house painter in white paint-stained overalls painting an interior wall with a long paint roller, paint tray on the floor, only one person"
             },
             {
               "id": "falegname",
@@ -5273,7 +5289,8 @@
               "id": "passeggiata",
               "text": "Fa una passeggiata.",
               "pt": "Faz uma caminhada.",
-              "query": "walking in park"
+              "query": "walking in park",
+              "prompt": "one woman walking alone on a tree-lined park path on a sunny day, seen from the side, her whole body visible"
             },
             {
               "id": "medita",
@@ -5503,7 +5520,8 @@
               "text": "l'operaio",
               "pt": "o operário",
               "query": "plain:construction worker",
-              "center": 0.678
+              "center": 0.678,
+              "prompt": "one single factory worker in blue work overalls and a white hard hat operating a machine in a factory hall, only one person"
             },
             {
               "id": "ruspa",
@@ -5548,7 +5566,8 @@
               "id": "biglietto-visita",
               "text": "il biglietto da visita",
               "pt": "o cartão de visita",
-              "query": "business card"
+              "query": "business card",
+              "prompt": "one plain white business card lying on a wooden desk next to a pen, the tiny printed text on the card is not readable, only one card"
             },
             {
               "id": "presentazione",
@@ -6595,7 +6614,8 @@
               "text": "la festa di quartiere",
               "pt": "a festa do bairro",
               "query": "street party festival people",
-              "chunk": true
+              "chunk": true,
+              "prompt": "a neighbourhood street party: long tables set up in the middle of a residential street, neighbours of all ages eating and chatting together, colourful bunting flags hanging between the houses"
             },
             {
               "id": "pulizia-spiaggia",
@@ -6644,7 +6664,8 @@
               "id": "gioca-nonno",
               "text": "Gioca con il nonno.",
               "pt": "Brinca com o avô.",
-              "query": "grandfather playing with child"
+              "query": "grandfather playing with child",
+              "prompt": "a grandfather with white hair sitting on the living room floor playing with toy building blocks together with his small grandson, both smiling"
             },
             {
               "id": "nonna-cucina",
@@ -8644,6 +8665,810 @@
       "tatuaggio",
       "baffi",
       "trecce"
+    ],
+    [
+      "sorride",
+      "ride",
+      "sono-felice",
+      "ragazzo"
+    ],
+    [
+      "sorride",
+      "ride",
+      "sono-felice",
+      "ragazza"
+    ],
+    [
+      "sorride",
+      "ride",
+      "sono-felice",
+      "bambino"
+    ],
+    [
+      "sorride",
+      "ride",
+      "sono-felice",
+      "bambina"
+    ],
+    [
+      "ragazzo-felice",
+      "bambino"
+    ],
+    [
+      "bambino-ride",
+      "ragazzo"
+    ],
+    [
+      "bambino-latte",
+      "neonato"
+    ],
+    [
+      "uomo",
+      "ha-la-barba"
+    ],
+    [
+      "acqua",
+      "bicchiere",
+      "piatto"
+    ],
+    [
+      "uomo-pane",
+      "panino"
+    ],
+    [
+      "tre-bambini",
+      "sorelle"
+    ],
+    [
+      "molte-macchine",
+      "parcheggio"
+    ],
+    [
+      "due-mele",
+      "albero-frutti",
+      "raccolto"
+    ],
+    [
+      "casa-grande",
+      "castello",
+      "palazzo"
+    ],
+    [
+      "buonanotte",
+      "neonato"
+    ],
+    [
+      "buongiorno",
+      "tazza",
+      "caffe",
+      "beve-caffe"
+    ],
+    [
+      "grazie",
+      "regalo"
+    ],
+    [
+      "come-stai",
+      "parlano-bar"
+    ],
+    [
+      "io-sono-donna",
+      "sorride",
+      "ride",
+      "sono-felice"
+    ],
+    [
+      "tu-sei-bambino",
+      "madre-figlio",
+      "madre-figlia"
+    ],
+    [
+      "noi-amici",
+      "brindano"
+    ],
+    [
+      "lei-studentessa",
+      "ragazza-legge",
+      "ragazza-libro",
+      "libro"
+    ],
+    [
+      "no",
+      "mascherina"
+    ],
+    [
+      "sono-stanco",
+      "neonato"
+    ],
+    [
+      "ho-fame",
+      "mais"
+    ],
+    [
+      "ho-sete",
+      "scimmia",
+      "bottiglia"
+    ],
+    [
+      "sono-malato",
+      "ospedale"
+    ],
+    [
+      "ho-sonno",
+      "gatto"
+    ],
+    [
+      "mattina",
+      "sole",
+      "tramonto",
+      "sera",
+      "c-e-il-sole"
+    ],
+    [
+      "tramonto",
+      "barca-vela"
+    ],
+    [
+      "mattina",
+      "inverno",
+      "albero"
+    ],
+    [
+      "pranzo",
+      "pesce",
+      "piatto"
+    ],
+    [
+      "bambini-giocano",
+      "scivolo",
+      "altalena",
+      "parco"
+    ],
+    [
+      "cameriere",
+      "caffe"
+    ],
+    [
+      "dottoressa",
+      "sorride"
+    ],
+    [
+      "vestito",
+      "capelli-biondi"
+    ],
+    [
+      "mercato",
+      "due-mele",
+      "prezzo"
+    ],
+    [
+      "quanto-costa",
+      "mercato"
+    ],
+    [
+      "commesso-aiuta",
+      "mercato"
+    ],
+    [
+      "pesa-frutta",
+      "paga-contanti",
+      "cestino"
+    ],
+    [
+      "compra-scarpe",
+      "negozio-lavoro",
+      "commesso-aiuta"
+    ],
+    [
+      "hotel",
+      "palazzo",
+      "condominio",
+      "museo"
+    ],
+    [
+      "pista",
+      "strada"
+    ],
+    [
+      "strada",
+      "pista-ciclabile"
+    ],
+    [
+      "chiesa",
+      "torre"
+    ],
+    [
+      "palazzo",
+      "canale"
+    ],
+    [
+      "ha-mangiato",
+      "piatto",
+      "forchetta"
+    ],
+    [
+      "ha-dormito",
+      "letto"
+    ],
+    [
+      "ha-lavato",
+      "taxi"
+    ],
+    [
+      "correranno",
+      "cinque-dita"
+    ],
+    [
+      "primavera",
+      "picnic",
+      "fanno-picnic",
+      "parco"
+    ],
+    [
+      "autunno",
+      "albero"
+    ],
+    [
+      "c-e-il-sole",
+      "parco",
+      "passeggiata",
+      "passeggiata-turisti"
+    ],
+    [
+      "fa-freddo",
+      "coppia-anziani",
+      "mascherina",
+      "anziano",
+      "anziana"
+    ],
+    [
+      "vento",
+      "pale-eoliche"
+    ],
+    [
+      "fa-caldo",
+      "termometro"
+    ],
+    [
+      "arcobaleno",
+      "deserto",
+      "vulcano"
+    ],
+    [
+      "natale",
+      "piazza"
+    ],
+    [
+      "pasqua",
+      "tre-uova"
+    ],
+    [
+      "parlano-bar",
+      "ristorante"
+    ],
+    [
+      "cantano",
+      "chitarra",
+      "concerto"
+    ],
+    [
+      "guardano-film",
+      "pubblico",
+      "teatro",
+      "cinque-dita"
+    ],
+    [
+      "giocano-calcio",
+      "bambini-giocano"
+    ],
+    [
+      "parco",
+      "lago"
+    ],
+    [
+      "piange",
+      "neonato"
+    ],
+    [
+      "confuso",
+      "ragazzo",
+      "adolescente",
+      "timido"
+    ],
+    [
+      "timido",
+      "dietro-albero"
+    ],
+    [
+      "urla",
+      "guida-macchina"
+    ],
+    [
+      "patatine",
+      "panino"
+    ],
+    [
+      "tovaglia",
+      "ristorante"
+    ],
+    [
+      "bevono-vino",
+      "famiglia-cena",
+      "ristorante"
+    ],
+    [
+      "lago",
+      "montagna"
+    ],
+    [
+      "tenda",
+      "montagna",
+      "inverno",
+      "sci"
+    ],
+    [
+      "cucina",
+      "frigorifero",
+      "forno"
+    ],
+    [
+      "soggiorno",
+      "poltrona"
+    ],
+    [
+      "giardino",
+      "lago"
+    ],
+    [
+      "cantina",
+      "vino"
+    ],
+    [
+      "bocca",
+      "baffi"
+    ],
+    [
+      "denti",
+      "sorride",
+      "ride",
+      "sono-felice"
+    ],
+    [
+      "albero",
+      "savana"
+    ],
+    [
+      "fiume",
+      "montagna",
+      "lago"
+    ],
+    [
+      "isola",
+      "lago",
+      "chiesa"
+    ],
+    [
+      "prato",
+      "trattore",
+      "campagna"
+    ],
+    [
+      "savana",
+      "elefante",
+      "giraffa",
+      "zebra",
+      "leone"
+    ],
+    [
+      "farfalla",
+      "un-fiore"
+    ],
+    [
+      "canale",
+      "ponte",
+      "gondola"
+    ],
+    [
+      "anziano",
+      "baffi"
+    ],
+    [
+      "si-sveglia",
+      "ha-dormito",
+      "spegne-sveglia"
+    ],
+    [
+      "lava-denti",
+      "bambino"
+    ],
+    [
+      "si-veste",
+      "camicia"
+    ],
+    [
+      "colazione",
+      "uovo",
+      "piatto",
+      "buffet"
+    ],
+    [
+      "si-pettina",
+      "capelli-lunghi",
+      "capelli"
+    ],
+    [
+      "spegne-sveglia",
+      "dorme",
+      "ho-sonno"
+    ],
+    [
+      "portafoglio",
+      "carta-di-credito"
+    ],
+    [
+      "occhiali",
+      "tastiera"
+    ],
+    [
+      "caricabatterie",
+      "cellulare"
+    ],
+    [
+      "taglia-erba",
+      "soldato"
+    ],
+    [
+      "dorme",
+      "bicicletta"
+    ],
+    [
+      "ascolta-musica",
+      "adolescente"
+    ],
+    [
+      "legge-storia",
+      "madre-figlio",
+      "madre-figlia",
+      "divano"
+    ],
+    [
+      "sbadiglia",
+      "scimmia"
+    ],
+    [
+      "banca",
+      "palazzo",
+      "municipio",
+      "museo"
+    ],
+    [
+      "municipio",
+      "torre",
+      "chiesa"
+    ],
+    [
+      "stadio",
+      "arena-verona",
+      "colosseo"
+    ],
+    [
+      "fioraio",
+      "molti-fiori"
+    ],
+    [
+      "conferenza",
+      "microfono"
+    ],
+    [
+      "fiera",
+      "cinque-dita",
+      "mercatino"
+    ],
+    [
+      "francobollo",
+      "lente"
+    ],
+    [
+      "cartolina-posta",
+      "hotel"
+    ],
+    [
+      "san-marco",
+      "torre"
+    ],
+    [
+      "guida",
+      "cinque-dita"
+    ],
+    [
+      "salgono-torre",
+      "scale"
+    ],
+    [
+      "picnic",
+      "gioca-nonno",
+      "scacchi"
+    ],
+    [
+      "zoo",
+      "giraffa"
+    ],
+    [
+      "veterinario",
+      "cane",
+      "accarezza"
+    ],
+    [
+      "parrucchiere",
+      "forbici",
+      "taglio-capelli"
+    ],
+    [
+      "postino",
+      "bicicletta"
+    ],
+    [
+      "elettricista",
+      "pompiere",
+      "casco"
+    ],
+    [
+      "giornalista",
+      "microfono",
+      "conferenza"
+    ],
+    [
+      "chirurgo",
+      "mascherina"
+    ],
+    [
+      "yoga",
+      "fa-surf"
+    ],
+    [
+      "batteria",
+      "concerto"
+    ],
+    [
+      "marciapiede",
+      "cinque-dita"
+    ],
+    [
+      "vernice",
+      "pennello"
+    ],
+    [
+      "traslocano",
+      "pacco"
+    ],
+    [
+      "vicini-salutano",
+      "stretta-di-mano",
+      "piacere"
+    ],
+    [
+      "fiori-balcone",
+      "molti-fiori"
+    ],
+    [
+      "sciarpa",
+      "ho-freddo",
+      "fa-freddo"
+    ],
+    [
+      "barba",
+      "baffi"
+    ],
+    [
+      "specchio",
+      "bagno"
+    ],
+    [
+      "medita",
+      "spiaggia",
+      "tramonto"
+    ],
+    [
+      "massaggio",
+      "letto"
+    ],
+    [
+      "mangia-frutta",
+      "mangera-mela",
+      "ragazza-mela",
+      "mela"
+    ],
+    [
+      "capelli-ricci",
+      "bambina",
+      "sorride"
+    ],
+    [
+      "capelli-biondi",
+      "bambina"
+    ],
+    [
+      "ha-la-barba",
+      "anziano"
+    ],
+    [
+      "diga",
+      "ponte",
+      "cascata"
+    ],
+    [
+      "centrale",
+      "fabbrica"
+    ],
+    [
+      "porto",
+      "nave",
+      "barca-vela"
+    ],
+    [
+      "bilancia",
+      "pomodoro"
+    ],
+    [
+      "cavalletto",
+      "bambina-disegna"
+    ],
+    [
+      "scheletro",
+      "museo"
+    ],
+    [
+      "lente",
+      "libro"
+    ],
+    [
+      "universita",
+      "palazzo"
+    ],
+    [
+      "professore",
+      "conferenza",
+      "microfono"
+    ],
+    [
+      "storia",
+      "libro",
+      "dizionario"
+    ],
+    [
+      "atlante",
+      "mappamondo",
+      "terra"
+    ],
+    [
+      "mensa",
+      "ristorante"
+    ],
+    [
+      "opera",
+      "lei-cantante",
+      "concerto"
+    ],
+    [
+      "attore",
+      "carnevale"
+    ],
+    [
+      "poesia",
+      "microfono"
+    ],
+    [
+      "applauso",
+      "mascherina",
+      "conferenza"
+    ],
+    [
+      "fumo",
+      "treno"
+    ],
+    [
+      "sirena",
+      "polizia"
+    ],
+    [
+      "alluvione",
+      "fiume",
+      "piove"
+    ],
+    [
+      "bufera",
+      "faro"
+    ],
+    [
+      "uragano",
+      "terremoto",
+      "alluvione"
+    ],
+    [
+      "nebbia",
+      "albero",
+      "inverno"
+    ],
+    [
+      "chiama-aiuto",
+      "lei-telefona",
+      "chiama-ambulanza",
+      "pronto"
+    ],
+    [
+      "evacuano",
+      "cinque-dita"
+    ],
+    [
+      "nonna",
+      "nonni-nipoti"
+    ],
+    [
+      "gemelli",
+      "neonato"
+    ],
+    [
+      "marito-moglie",
+      "loro-famiglia"
+    ],
+    [
+      "tre-generazioni",
+      "cinque-dita"
+    ],
+    [
+      "volontari",
+      "giardinaggio",
+      "orto"
+    ],
+    [
+      "donazione",
+      "cinque-dita"
+    ],
+    [
+      "sagra",
+      "fiera",
+      "cinque-dita"
+    ],
+    [
+      "voto",
+      "busta",
+      "cassetta-lettere"
+    ],
+    [
+      "banda-musicale",
+      "soldato"
+    ],
+    [
+      "festa-quartiere",
+      "carne"
+    ],
+    [
+      "anniversario",
+      "mangeranno-torta",
+      "buon-compleanno"
+    ],
+    [
+      "gioca-nonno",
+      "padre-figlia",
+      "padre-figlio"
+    ],
+    [
+      "pappagallo",
+      "uccello",
+      "uccello-vola"
+    ],
+    [
+      "gabbia",
+      "molti-uccelli"
+    ],
+    [
+      "alza-la-mano",
+      "bambina",
+      "lei-studentessa"
+    ],
+    [
+      "trampolino",
+      "saltera"
     ]
   ]
 }
