@@ -85,7 +85,7 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
   const out: Screen[] = [];
   const ask = (s: Screen & { target: string }) => (out.push(s), asked.push(s.target));
   /** Puts `items` in an order where nothing comes back too soon (see `spaced`) after what was already asked. */
-  const order = (items: string[]) => spaced(items, asked, near);
+  const order = (items: string[]) => spaced(items, asked, near, (a, b) => shareNoun(byId.get(a)!, byId.get(b)!));
 
   if (mode === 'listen') {
     // Every phrase heard twice, each time a different exercise: hear -> picture, then hear -> written phrase.
@@ -181,11 +181,19 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
  * Stays as close as it can to the preferred order; looks ahead so the last ones aren't left with no good place.
  * Rules are relaxed one by one only when a lesson leaves no choice.
  */
-export function spaced(items: string[], before: string[], near: (a: string, b: string) => boolean): string[] {
+export function spaced(
+  items: string[],
+  before: string[],
+  near: (a: string, b: string) => boolean,
+  /** The closest kind of "near" (same noun): when the lesson is too alike to avoid every near pair, at least never these. */
+  same: (a: string, b: string) => boolean = near,
+): string[] {
   type Rule = (t: string, seq: string[]) => boolean;
   const rules: Rule[] = [
     (t, seq) => !seq.slice(-3).includes(t) && !seq.slice(-2).some((x) => near(x, t)),
     (t, seq) => !seq.slice(-3).includes(t) && !seq.slice(-1).some((x) => near(x, t)),
+    (t, seq) => !seq.slice(-3).includes(t) && !seq.slice(-1).some((x) => same(x, t)),
+    (t, seq) => !seq.slice(-2).includes(t) && !seq.slice(-1).some((x) => same(x, t)),
     (t, seq) => !seq.slice(-2).includes(t),
   ];
   for (const ok of rules) {
