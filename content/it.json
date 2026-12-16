@@ -7353,6 +7353,37 @@
     [
       "ho-freddo",
       "inverno"
+    ],
+    [
+      "treno-merci",
+      "treno-arriva",
+      "treno-partira"
+    ],
+    [
+      "aereo-decolla",
+      "aereo-partira"
+    ],
+    [
+      "bucato",
+      "stende-bucato"
+    ],
+    [
+      "bevono-vino",
+      "degustazione"
+    ],
+    [
+      "riunione-famiglia",
+      "foto-famiglia"
+    ],
+    [
+      "capelli-lunghi",
+      "capelli-ricci",
+      "capelli-rossi"
+    ],
+    [
+      "capelli-lunghi",
+      "capelli-ricci",
+      "capelli-biondi"
     ]
   ]
 }

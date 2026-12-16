@@ -43,6 +43,10 @@ test('the automatic rule catches same-noun look-alikes and keeps clean contrasts
   assert.ok(!k('uomo-beve', 'uomo-legge'));
   assert.ok(!k('ragazzo', 'ragazza'));
   assert.ok(!k('gatto', 'cane'));
+  assert.ok(k('due-mele', 'quattro-mele')); // four apples are also many apples
+  assert.ok(k('treno-merci', 'treno-arriva'));
+  assert.ok(k('capelli-lunghi', 'capelli-rossi'));
+  assert.ok(!k('capelli-biondi', 'capelli-rossi'));
 });
 
 test('the same question never comes back within 3 questions', () => {

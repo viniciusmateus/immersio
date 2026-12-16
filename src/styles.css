@@ -61,7 +61,8 @@ kbd {
 .home__foot a { color: inherit; }
 
 /* ---------- player ---------- */
-.player { display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; }
+/* Pinned to the screen: the page itself never scrolls (no strip under the counter when the phone's bars or keyboard change the height) */
+.player { display: grid; grid-template-rows: auto 1fr auto; position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; }
 .player__top { display: flex; align-items: center; justify-content: space-between; padding: 10px clamp(12px, 3vw, 28px); border-bottom: 1px solid var(--line); background: var(--paper); }
 .player__title { text-align: center; line-height: 1.2; }
 .player__title span { font-weight: 700; display: block; }

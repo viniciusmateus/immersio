@@ -41,10 +41,26 @@ export function shareNoun(a: Concept, b: Concept) {
   return nouns(a.text).some((x) => nb.some((y) => sameNoun(x, y)));
 }
 
-/** Differ in exactly one word: a clean contrast ("un cane grande" / "un cane piccolo"). */
+const ARTICLES = new Set('il lo la l i gli le un uno una'.split(' '));
+const NUMBERS: Record<string, number> = { due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10 };
+const MANY = new Set(['molti', 'molte', 'tanti', 'tante']);
+
+/**
+ * Can one picture show both words? "molte mele" / "quattro mele": four apples are also many apples.
+ * "le mele" / "quattro mele": an article says nothing a picture could contradict.
+ */
+function overlap(x: string, y: string) {
+  if (ARTICLES.has(x) || ARTICLES.has(y)) return true;
+  const [m, n] = MANY.has(x) ? [x, y] : [y, x];
+  return MANY.has(m) && (NUMBERS[n] ?? 0) >= 3;
+}
+
+/** Differ in exactly one word, and the two words can't both fit one picture: a clean contrast ("un cane grande" / "un cane piccolo"). */
 function minimalPair(a: string, b: string) {
   const x = tokens(a), y = tokens(b);
-  return x.length === y.length && x.filter((w, i) => w !== y[i]).length === 1;
+  if (x.length !== y.length) return false;
+  const diff = x.flatMap((w, i) => (w !== y[i] ? [[w, y[i]] as const] : []));
+  return diff.length === 1 && !overlap(diff[0][0], diff[0][1]);
 }
 
 export type Conflict = (a: Concept, b: Concept) => boolean;
