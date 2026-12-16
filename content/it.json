@@ -338,7 +338,8 @@
               "id": "quattro-mele",
               "text": "quattro mele",
               "pt": "quatro maçãs",
-              "query": "plain:four apples"
+              "query": "plain:four apples",
+              "prompt": "exactly four red apples, no more and no fewer, in a single row on a plain light wooden table, all four apples whole, separate and clearly visible, only four apples"
             }
           ]
         },

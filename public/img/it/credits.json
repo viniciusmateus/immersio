@@ -282,10 +282,10 @@
   "source": "wikimedia"
  },
  "quattro-mele": {
-  "page": "https://commons.wikimedia.org/wiki/File:Fresh_apples_floating_in_water_with_a_kitchen_cleaning_tool_in_a_pot.jpg",
-  "creator": "Shixart1985",
-  "license": "CC BY 2.0",
-  "source": "wikimedia"
+  "page": "",
+  "creator": "generated (recraft/recraft-v4.1-flash-v2)",
+  "license": "generated",
+  "source": "openrouter"
  },
  "cane-grande": {
   "page": "https://commons.wikimedia.org/wiki/File:Great_Dane_black_male.jpg",
