@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 
 /** Course files: drop the fields only the media scripts read (image search or generation prompt, photo centre, TTS voice, the one-new-word exemption). */
-const SCRIPT_ONLY = new Set(['query', 'prompt', 'center', 'voice', 'chunk'])
+const SCRIPT_ONLY = new Set(['query', 'prompt', 'center', 'voice', 'chunk', 'say'])
 const courseForApp = (): Plugin => ({
   name: 'course-for-app',
   enforce: 'pre',

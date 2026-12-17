@@ -32,7 +32,7 @@ async def main(lang, only, force):
                 for suffix, rate in (("", "-5%"), (".slow", "-35%")):
                     p = out / f"{c['id']}{suffix}.mp3"
                     if force or only or not p.exists():
-                        jobs.append((c["text"], c["voice"], rate, p))
+                        jobs.append((c.get("say") or c["text"], c["voice"], rate, p))  # "say": spelled as an Italian says it (loanwords)
     sem = asyncio.Semaphore(4)
 
     async def run(job):

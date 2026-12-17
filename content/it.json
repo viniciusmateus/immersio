@@ -984,7 +984,8 @@
               "text": "il computer",
               "pt": "o computador",
               "query": "computer keyboard monitor",
-              "center": 0.42
+              "center": 0.42,
+              "say": "il compiùter"
             },
             {
               "id": "scrivania",
@@ -1057,7 +1058,8 @@
               "text": "Lui lavora al computer.",
               "pt": "Ele trabalha no computador.",
               "query": "man working on laptop",
-              "center": 0.633
+              "center": 0.633,
+              "say": "Lui lavora al compiùter."
             },
             {
               "id": "lei-telefona",

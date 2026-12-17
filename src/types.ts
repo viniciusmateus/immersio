@@ -8,6 +8,8 @@ export interface Concept {
   query?: string; // image search term (build scripts only)
   prompt?: string; // when set, the picture is generated from this description (scripts/generate.py)
   voice?: string;
+  /** What the voice reads when the phrase is a loanword it would say in English ("il compiùter"): audio script only. */
+  say?: string;
   /** Fixed expression or compound name ("Come stai?", "il pronto soccorso"): taught as one piece, may bring several new words. */
   chunk?: boolean;
   /** Where the subject is in the original photo, 0 = left edge, 1 = right edge (build scripts only): the 4:3 crop is centred on it. */
