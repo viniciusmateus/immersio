@@ -5,6 +5,7 @@ import { LEVELS, type Difficulty } from '../lib/score';
 import { STUDY_GOALS, updateSettings, useSettings } from '../lib/settings';
 import { speechSupported } from '../lib/speech';
 import { install, useInstall } from '../lib/install';
+import { CREDITS_URL, PRIVACY_URL, TERMS_URL } from '../lib/legal';
 
 export const GearIcon = () => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
@@ -128,6 +129,17 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
           ) : (
             <button className="reset-link" onClick={() => setConfirmReset(true)}>Resetar progresso…</button>
           )}
+        </section>
+
+        <section className="settings__group">
+          <h3>Sobre e privacidade</h3>
+          <p className="settings__hint">Seu perfil e seu progresso ficam só neste aparelho. Sem conta, sem anúncios, sem rastreamento.</p>
+          <ul className="legal-links">
+            <li><a href={PRIVACY_URL} target="_blank" rel="noreferrer">Política de Privacidade</a></li>
+            <li><a href={TERMS_URL} target="_blank" rel="noreferrer">Termos de Uso</a></li>
+            <li><a href={CREDITS_URL} target="_blank" rel="noreferrer">Créditos das fotos e áudios</a></li>
+            <li><a href={`${PRIVACY_URL}#excluir-dados`} target="_blank" rel="noreferrer">Como apagar seus dados</a></li>
+          </ul>
         </section>
 
         <div className="settings__foot">

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Créditos das fotos e áudios — Immersio</title>
+  <link rel="stylesheet" href="legal.css" />
+</head>
+<body>
+<main>
+  <header class="doc">
+    <a class="brand" href="./">Immersio</a>
+    <h1>Créditos das fotos e áudios</h1>
+    <p class="meta">Autor, licença e origem de cada imagem usada no curso.</p>
+  </header>
+
+  <div class="box">
+    <p><strong>Fotos do Wikimedia Commons.</strong> Cada foto pertence ao seu autor e é usada sob a licença indicada (Creative Commons, GFDL, Licença Arte Livre ou domínio público). <strong>Alterações</strong>: todas foram recortadas e redimensionadas para o app. As versões adaptadas de obras sob licenças “compartilha igual” (BY-SA, GFDL, FAL) são disponibilizadas sob a mesma licença da original. A menção ao autor não significa que ele apoie o Immersio.</p>
+    <p><strong>Imagens geradas por IA</strong> estão marcadas como tal na tabela.</p>
+    <p><strong>Áudios</strong>: vozes sintéticas (texto para fala neural), não gravações de pessoas reais.</p>
+    <p>Encontrou um crédito errado ou é autor/pessoa retratada e quer a remoção? Veja o item 5 dos <a href="termos.html#direitos-autorais">Termos de Uso</a>.</p>
+  </div>
+
+  <input type="search" id="q" placeholder="Filtrar por palavra, autor ou licença…" aria-label="Filtrar créditos" />
+  <p class="meta" id="count">Carregando…</p>
+  <table>
+    <thead><tr><th></th><th>Imagem</th><th>Autor</th><th>Licença</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <footer class="doc"><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a></footer>
+</main>
+<script>
+  const LANG = 'it';
+  /** "CC BY-SA 3.0 de" -> creativecommons.org/licenses/by-sa/3.0/de/ ; other known licenses by name. */
+  function licenseUrl(l) {
+    const m = /^CC (BY(?:-SA)?) (\d\.\d)(?: ([a-z]{2}))?$/.exec(l);
+    if (m) return `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + '/' : ''}`;
+    return { CC0: 'https://creativecommons.org/publicdomain/zero/1.0/', 'GFDL 1.2': 'https://www.gnu.org/licenses/old-licenses/fdl-1.2.html', FAL: 'https://artlibre.org/licence/lal/en/', 'OGL-ON': 'https://www.ontario.ca/page/open-government-licence-ontario' }[l] || '';
+  }
+  const el = (tag, text, href) => {
+    const e = document.createElement(href ? 'a' : tag);
+    if (href) (e.href = href), (e.rel = 'noopener');
+    e.textContent = text;
+    return e;
+  };
+  fetch(`img/${LANG}/credits.json`).then((r) => r.json()).then((credits) => {
+    const rows = document.getElementById('rows');
+    const all = Object.entries(credits).sort(([a], [b]) => a.localeCompare(b)).map(([id, c]) => {
+      const ai = c.source !== 'wikimedia';
+      const tr = document.createElement('tr');
+      const img = document.createElement('img');
+      img.loading = 'lazy'; img.alt = ''; img.src = `img/${LANG}/${id}.jpg`;
+      const td = (...kids) => { const t = document.createElement('td'); t.append(...kids); tr.append(t); };
+      td(img);
+      td(c.page ? el('a', id.replace(/-/g, ' '), c.page) : el('span', id.replace(/-/g, ' ')));
+      td(el('span', ai ? 'Gerada por IA' : c.creator || 'Autor não identificado na origem (ver página da foto)'));
+      const lic = ai ? 'Imagem gerada por IA' : c.license || 'ver página da foto';
+      td(licenseUrl(c.license) ? el('a', lic, licenseUrl(c.license)) : el('span', lic));
+      rows.append(tr);
+      return { tr, text: `${id} ${c.creator} ${lic}`.toLowerCase() };
+    });
+    const count = document.getElementById('count');
+    const filter = () => {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      let n = 0;
+      for (const r of all) { const on = !q || r.text.includes(q); r.tr.hidden = !on; n += on; }
+      count.textContent = `${n} de ${all.length} imagens`;
+    };
+    document.getElementById('q').addEventListener('input', filter);
+    filter();
+  }).catch(() => { document.getElementById('count').textContent = 'Não foi possível carregar os créditos. Verifique a conexão.'; });
+</script>
+</body>
+</html>

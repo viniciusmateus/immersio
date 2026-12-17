@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { COURSE } from '../lib/course';
+import { PRIVACY_URL, TERMS_URL } from '../lib/legal';
 import { COLORS, createProfile, importProfile, listProfiles, switchProfile, type Profile } from '../lib/profiles';
 
 export function Avatar({ p, size = 40 }: { p: Pick<Profile, 'name' | 'color'>; size?: number }) {
@@ -32,7 +33,7 @@ export default function Profiles({ onEnter }: { onEnter: (p: Profile) => void })
         {creating ? (
           <form onSubmit={create} className="profile-form">
             <h1>{profiles.length ? 'Novo perfil' : `Bem-vindo! Vamos aprender ${COURSE.name.toLowerCase()}.`}</h1>
-            <p>Crie um perfil: seu progresso e suas configurações ficam guardados nele, neste navegador.</p>
+            <p>Crie um perfil: seu progresso e suas configurações ficam guardados nele, só neste aparelho.</p>
             <label className="field">
               <span>Seu nome</span>
               <input autoFocus value={name} maxLength={30} onChange={(e) => (setName(e.target.value), setError(''))} placeholder="Ex.: Ana" />
@@ -54,6 +55,9 @@ export default function Profiles({ onEnter }: { onEnter: (p: Profile) => void })
               {profiles.length > 0 && <button type="button" className="btn" onClick={() => setCreating(false)}>Voltar</button>}
               <button className="btn btn--primary">Começar</button>
             </div>
+            <p className="profile-form__legal">
+              Ao começar, você concorda com os <a href={TERMS_URL} target="_blank" rel="noreferrer">Termos de Uso</a> e a <a href={PRIVACY_URL} target="_blank" rel="noreferrer">Política de Privacidade</a>.
+            </p>
           </form>
         ) : (
           <>

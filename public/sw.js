@@ -64,8 +64,9 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(req)
         .then((res) => {
-          // Only a real page becomes the offline app (never a 404 or a server error).
-          if (res.ok) {
+          // Only the app's own page becomes the offline app (never a 404, a server error or a legal page).
+          const app = url.pathname === SCOPE.pathname || url.pathname === SCOPE.pathname + 'index.html';
+          if (res.ok && app) {
             const copy = res.clone();
             caches.open(APP).then((c) => c.put(SCOPE.href, copy)).catch(() => {});
           }

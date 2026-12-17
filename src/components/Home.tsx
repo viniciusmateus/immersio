@@ -9,6 +9,7 @@ import { attemptsText } from '../lib/score';
 import { speechSupported } from '../lib/speech';
 import type { LessonMode } from '../types';
 import Topbar from './Topbar';
+import { CREDITS_URL, PRIVACY_URL, TERMS_URL } from '../lib/legal';
 
 const ICONS: Record<LessonMode, React.ReactElement> = {
   main: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5" /></svg>,
@@ -102,7 +103,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
           );
         })}
         <footer className="home__foot">
-          Fotos: Wikimedia Commons (licenças livres) e algumas geradas por IA · <a href={`${import.meta.env.BASE_URL}img/${COURSE.language}/credits.json`} target="_blank" rel="noreferrer">créditos</a> · Vozes neurais geradas
+          Fotos: Wikimedia Commons (licenças livres) e algumas geradas por IA · Vozes sintéticas · <a href={CREDITS_URL} target="_blank" rel="noreferrer">Créditos</a> · <a href={PRIVACY_URL} target="_blank" rel="noreferrer">Privacidade</a> · <a href={TERMS_URL} target="_blank" rel="noreferrer">Termos</a>
         </footer>
       </main>
       <BottomNav active="lesson" />

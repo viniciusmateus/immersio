@@ -10,6 +10,7 @@ import { ADVANCE_DELAY } from '../lib/settings';
 import { micState, requestMic, setMicState, speechSupported } from '../lib/speech';
 import type { LessonMode, Screen, ScreenResult } from '../types';
 import SettingsPanel, { GearIcon } from './SettingsPanel';
+import { PRIVACY_URL } from '../lib/legal';
 
 /** Saved run to resume; a finished run starts over (opening "Refazer"/"Revisar" must not land on a full run). */
 function resume(key: string, plan: Screen[]) {
@@ -152,7 +153,8 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
           <div className="modal">
             <div className="modal__icon"><MicIcon /></div>
             <h2>Ativar atividades de fala?</h2>
-            <p>Você vai repetir as frases em voz alta e receber nota de pronúncia, palavra por palavra. O áudio é processado pelo reconhecimento de voz do navegador.</p>
+            <p>Você vai repetir as frases em voz alta e receber nota de pronúncia, palavra por palavra.</p>
+            <p className="modal__fine">Para isso, o Immersio usa o microfone só durante as atividades de fala. O áudio é enviado ao serviço de reconhecimento de voz do Google, que o transforma em texto para dar a nota. O Immersio não guarda nem recebe sua voz: a gravação para comparar com o nativo fica só na memória do aparelho e some ao sair do exercício. <a href={PRIVACY_URL + '#dados'} target="_blank" rel="noreferrer">Política de Privacidade</a></p>
             <div className="modal__actions">
               <button className="btn" onClick={() => { setMicState('off'); setMic('off'); }}>Continuar sem fala</button>
               <button className="btn btn--primary" onClick={async () => setMic((await requestMic()) ? 'granted' : 'off')}>Permitir microfone</button>

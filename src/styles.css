@@ -494,3 +494,9 @@ kbd {
 .listen-card { text-decoration: none; color: var(--ink); }
 .listen-card > svg { flex: none; color: var(--brand); }
 .listen-more { width: 100%; padding: 14px; border: 2px dashed color-mix(in srgb, #fff 55%, transparent); border-radius: 12px; background: none; color: #fff; font: 600 16px Figtree, sans-serif; cursor: pointer; }
+
+/* Legal links and fine print */
+.legal-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.legal-links a, .modal__fine a, .profile-form__legal a { color: var(--brand); font-weight: 600; text-underline-offset: 3px; }
+.modal p.modal__fine { font-size: 13px; color: var(--ink-3); line-height: 1.45; }
+.profile-form__legal { font-size: 12.5px; color: var(--ink-3); text-align: center; margin: 12px 0 0; }
