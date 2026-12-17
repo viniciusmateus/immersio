@@ -2,6 +2,7 @@ import it from '../../content/it.json';
 import type { Concept, Course, Lesson } from '../types';
 import type { PlanContext } from './plan';
 import { conflictRule } from './similar';
+import IMAGE_VERSIONS from 'virtual:image-versions';
 
 export const COURSE = it as Course;
 const LANG = COURSE.language;
@@ -23,7 +24,8 @@ export function findLesson(id: string): { lesson: Lesson; unitIndex: number; les
   return null;
 }
 
-export const imageUrl = (id: string) => `${import.meta.env.BASE_URL}img/${LANG}/${id}.jpg`;
+/** Versioned by content (?v=…): a photo replaced in a deploy is fetched anew instead of shown from the cache. */
+export const imageUrl = (id: string) => `${import.meta.env.BASE_URL}img/${LANG}/${id}.jpg${IMAGE_VERSIONS[id] ? `?v=${IMAGE_VERSIONS[id]}` : ''}`;
 export const audioUrl = (id: string, slow = false) => `${import.meta.env.BASE_URL}audio/${LANG}/${id}${slow ? '.slow' : ''}.mp3`;
 
 export const coverId = (l: Lesson) => l.cover ?? l.concepts[0].id;
