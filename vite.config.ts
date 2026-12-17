@@ -1,5 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync } from 'node:fs'
 
 /** Course files: drop the fields only the media scripts read (image search or generation prompt, photo centre, TTS voice, the one-new-word exemption). */
 const SCRIPT_ONLY = new Set(['query', 'prompt', 'center', 'voice', 'chunk'])
@@ -12,8 +14,21 @@ const courseForApp = (): Plugin => ({
   },
 })
 
+/** Short content hash of every picture (public/img/it/, shared by all languages): the app asks for img?v=<hash>. */
+const imageVersions = (): Plugin => ({
+  name: 'image-versions',
+  resolveId: (id) => (id === 'virtual:image-versions' ? '\0image-versions' : undefined),
+  load(id) {
+    if (id !== '\0image-versions') return
+    const dir = new URL('./public/img/it/', import.meta.url)
+    const v: Record<string, string> = {}
+    for (const f of readdirSync(dir)) if (f.endsWith('.jpg')) v[f.slice(0, -4)] = createHash('sha1').update(readFileSync(new URL(f, dir))).digest('hex').slice(0, 8)
+    return `export default ${JSON.stringify(v)}`
+  },
+})
+
 // GitHub Pages serve em /immersio/; localmente (dev) continua na raiz.
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? '/immersio/' : '/',
-  plugins: [courseForApp(), react()],
+  plugins: [courseForApp(), imageVersions(), react()],
 }))

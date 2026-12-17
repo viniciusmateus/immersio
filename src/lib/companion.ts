@@ -33,11 +33,11 @@ export function trackUrl(base: string, lang: string, unitId: string, marks: Mark
 }
 
 /** Everything the companion of a unit needs without a connection: the track, its timings, every picture. */
-export function offlineUrls(unit: Unit, base: string, lang: string, marks: Mark[] = []): string[] {
+export function offlineUrls(unit: Unit, base: string, lang: string, marks: Mark[] = [], image = (id: string) => `${base}img/${lang}/${id}.jpg`): string[] {
   return [
     trackUrl(base, lang, unit.id, marks),
     marksUrl(base, lang, unit.id),
-    ...unit.lessons.flatMap((l) => l.concepts.map((c) => `${base}img/${lang}/${c.id}.jpg`)),
+    ...unit.lessons.flatMap((l) => l.concepts.map((c) => image(c.id))),
   ];
 }
 

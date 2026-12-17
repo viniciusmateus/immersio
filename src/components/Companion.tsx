@@ -18,7 +18,7 @@ export default function Companion({ unitId, onExit }: { unitId: string; onExit: 
   const [playing, setPlaying] = useState(false);
   const [offline, setOffline] = useState<'unknown' | 'no' | 'saving' | 'yes' | 'error'>('unknown');
   const [progress, setProgress] = useState(0);
-  const urls = offlineUrls(unit, BASE, LANG, marks ?? []);
+  const urls = offlineUrls(unit, BASE, LANG, marks ?? [], imageUrl);
 
   useEffect(() => {
     stopLessonAudio();
