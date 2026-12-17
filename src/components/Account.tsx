@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/cloud';
+import { useSession } from '../lib/session';
 import { syncNow } from '../lib/sync';
 import { PRIVACY_URL, TERMS_URL } from '../lib/legal';
 
@@ -17,7 +17,7 @@ const explain = (m: string) =>
 
 /** Sign in / create an account / sync status. The app works without an account; an account keeps the progress safe and shared between devices. */
 export default function Account({ onClose }: { onClose: () => void }) {
-  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const session = useSession();
   const [mode, setMode] = useState<Mode>('in');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -25,11 +25,6 @@ export default function Account({ onClose }: { onClose: () => void }) {
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
 
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
-    return () => data.subscription.unsubscribe();
-  }, []);
   useEffect(() => {
     const h = (e: KeyboardEvent) => e.key === 'Escape' && (e.stopImmediatePropagation(), onClose());
     window.addEventListener('keydown', h, true);

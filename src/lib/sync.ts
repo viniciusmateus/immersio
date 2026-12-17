@@ -12,6 +12,7 @@ import { reloadSettings } from './settings';
  * A profile missing in the cloud is new when this device never synced it, and deleted elsewhere when it did.
  */
 
+const RELOADED = 'immersio.cloud.reloaded';
 const knownKey = (uid: string) => `immersio.cloud.${uid}`;
 const readKnown = (uid: string): string[] => {
   try {
@@ -102,10 +103,20 @@ let session: Session | null = null;
 
 /** Starts the background sync: once the session is known, again a few seconds after something is saved, and when the connection returns. */
 export function startSync() {
+  let first = true;
   const later = () => {
     clearTimeout(timer);
-    if (session && navigator.onLine) timer = setTimeout(() => syncNow().catch(() => {}), 4000);
+    if (session && navigator.onLine) timer = setTimeout(sync, 4000);
   };
+  const sync = () =>
+    syncNow()
+      .then((changed) => {
+        // The first sync of a page load brings in profiles from other devices: reload to show them (never mid-lesson, and not in a loop).
+        const recent = Date.now() - Number(sessionStorage.getItem(RELOADED) || 0) < 60000;
+        if (changed && first && !recent && !location.hash.startsWith('#/lesson')) (sessionStorage.setItem(RELOADED, String(Date.now())), location.reload());
+        first = false;
+      })
+      .catch(() => {});
   supabase.auth.onAuthStateChange((_event, s) => {
     session = s;
     if (s) later();
