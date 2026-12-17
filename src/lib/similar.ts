@@ -37,9 +37,12 @@ function sameNoun(a: string, b: string) {
 
 /** Same thing in both sentences ("Il cane salta." / "un cane grande"). */
 export function shareNoun(a: Concept, b: Concept) {
-  const nb = nouns(b.text);
-  return nouns(a.text).some((x) => nb.some((y) => sameNoun(x, y)));
+  const nb = nouns(base(b));
+  return nouns(base(a)).some((x) => nb.some((y) => sameNoun(x, y)));
 }
+
+/** The Italian phrase: the rules read Italian, and the pictures (what may clash) are the same in every language. */
+const base = (c: Concept) => c.src ?? c.text;
 
 const ARTICLES = new Set('il lo la l i gli le un uno una'.split(' '));
 const NUMBERS: Record<string, number> = { due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10 };
@@ -73,6 +76,6 @@ export function conflictRule(groups: string[][] = []): Conflict {
     if (a.id === b.id) return true;
     const ga = inGroups.get(a.id), gb = inGroups.get(b.id);
     if (ga && gb && ga.some((i) => gb.includes(i))) return true;
-    return shareNoun(a, b) && !minimalPair(a.text, b.text);
+    return shareNoun(a, b) && !minimalPair(base(a), base(b));
   };
 }

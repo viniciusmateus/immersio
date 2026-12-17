@@ -5,7 +5,8 @@ import Units from './components/Units';
 import Companion from './components/Companion';
 import Study from './components/Study';
 import Profiles from './components/Profiles';
-import { currentProfile, switchProfile, type Profile } from './lib/profiles';
+import { currentLanguage, currentProfile, switchProfile, type Profile } from './lib/profiles';
+import { COURSE } from './lib/course';
 import { reloadSettings } from './lib/settings';
 import type { LessonMode } from './types';
 
@@ -29,6 +30,7 @@ export default function App() {
     return (
       <Profiles
         onEnter={(p) => {
+          if (currentLanguage() !== COURSE.language) return location.reload(); // that profile studies another language
           reloadSettings();
           setProfile(p);
         }}

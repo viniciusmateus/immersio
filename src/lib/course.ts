@@ -1,10 +1,20 @@
 import it from '../../content/it.json';
-import type { Concept, Course, Lesson } from '../types';
+import type { Concept, Course, Lesson, Translation } from '../types';
 import type { PlanContext } from './plan';
 import { conflictRule } from './similar';
+import { currentLanguage } from './profiles';
+import { translateCourse } from './translate';
+import IMAGE_VERSIONS from 'virtual:image-versions';
 
-export const COURSE = it as Course;
+/** Other languages are loaded only when the profile studies them (one small file each). */
+const translations = import.meta.glob<Translation>(['../../content/*.json', '!../../content/it.json', '!../../content/picks-*.json'], { import: 'default' });
+const load = translations[`../../content/${currentLanguage()}.json`];
+
+/** The course of the current profile's language, fixed for the page's lifetime: switching language reloads the app. */
+export const COURSE: Course = load ? translateCourse(it as Course, await load()) : (it as Course);
 const LANG = COURSE.language;
+/** Pictures belong to the base course: every language shows the same ones. */
+const IMG = COURSE.images ?? LANG;
 
 const byId = new Map<string, Concept>();
 for (const u of COURSE.units) for (const l of u.lessons) for (const c of l.concepts) byId.set(c.id, c);
@@ -23,7 +33,8 @@ export function findLesson(id: string): { lesson: Lesson; unitIndex: number; les
   return null;
 }
 
-export const imageUrl = (id: string) => `${import.meta.env.BASE_URL}img/${LANG}/${id}.jpg`;
+/** Versioned by content (?v=…): a photo replaced in a deploy is fetched anew instead of shown from the cache. */
+export const imageUrl = (id: string) => `${import.meta.env.BASE_URL}img/${IMG}/${id}.jpg${IMAGE_VERSIONS[id] ? `?v=${IMAGE_VERSIONS[id]}` : ''}`;
 export const audioUrl = (id: string, slow = false) => `${import.meta.env.BASE_URL}audio/${LANG}/${id}${slow ? '.slow' : ''}.mp3`;
 
 export const coverId = (l: Lesson) => l.cover ?? l.concepts[0].id;

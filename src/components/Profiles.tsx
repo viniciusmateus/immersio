@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { COURSE } from '../lib/course';
+import { LANGUAGES, type LanguageId } from '../lib/languages';
 import { PRIVACY_URL, TERMS_URL } from '../lib/legal';
 import { COLORS, createProfile, importProfile, listProfiles, switchProfile, type Profile } from '../lib/profiles';
 
@@ -17,13 +17,14 @@ export default function Profiles({ onEnter }: { onEnter: (p: Profile) => void })
   const [creating, setCreating] = useState(profiles.length === 0);
   const [name, setName] = useState('');
   const [color, setColor] = useState(COLORS[profiles.length % COLORS.length]);
+  const [lang, setLang] = useState<LanguageId>('it');
   const [error, setError] = useState('');
   const file = useRef<HTMLInputElement>(null);
 
   const create = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return setError('Digite seu nome.');
-    onEnter(createProfile(name, color));
+    onEnter(createProfile(name, color, lang));
   };
 
   return (
@@ -32,8 +33,18 @@ export default function Profiles({ onEnter }: { onEnter: (p: Profile) => void })
         <div className="brand brand--big"><span className="brand__mark" />Immersio</div>
         {creating ? (
           <form onSubmit={create} className="profile-form">
-            <h1>{profiles.length ? 'Novo perfil' : `Bem-vindo! Vamos aprender ${COURSE.name.toLowerCase()}.`}</h1>
-            <p>Crie um perfil: seu progresso e suas configurações ficam guardados nele, só neste aparelho.</p>
+            <h1>{profiles.length ? 'Novo perfil' : 'Bem-vindo! Que idioma vamos aprender?'}</h1>
+            <p>Crie um perfil: seu progresso e suas configurações ficam guardados nele, só neste aparelho. Dá para trocar de idioma depois, e o progresso de cada um fica separado.</p>
+            <div className="field">
+              <span>Idioma</span>
+              <div className="langs" role="radiogroup" aria-label="Idioma do curso">
+                {LANGUAGES.map((l) => (
+                  <button key={l.id} type="button" role="radio" aria-checked={l.id === lang} className={`lang-chip ${l.id === lang ? 'is-on' : ''}`} onClick={() => setLang(l.id)}>
+                    <span aria-hidden>{l.flag}</span> {l.name}
+                  </button>
+                ))}
+              </div>
+            </div>
             <label className="field">
               <span>Seu nome</span>
               <input autoFocus value={name} maxLength={30} onChange={(e) => (setName(e.target.value), setError(''))} placeholder="Ex.: Ana" />

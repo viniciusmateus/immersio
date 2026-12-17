@@ -12,6 +12,9 @@ the pauses are silent frames of the same format. Standard library only.
 import json, random, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from course import load_course  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 FIRST_PAUSE, SECOND_PAUSE = 2.5, 3.0
 
@@ -83,7 +86,7 @@ def mixed(unit):
 
 
 def main(lang):
-    course = json.loads((ROOT / "content" / f"{lang}.json").read_text("utf-8"))
+    course = load_course(lang)
     out = ROOT / "public" / "audio" / lang
     for unit in course["units"]:
         track, marks, n_frames, fmt = bytearray(), [], 0, None

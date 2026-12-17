@@ -1,5 +1,5 @@
 import type { LessonMode, Screen, ScreenResult } from '../types';
-import { profileKey } from './profiles';
+import { courseKey } from './profiles';
 import { fits, planSig } from './runsig';
 
 export { fits, planSig };
@@ -15,7 +15,7 @@ type Store = Record<string, Run>; // key: `${lessonId}:${mode}`
 
 const read = (): Store => {
   try {
-    return JSON.parse(localStorage.getItem(profileKey('progress')) || '{}');
+    return JSON.parse(localStorage.getItem(courseKey('progress')) || '{}');
   } catch {
     return {};
   }
@@ -31,13 +31,13 @@ export function loadRun(key: string, plan: Screen[]): Run | null {
 export function saveRun(key: string, results: (ScreenResult | null)[], ms = 0, plan?: Screen[]) {
   const s = read();
   s[key] = { results, updated: Date.now(), ms, plan: plan && planSig(plan) };
-  localStorage.setItem(profileKey('progress'), JSON.stringify(s));
+  localStorage.setItem(courseKey('progress'), JSON.stringify(s));
 }
 
 export function clearRun(key: string) {
   const s = read();
   delete s[key];
-  localStorage.setItem(profileKey('progress'), JSON.stringify(s));
+  localStorage.setItem(courseKey('progress'), JSON.stringify(s));
 }
 
 export function summary(key: string) {
@@ -55,7 +55,7 @@ export interface Attempt { at: number; pct: number; wrong: number; ms: number }
 const HISTORY = 'history';
 const readHistory = (): Record<string, Attempt[]> => {
   try {
-    return JSON.parse(localStorage.getItem(profileKey(HISTORY)) || '{}');
+    return JSON.parse(localStorage.getItem(courseKey(HISTORY)) || '{}');
   } catch {
     return {};
   }
@@ -70,13 +70,13 @@ export function addAttempt(lessonId: string, mode: LessonMode, results: (ScreenR
   const h = readHistory();
   const k = runKey(lessonId, mode);
   h[k] = [...(h[k] ?? []), { at: Date.now(), pct: Math.round((ok / Math.max(1, rs.length)) * 100), wrong: rs.length - ok, ms }].slice(-20);
-  localStorage.setItem(profileKey(HISTORY), JSON.stringify(h));
+  localStorage.setItem(courseKey(HISTORY), JSON.stringify(h));
 }
 
 /** Erases this learner's progress and attempt history (settings and profile stay). */
 export function resetProgress() {
-  localStorage.removeItem(profileKey('progress'));
-  localStorage.removeItem(profileKey(HISTORY));
+  localStorage.removeItem(courseKey('progress'));
+  localStorage.removeItem(courseKey(HISTORY));
 }
 
 /** Steps finished since midnight, across every lesson: progress toward the daily goal. */

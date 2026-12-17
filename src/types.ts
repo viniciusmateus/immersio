@@ -1,6 +1,9 @@
 export interface Concept {
   id: string;
   text: string; // target-language phrase
+  /** Translated courses: the base (Italian) phrase. Which phrases may be options of one question depends on the
+   * pictures, so it is decided on the base phrases, the same in every language. */
+  src?: string;
   pt: string; // translation (only shown on demand)
   query?: string; // image search term (build scripts only)
   prompt?: string; // when set, the picture is generated from this description (scripts/generate.py)
@@ -36,6 +39,19 @@ export interface Course {
    * never options of the same question. Same-noun phrases ("un fiore" / "un fiore giallo") are caught automatically.
    */
   confusable?: string[][];
+  /** Folder of the pictures (public/img/<images>/), when they are another course's: translated courses share the Italian ones. */
+  images?: string;
+}
+
+/** A course in another language (content/<lang>.json): the base course's phrases translated, by concept id. */
+export interface Translation {
+  language: string;
+  locale: string;
+  name: string;
+  voices: string[];
+  texts: Record<string, string>;
+  /** First-person phrases said by the pictured person: their gender, so the voice matches. */
+  speaker?: Record<string, 'f' | 'm'>;
 }
 
 /* ---------- Screens: one per step of a lesson. Add a new kind here + in exercises/registry.ts ---------- */
