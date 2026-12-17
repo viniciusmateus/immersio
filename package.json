@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:hosting": "tsc --noEmit && vite build --mode hosting",
+    "deploy:hosting": "npm run build:hosting && firebase deploy --only hosting --project immersio-language",
     "preview": "vite preview",
     "test": "node --test tests/*.test.ts",
     "media:images": "python scripts/images.py candidates it",
