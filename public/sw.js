@@ -1,7 +1,7 @@
 // Offline support: the app opens without a connection, and pictures/audio already seen (or downloaded for the
 // audio companion) play from the cache. Pages: network first (always the latest version when online).
 const APP = 'immersio-app';
-const MEDIA = 'immersio-media'; // same name as MEDIA_CACHE in src/lib/companion.ts
+const MEDIA = 'immersio-media';
 const SCOPE = new URL(self.registration.scope);
 
 self.addEventListener('install', (e) => {

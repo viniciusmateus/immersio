@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { stop as stopLessonAudio } from '../lib/audio';
 import { COURSE, concept, imageUrl } from '../lib/course';
-import { markAt, marksUrl, MEDIA_CACHE, offlineUrls, randomStart, type Mark } from '../lib/companion';
+import { markAt, marksUrl, randomStart, trackUrl, type Mark } from '../lib/companion';
 
 const BASE = import.meta.env.BASE_URL;
 const LANG = COURSE.language;
@@ -16,22 +16,11 @@ export default function Companion({ unitId, onExit }: { unitId: string; onExit: 
   const [marks, setMarks] = useState<Mark[] | null>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [offline, setOffline] = useState<'unknown' | 'no' | 'saving' | 'yes' | 'error'>('unknown');
-  const [progress, setProgress] = useState(0);
-  const urls = offlineUrls(unit, BASE, LANG, marks ?? [], imageUrl);
 
   useEffect(() => {
     stopLessonAudio();
     fetch(marksUrl(BASE, LANG, unit.id)).then((r) => r.json()).then(setMarks).catch(() => setMarks([]));
   }, [unit.id]);
-  useEffect(() => {
-    if (!marks) return;
-    if (!('caches' in window)) return setOffline('no');
-    caches
-      .open(MEDIA_CACHE)
-      .then(async (c) => setOffline((await c.match(urls[0])) && (await c.match(urls[urls.length - 1])) ? 'yes' : 'no'))
-      .catch(() => setOffline('no'));
-  }, [marks]);
 
   const current = marks?.[index] ? concept(marks[index].id) : unit.lessons[0].concepts[0];
 
@@ -73,22 +62,6 @@ export default function Companion({ unitId, onExit }: { unitId: string; onExit: 
     else a.pause();
   };
 
-  const save = async () => {
-    setOffline('saving');
-    setProgress(0);
-    try {
-      const c = await caches.open(MEDIA_CACHE);
-      let done = 0;
-      for (const u of urls) {
-        if (!(await c.match(u))) await c.add(u);
-        setProgress(Math.round((++done / urls.length) * 100));
-      }
-      setOffline('yes');
-    } catch {
-      setOffline('error');
-    }
-  };
-
   return (
     <div className="page companion" style={{ ['--unit' as string]: unit.color }}>
       <header className="companion__top">
@@ -102,9 +75,9 @@ export default function Companion({ unitId, onExit }: { unitId: string; onExit: 
       </figure>
       <audio
         ref={audio}
-        src={marks ? urls[0] : undefined}
+        src={marks ? trackUrl(BASE, LANG, unit.id, marks) : undefined}
         loop
-        preload="auto"
+        preload="metadata"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onTimeUpdate={(e) => {
@@ -122,18 +95,6 @@ export default function Companion({ unitId, onExit }: { unitId: string; onExit: 
       <p className="companion__hint">
         Toca sem parar as frases de todas as lições da unidade, misturadas, cada uma duas vezes, com tempo para repetir em voz alta. Pode bloquear a tela e fazer outras coisas.
       </p>
-      <div className="companion__offline">
-        {offline === 'yes' ? (
-          <span className="companion__ok">✓ Disponível sem internet</span>
-        ) : offline === 'saving' ? (
-          <span>Baixando… {progress}%</span>
-        ) : offline === 'no' || offline === 'error' ? (
-          <>
-            <button className="btn" onClick={save}>Baixar para ouvir sem internet</button>
-            {offline === 'error' && <small>Não consegui baixar tudo. Verifique a conexão e tente de novo.</small>}
-          </>
-        ) : null}
-      </div>
     </div>
   );
 }

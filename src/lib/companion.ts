@@ -1,5 +1,4 @@
 /** Audio companion: pure helpers (no DOM, no Vite), unit-testable in Node. */
-import type { Unit } from '../types.ts';
 
 export interface Mark { id: string; start: number }
 
@@ -31,15 +30,3 @@ export function trackUrl(base: string, lang: string, unitId: string, marks: Mark
   for (const ch of JSON.stringify(marks)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
   return `${base}audio/${lang}/unit-${unitId}.mp3?v=${h.toString(36)}`;
 }
-
-/** Everything the companion of a unit needs without a connection: the track, its timings, every picture. */
-export function offlineUrls(unit: Unit, base: string, lang: string, marks: Mark[], image: (id: string) => string): string[] {
-  return [
-    trackUrl(base, lang, unit.id, marks),
-    marksUrl(base, lang, unit.id),
-    ...unit.lessons.flatMap((l) => l.concepts.map((c) => image(c.id))),
-  ];
-}
-
-/** Cache the service worker serves media from (see public/sw.js). */
-export const MEDIA_CACHE = 'immersio-media';

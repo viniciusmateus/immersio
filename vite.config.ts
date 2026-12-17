@@ -28,8 +28,8 @@ const imageVersions = (): Plugin => ({
   },
 })
 
-// GitHub Pages serve em /immersio/; localmente (dev) continua na raiz.
+// GitHub Pages serve em /immersio/; o Firebase Hosting, na raiz (BASE=/ npm run build); localmente (dev) também na raiz.
 export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/immersio/' : '/',
+  base: command === 'build' ? process.env.BASE ?? '/immersio/' : '/',
   plugins: [courseForApp(), imageVersions(), react()],
 }))

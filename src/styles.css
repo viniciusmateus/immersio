@@ -489,8 +489,6 @@ kbd {
 .companion__play:active { transform: scale(.94); }
 .companion__play.is-on { background: var(--unit, var(--brand)); }
 .companion__hint { margin: 0; max-width: 40ch; color: var(--ink-2); font-size: 15px; }
-.companion__offline { display: grid; gap: 6px; justify-items: center; min-height: 44px; color: var(--ink-2); }
-.companion__ok { color: var(--ok); font-weight: 600; }
 
 /* Estudar · Ouvir: the unit audio companion */
 .listen-card { text-decoration: none; color: var(--ink); }

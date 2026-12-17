@@ -173,17 +173,6 @@ test('companion: the phrase playing at a given time', async () => {
   assert.equal(markAt([], 3), -1);
 });
 
-test('companion: what to download to listen offline (track, timings, every picture)', async () => {
-  const { offlineUrls, trackUrl } = await import('../src/lib/companion.ts');
-  const unit = { id: 'u1', title: 'U', color: '#000', lessons: [{ id: 'l', title: 'L', concepts: [{ id: 'a', text: 'a', pt: 'a' }, { id: 'b', text: 'b', pt: 'b' }] }] };
-  assert.deepEqual(offlineUrls(unit as never, '/immersio/', 'it', [], (id) => `/immersio/img/it/${id}.jpg`), [
-    trackUrl('/immersio/', 'it', 'u1', []),
-    '/immersio/audio/it/unit-u1.json',
-    '/immersio/img/it/a.jpg',
-    '/immersio/img/it/b.jpg',
-  ]);
-});
-
 test('companion: the track URL changes whenever the unit track changes (no stale audio from the cache)', async () => {
   const { trackUrl } = await import('../src/lib/companion.ts');
   const a = [{ id: 'a', start: 0 }, { id: 'b', start: 9.2 }];
@@ -208,11 +197,4 @@ test('install: what the settings offer (installed, one-tap install, iPhone steps
   assert.equal(installState({ standalone: false, canPrompt: true, ios: false }), 'prompt');
   assert.equal(installState({ standalone: false, canPrompt: false, ios: true }), 'ios');
   assert.equal(installState({ standalone: false, canPrompt: false, ios: false }), 'menu');
-});
-
-test('companion: the service worker and the page use the same media cache', async () => {
-  const { MEDIA_CACHE } = await import('../src/lib/companion.ts');
-  const { readFileSync } = await import('node:fs');
-  const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
-  assert.match(sw, new RegExp(`const MEDIA = '${MEDIA_CACHE}'`));
 });
