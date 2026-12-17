@@ -1,6 +1,8 @@
 import { audioUrl, concept, COURSE } from './course';
 
 let current: HTMLAudioElement | null = null;
+/** Ends the `say()` still waiting on `current`: a paused recording never fires `ended`, so whoever awaited it would hang. */
+let release: (() => void) | null = null;
 const cache = new Map<string, HTMLAudioElement>();
 
 function el(src: string) {
@@ -19,6 +21,7 @@ export function preload(ids: string[]) {
 }
 
 export function stop() {
+  release?.();
   if (current) {
     current.pause();
     current.currentTime = 0;
@@ -36,11 +39,15 @@ export function say(id: string, slow = false, early = 0): Promise<void> {
     const done = () => {
       a.removeEventListener('ended', done);
       a.removeEventListener('error', fail);
+      a.removeEventListener('timeupdate', tick);
+      if (release === done) release = null;
       resolve();
     };
     const fail = () => {
       a.removeEventListener('ended', done);
       a.removeEventListener('error', fail);
+      a.removeEventListener('timeupdate', tick);
+      if (release === done) release = null;
       const u = new SpeechSynthesisUtterance(concept(id).text);
       u.lang = COURSE.locale;
       u.rate = slow ? 0.6 : 0.95;
@@ -48,14 +55,11 @@ export function say(id: string, slow = false, early = 0): Promise<void> {
       speechSynthesis.speak(u);
     };
     const tick = () => {
-      if (early && a.duration && a.currentTime >= a.duration - early) {
-        a.removeEventListener('timeupdate', tick);
-        done();
-      }
+      if (early && a.duration && a.currentTime >= a.duration - early) done();
     };
     if (early) a.addEventListener('timeupdate', tick);
-    a.addEventListener('ended', () => a.removeEventListener('timeupdate', tick), { once: true });
     a.addEventListener('ended', done);
+    release = done;
     a.addEventListener('error', fail);
     a.currentTime = 0;
     a.play().catch(() => resolve()); // autoplay blocked: the replay button is still there
