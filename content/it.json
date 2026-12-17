@@ -441,77 +441,88 @@
               "id": "ciao",
               "text": "Ciao!",
               "pt": "Oi! / Tchau!",
-              "query": "child waving hand"
+              "query": "child waving hand",
+              "prompt": "a cheerful young man in a t-shirt smiling and waving one raised hand hello at the camera, upper body, plain light wall behind him"
             },
             {
               "id": "buongiorno",
               "text": "Buongiorno!",
               "pt": "Bom dia!",
               "query": "sunrise morning coffee",
-              "center": 0.393
+              "prompt": "early morning in a small cafe: a smiling woman holding a coffee cup greets the barista behind the counter with a raised hand, bright golden morning sunlight through the window"
             },
             {
               "id": "buonanotte",
               "text": "Buonanotte!",
               "pt": "Boa noite! (ao dormir)",
-              "query": "baby sleeping"
+              "query": "baby sleeping",
+              "prompt": "at night a mother sits on the edge of a small child's bed and kisses the forehead of her little daughter, a five year old girl tucked under a colourful blanket with a teddy bear, dim warm bedside lamp, dark window"
             },
             {
               "id": "grazie",
               "text": "Grazie!",
               "pt": "Obrigado!",
-              "query": "woman receiving flowers"
+              "query": "woman receiving flowers",
+              "prompt": "a young woman receiving a wrapped gift box from a friend, her hand on her heart, a grateful thankful smile"
             },
             {
               "id": "piacere",
               "text": "Piacere!",
               "pt": "Prazer!",
-              "query": "handshake meeting smiling"
+              "query": "handshake meeting smiling",
+              "prompt": "two adults, a man and a woman in office clothes, shaking hands and smiling as they meet for the first time, both faces visible, office lobby"
             },
             {
               "id": "arrivederci",
               "text": "Arrivederci!",
               "pt": "Até logo!",
-              "query": "people waving goodbye"
+              "query": "people waving goodbye",
+              "prompt": "a woman standing at the open front door of her house waving goodbye to a friend who walks away down the garden path, seen from behind"
             },
             {
               "id": "buonasera",
               "text": "Buonasera!",
               "pt": "Boa noite! (ao chegar)",
-              "query": "city street evening lights"
+              "query": "city street evening lights",
+              "prompt": "evening at the entrance of a restaurant: a smiling host in a suit greets an arriving elegant couple at the door, warm lights, deep blue dusk sky"
             },
             {
               "id": "come-stai",
               "text": "Come stai?",
               "pt": "Como você está?",
               "query": "friends talking",
-              "chunk": true
+              "chunk": true,
+              "prompt": "two friends meeting on a city sidewalk, one puts a hand on the other's shoulder and asks with a caring, curious expression, the other smiles about to answer"
             },
             {
               "id": "buon-appetito",
               "text": "Buon appetito!",
               "pt": "Bom apetite!",
               "query": "family eating dinner table",
-              "chunk": true
+              "chunk": true,
+              "prompt": "a smiling waiter places a steaming plate of spaghetti in front of a happy customer seated at a restaurant table, close view of the table"
             },
             {
               "id": "benvenuti",
               "text": "Benvenuti!",
               "pt": "Bem-vindos!",
-              "query": "welcome sign"
+              "query": "welcome sign",
+              "prompt": "a smiling hotel host standing in the open doorway with both arms wide open, welcoming a family with suitcases arriving"
             },
             {
               "id": "pronto",
               "text": "Pronto?",
               "pt": "Alô?",
-              "query": "woman talking on mobile phone"
+              "query": "woman talking on mobile phone",
+              "prompt": "a man answering a ringing smartphone, holding it to his ear, eyebrows raised, mouth open as if saying hello, attentive expression"
             },
             {
               "id": "buon-viaggio",
               "text": "Buon viaggio!",
               "pt": "Boa viagem!",
               "query": "plain:waving goodbye",
-              "chunk": true
+              "chunk": true,
+              "prompt": "at an airport departure gate a mother hugs her young adult son who carries a backpack and holds a passport and boarding pass, an airplane visible through the large window"
             }
           ]
         },
@@ -523,51 +534,57 @@
               "id": "io-sono-donna",
               "text": "Io sono una donna.",
               "pt": "Eu sou uma mulher.",
-              "query": "woman smiling portrait"
+              "query": "woman smiling portrait",
+              "prompt": "one adult woman about thirty years old smiling, pointing at herself with both hands on her chest, upper body portrait, plain light background"
             },
             {
               "id": "tu-sei-bambino",
               "text": "Tu sei un bambino.",
               "pt": "Você é um menino.",
               "query": "mother with child",
-              "center": 0.606
+              "prompt": "one little boy about six years old standing in the middle, smiling, an adult hand enters from the side of the picture pointing a finger at him, plain light background"
             },
             {
               "id": "lui-medico",
               "text": "Lui è un medico.",
               "pt": "Ele é médico.",
-              "query": "doctor stethoscope"
+              "query": "doctor stethoscope",
+              "prompt": "one male doctor in a white coat with a stethoscope around his neck, standing in a hospital corridor, upper body, friendly face looking at the camera"
             },
             {
               "id": "lei-insegnante",
               "text": "Lei è un'insegnante.",
               "pt": "Ela é professora.",
-              "query": "teacher classroom"
+              "query": "teacher classroom",
+              "prompt": "one female teacher standing in front of a green chalkboard with simple chalk drawings of a sun and a tree, teaching, holding a piece of chalk, upper body, no writing on the board"
             },
             {
               "id": "noi-amici",
               "text": "Noi siamo amici.",
               "pt": "Nós somos amigos.",
-              "query": "group of friends smiling"
+              "query": "group of friends smiling",
+              "prompt": "four young friends, two men and two women, standing side by side with their arms around each other's shoulders, laughing together in a park"
             },
             {
               "id": "loro-famiglia",
               "text": "Loro sono una famiglia.",
               "pt": "Eles são uma família.",
-              "query": "happy family"
+              "query": "happy family",
+              "prompt": "a family of four, father, mother, a boy and a girl, standing together close in front of their house, all smiling at the camera, whole bodies visible"
             },
             {
               "id": "lei-studentessa",
               "text": "Lei è una studentessa.",
               "pt": "Ela é estudante.",
               "query": "student girl books",
-              "center": 0.367
+              "prompt": "one young female university student walking on campus, carrying a backpack and holding books against her chest, smiling"
             },
             {
               "id": "lui-cuoco",
               "text": "Lui è un cuoco.",
               "pt": "Ele é cozinheiro.",
-              "query": "chef portrait white hat"
+              "query": "chef portrait white hat",
+              "prompt": "one male chef in a white uniform and tall white chef's hat stirring a big pot in a restaurant kitchen, upper body"
             },
             {
               "id": "lui-pilota",
@@ -581,19 +598,21 @@
               "text": "Lei è una cantante.",
               "pt": "Ela é cantora.",
               "query": "woman singer concert microphone",
-              "center": 0.6
+              "prompt": "one female singer singing into a microphone on a stage under colourful spotlights, eyes closed, upper body"
             },
             {
               "id": "voi-fratelli",
               "text": "Voi siete fratelli.",
               "pt": "Vocês são irmãos.",
-              "query": "two brothers portrait"
+              "query": "two brothers portrait",
+              "prompt": "two young brothers about eight and ten years old who look very alike, same red hair and freckles, standing side by side with arms around each other, plain light background"
             },
             {
               "id": "io-ragazzo",
               "text": "Io sono un ragazzo.",
               "pt": "Eu sou um rapaz.",
-              "query": "plain:teenage boy portrait"
+              "query": "plain:teenage boy portrait",
+              "prompt": "one teenage boy about sixteen years old smiling, pointing at himself with his thumb, upper body portrait, plain light background"
             }
           ]
         },
@@ -605,74 +624,86 @@
               "id": "si",
               "text": "Sì!",
               "pt": "Sim!",
-              "query": "thumbs up smiling man"
+              "query": "thumbs up smiling man",
+              "prompt": "one woman smiling broadly and nodding yes, giving a thumbs up with one hand, upper body, plain light background"
             },
             {
               "id": "no",
               "text": "No!",
               "pt": "Não!",
-              "query": "stop hand gesture"
+              "query": "stop hand gesture",
+              "prompt": "one man with a serious face crossing both forearms in a big X shape in front of his chest, shaking his head, the clear gesture for no, upper body, plain light background"
             },
             {
               "id": "sono-felice",
               "text": "Sono felice.",
               "pt": "Estou feliz.",
-              "query": "happy woman laughing"
+              "query": "happy woman laughing",
+              "prompt": "one man jumping in the air with joy, both arms raised, laughing, on a green lawn on a sunny day, whole body visible"
             },
             {
               "id": "sono-stanco",
               "text": "Sono stanco.",
               "pt": "Estou cansado.",
-              "query": "yawning"
+              "query": "yawning",
+              "prompt": "one woman hiker sitting on a rock on a mountain trail, exhausted, head hanging down, panting, shoulders slumped, backpack beside her"
             },
             {
               "id": "ho-fame",
               "text": "Ho fame.",
               "pt": "Estou com fome.",
-              "query": "child eating"
+              "query": "child eating",
+              "prompt": "one hungry boy holding his stomach with both hands, looking sadly at an empty plate with a fork and knife on the table in front of him"
             },
             {
               "id": "ho-sete",
               "text": "Ho sete.",
               "pt": "Estou com sede.",
-              "query": "drinking water"
+              "query": "drinking water",
+              "prompt": "one thirsty young man eagerly drinking a big glass of water in one go, head tilted back, upper body"
             },
             {
               "id": "sono-malato",
               "text": "Sono malato.",
               "pt": "Estou doente.",
-              "query": "patient hospital bed"
+              "query": "patient hospital bed",
+              "prompt": "one sick man in bed under a blanket with a thermometer in his mouth, red nose, pale face, box of tissues on the bedside table"
             },
             {
               "id": "va-bene",
               "text": "Va bene!",
               "pt": "Tudo bem!",
               "query": "OK hand sign",
-              "chunk": true
+              "chunk": true,
+              "prompt": "one smiling man making the OK hand sign, thumb and index finger forming a circle, the hand clearly visible next to his face, plain light background"
             },
             {
               "id": "ho-freddo",
               "text": "Ho freddo.",
               "pt": "Estou com frio.",
-              "query": "plain:winter coat snow person"
+              "query": "plain:winter coat snow person",
+              "prompt": "one woman standing outside in falling snow, shivering, hugging herself with both arms, wearing a coat, wool hat and scarf, red nose"
             },
             {
               "id": "ho-caldo",
               "text": "Ho caldo.",
               "pt": "Estou com calor.",
-              "query": "plain:man sweating"
+              "query": "plain:man sweating",
+              "prompt": "one man on a sunny beach on a very hot summer day, red face, drops of sweat on his forehead, wiping his brow with one hand and fanning himself with a paper fan in the other, blazing sun in the blue sky behind him"
             },
             {
               "id": "ho-sonno",
               "text": "Ho sonno.",
               "pt": "Estou com sono.",
-              "query": "person yawning"
+              "query": "person yawning",
+              "prompt": "one woman sitting on a sofa in pajamas in the evening yawning widely, covering her mouth with her hand, eyes half closed, sleepy"
             },
             {
               "id": "sono-triste",
               "text": "Sono triste.",
               "pt": "Estou triste.",
-              "query": "sad woman portrait"
+              "query": "sad woman portrait",
+              "prompt": "one young woman sitting alone on a park bench crying, tears running down her cheeks, wiping her eyes with a tissue, very sad face"
             }
           ]
         },
@@ -684,75 +715,86 @@
               "id": "mattina",
               "text": "la mattina",
               "pt": "a manhã",
-              "query": "sunrise over fields"
+              "query": "sunrise over fields",
+              "prompt": "a woman opening the curtains of a bedroom window and stretching happily as bright early morning sunlight floods into the room, an unmade bed behind her"
             },
             {
               "id": "sera",
               "text": "la sera",
               "pt": "o fim de tarde",
-              "query": "sunset sky"
+              "query": "sunset sky",
+              "prompt": "a city street at dusk: streetlights just switched on, people walking home, shop windows lit, deep blue sky with a last thin orange glow at the horizon"
             },
             {
               "id": "notte",
               "text": "la notte",
               "pt": "a noite",
-              "query": "night sky stars"
+              "query": "night sky stars",
+              "prompt": "a city skyline in the middle of the night, black sky, every building window lit, streets lit by lamps, no moon in the sky"
             },
             {
               "id": "sole",
               "text": "il sole",
               "pt": "o sol",
-              "query": "sun in the sky"
+              "query": "sun in the sky",
+              "prompt": "the bright white sun high in a clear blue sky at midday, above a green meadow, strong daylight, sun clearly visible"
             },
             {
               "id": "luna",
               "text": "la luna",
               "pt": "a lua",
-              "query": "full moon"
+              "query": "full moon",
+              "prompt": "a big full moon in a black night sky, the moon in the middle, surface details clearly visible, nothing else"
             },
             {
               "id": "orologio",
               "text": "l'orologio",
               "pt": "o relógio",
-              "query": "wall clock"
+              "query": "wall clock",
+              "prompt": "one round wall clock with a white face and black numbers, hands showing ten past ten, hanging on a plain light wall"
             },
             {
               "id": "calendario",
               "text": "il calendario",
               "pt": "o calendário",
-              "query": "wall calendar"
+              "query": "wall calendar",
+              "prompt": "one paper wall calendar hanging on a plain wall, showing a month page with a grid of numbered days, one day circled in red, numbers only"
             },
             {
               "id": "buon-compleanno",
               "text": "Buon compleanno!",
               "pt": "Feliz aniversário!",
               "query": "birthday cake candles",
-              "chunk": true
+              "chunk": true,
+              "prompt": "a little girl wearing a party hat blowing out the lit candles on her birthday cake, her family clapping around the table, balloons"
             },
             {
               "id": "stelle",
               "text": "le stelle",
               "pt": "as estrelas",
-              "query": "starry night sky"
+              "query": "starry night sky",
+              "prompt": "a night sky full of bright stars and the milky way above the dark silhouette of mountains, no moon, no city lights"
             },
             {
               "id": "tramonto",
               "text": "il tramonto",
               "pt": "o pôr do sol",
-              "query": "sunset over sea"
+              "query": "sunset over sea",
+              "prompt": "a large orange sun setting into the sea at the horizon, the sun half below the water, orange and red sky reflected on the waves"
             },
             {
               "id": "sveglia",
               "text": "la sveglia",
               "pt": "o despertador",
               "query": "alarm clock bell",
-              "center": 0.634
+              "prompt": "one classic red alarm clock with two metal bells on top ringing loudly on a wooden bedside table, close up, motion lines on the bells"
             },
             {
               "id": "pranzo",
               "text": "il pranzo",
               "pt": "o almoço",
-              "query": "lunch plate table"
+              "query": "lunch plate table",
+              "prompt": "a family eating lunch together outdoors at noon on a sunny terrace, plates of salad and pasta on the table, bright midday light"
             }
           ]
         }
@@ -9469,6 +9511,149 @@
     [
       "trampolino",
       "saltera"
+    ],
+    [
+      "buongiorno",
+      "cameriere",
+      "caffe"
+    ],
+    [
+      "buon-appetito",
+      "cameriere",
+      "pasta"
+    ],
+    [
+      "buonasera",
+      "ristorante",
+      "cameriere"
+    ],
+    [
+      "benvenuti",
+      "hotel",
+      "valigia",
+      "campanello-hotel"
+    ],
+    [
+      "buon-viaggio",
+      "aeroporto",
+      "zaino",
+      "passaporto",
+      "si-abbracciano"
+    ],
+    [
+      "buonanotte",
+      "letto",
+      "camera-letto",
+      "madre-figlia"
+    ],
+    [
+      "mattina",
+      "letto",
+      "camera-letto",
+      "finestra",
+      "tenda"
+    ],
+    [
+      "lui-medico",
+      "ospedale",
+      "stetoscopio"
+    ],
+    [
+      "sono-malato",
+      "letto"
+    ],
+    [
+      "ho-fame",
+      "piatto",
+      "tavolo"
+    ],
+    [
+      "sono-stanco",
+      "montagna",
+      "zaino"
+    ],
+    [
+      "ho-sete",
+      "bicchiere",
+      "acqua"
+    ],
+    [
+      "ho-caldo",
+      "spiaggia",
+      "sole"
+    ],
+    [
+      "notte",
+      "grattacielo",
+      "citta"
+    ],
+    [
+      "sole",
+      "prato",
+      "cielo"
+    ],
+    [
+      "tramonto",
+      "mare",
+      "spiaggia"
+    ],
+    [
+      "stelle",
+      "montagna"
+    ],
+    [
+      "sono-felice",
+      "prato"
+    ],
+    [
+      "sono-triste",
+      "panchina",
+      "parco",
+      "fazzoletto"
+    ],
+    [
+      "pranzo",
+      "loro-famiglia",
+      "pasta",
+      "insalata"
+    ],
+    [
+      "lei-studentessa",
+      "universita",
+      "zaino"
+    ],
+    [
+      "tu-sei-bambino",
+      "bambino"
+    ],
+    [
+      "lei-insegnante",
+      "lavagna",
+      "aula"
+    ],
+    [
+      "lui-cuoco",
+      "cucina",
+      "pentola"
+    ],
+    [
+      "arrivederci",
+      "porta",
+      "giardino"
+    ],
+    [
+      "ciao",
+      "vicini-salutano"
+    ],
+    [
+      "va-bene",
+      "si"
+    ],
+    [
+      "sera",
+      "strada",
+      "lampione",
+      "citta"
     ]
   ]
 }
