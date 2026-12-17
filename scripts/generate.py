@@ -47,6 +47,9 @@ def main(lang, only):
         for c in cs:
             if not c.get("prompt") or (only and c["id"] not in only):
                 continue
+            src_mark = out_dir / f".{c['id']}.src"
+            if src_mark.exists() and src_mark.read_text().startswith("manual:") and c["id"] not in only:
+                continue  # made by hand (scripts/manual.py): never overwritten
             d = ROOT / "media-src" / "generated" / c["id"]
             d.mkdir(parents=True, exist_ok=True)
             if only or not any(d.glob("*.png")):  # named ids: one more take; otherwise only the missing ones
