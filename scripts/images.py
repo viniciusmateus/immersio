@@ -102,8 +102,9 @@ def search(query):
     return res[:N_CANDIDATES]
 
 
-def concepts(lang):
-    course = json.loads((ROOT / "content" / f"{lang}.json").read_text("utf-8"))
+def concepts(lang=None):
+    """Lessons and their concepts (pictures are the same in every language: content/course.json)."""
+    course = json.loads((ROOT / "content" / "course.json").read_text("utf-8"))
     for unit in course["units"]:
         for lesson in unit["lessons"]:
             yield lesson, lesson["concepts"]

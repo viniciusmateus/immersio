@@ -116,8 +116,8 @@ test('study queue grows with the goal and caps redo/reprise at a third', async (
 // Course order: a phrase may bring at most one word the learner hasn't met yet (fixed expressions marked
 // "chunk" are taught whole). Stops "una macchina rossa" showing up before "macchina" or "rosso" were taught.
 test('every phrase brings at most one new word', async () => {
-  const { readFileSync } = await import('node:fs');
-  const course = JSON.parse(readFileSync(new URL('../content/it.json', import.meta.url), 'utf8'));
+  const { loadCourse } = await import('./load.ts');
+  const course = loadCourse('it');
   const FUNC = new Set(("il lo la i gli le l un uno una del della dei delle degli dello al alla ai alle allo agli nel nella nei nelle sul sulla sui sulle col " +
     "di a da in con su per tra fra e ed o ma non che è sono sei siamo siete ho hai ha abbiamo avete hanno c ci si mi ti li ne io tu lui lei noi voi loro " +
     "mio mia tuo tua suo sua nostro nostra questo questa quello quella molto molti molte").split(' '));
@@ -135,8 +135,8 @@ test('every phrase brings at most one new word', async () => {
 });
 
 test('right answer changes position from one screen to the next', async () => {
-  const { readFileSync } = await import('node:fs');
-  const course = JSON.parse(readFileSync(new URL('../content/it.json', import.meta.url), 'utf8'));
+  const { loadCourse } = await import('./load.ts');
+  const course = loadCourse('it');
   for (const u of course.units) for (const l of u.lessons) for (const mode of ['main', 'read', 'listen'] as const) {
     let prev = -1;
     for (const s of buildPlan(l.id, l.concepts, mode, true) as { target: string; options?: string[] }[]) {

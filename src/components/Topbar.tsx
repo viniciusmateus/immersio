@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { COURSE } from '../lib/course';
-import { deleteProfile, exportProfile, setProfileLanguage, type Profile } from '../lib/profiles';
-import { LANGUAGES, isLanguage } from '../lib/languages';
+import { deleteProfile, exportProfile, type Profile } from '../lib/profiles';
+import { languageInfo, type LanguageId } from '../lib/languages';
+import Flag from './Flag';
+import Logo from './Logo';
 import { Avatar } from './Profiles';
 import SettingsPanel, { GearIcon } from './SettingsPanel';
 
@@ -11,22 +13,11 @@ export default function Topbar({ profile, onSwitchProfile }: { profile: Profile;
   return (
     <>
       <header className="topbar">
-        <div className="brand"><span className="brand__mark" />Immersio</div>
+        <Logo />
         <div className="topbar__right">
-          <label className="topbar__lang" title="Idioma do curso">
-            <span className="sr-only">Idioma do curso</span>
-            <select
-              value={COURSE.language}
-              onChange={(e) => {
-                if (!isLanguage(e.target.value)) return;
-                setProfileLanguage(profile.id, e.target.value);
-                location.hash = '#/';
-                location.reload();
-              }}
-            >
-              {LANGUAGES.map((l) => <option key={l.id} value={l.id}>{l.flag} {l.name}</option>)}
-            </select>
-          </label>
+          <a className="topbar__lang" href="#/idiomas" title="Trocar de idioma">
+            <Flag lang={COURSE.language as LanguageId} size={20} /> {COURSE.name}
+          </a>
           <button className="icon-btn" title="Configurações" aria-label="Configurações" onClick={() => setSettingsOpen(true)}><GearIcon /></button>
           <ProfileMenu profile={profile} onSwitch={onSwitchProfile} />
         </div>

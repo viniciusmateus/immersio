@@ -4,11 +4,13 @@
 
 **▶ Experimente:** https://viniciusmateus.github.io/immersio/
 
-Curso de italiano por imersão: nada de tradução. Você vê fotos reais, ouve uma voz nativa e associa, depois repete em voz alta e recebe uma nota de pronúncia palavra por palavra.
+Curso de idiomas por imersão — **italiano, inglês, espanhol, francês e alemão** — nada de tradução. Você vê fotos reais, ouve uma voz nativa e associa, depois repete em voz alta e recebe uma nota de pronúncia palavra por palavra.
 
 ## Curso
 
-Lição introdutória + 20 unidades × 4 lições · **654 conceitos**, cada um com foto real e voz nativa (normal e lenta).
+Lição introdutória + 20 unidades × 4 lições · **972 conceitos**, cada um com foto real e voz nativa (normal e lenta), nos 5 idiomas.
+
+Na primeira visita o app pergunta qual idioma a pessoa quer aprender e guarda a escolha no navegador (`immersio.lang`). Cada perfil tem seu idioma e progresso separado por idioma; trocar é pelo selo de idioma no topo.
 
 | | Unidade | Lições |
 |---|---|---|
@@ -95,16 +97,21 @@ Os níveis ficam em `LEVELS` (`src/lib/score.ts`).
 
 ```
 pip install edge-tts pillow   # uma vez
-npm run media:audio     # edge-tts: vozes neurais it-IT (Elsa, Diego, Isabella, Giuseppe), normal + lenta
+python scripts/audio.py <lang>   # edge-tts: vozes neurais do idioma (lista em content/phrases/<lang>.json), normal + lenta
 npm run media:images    # Wikimedia Commons ("Quality images" primeiro): 8 candidatas por conceito + folha de contato em media-src/
 npm run media:build     # baixa as escolhidas em content/picks-it.json → public/img/it/<id>.jpg (960×720) + credits.json
 ```
 
-Foto ruim? Troque o índice em `content/picks-it.json` (veja `media-src/sheet-<lição>.jpg`) ou mude o `query` do conceito em `content/it.json` e rode `media:images` de novo.
+Foto ruim? Troque o índice em `content/picks-it.json` (veja `media-src/sheet-<lição>.jpg`) ou mude o `query` do conceito em `content/course.json` e rode `media:images` de novo.
 
 ## Adicionar conteúdo
 
-Edite `content/it.json` (unidades → lições → conceitos `{ id, text, pt, query }`) e rode os três comandos de mídia. Outro idioma: crie `content/<lang>.json` e passe o idioma aos scripts.
+O curso é centrado no conceito, não na tradução:
+
+- `content/course.json` — unidades → lições → conceitos `{ id, pt, query, speaker? }`: a foto e o significado, iguais para todos os idiomas.
+- `content/phrases/<lang>.json` — a frase de cada conceito naquele idioma (`phrases`), vozes, `say` (como a voz deve ler) e `chunk`.
+
+Novo conceito: acrescente em `course.json` e a frase em cada `phrases/<lang>.json` (os testes acusam o que faltar). Novo idioma: crie `phrases/<lang>.json`, registre em `src/lib/languages.ts` e rode `python scripts/audio.py <lang>` e `python scripts/companion.py <lang>`. As fotos são compartilhadas (`public/img/it/`).
 
 ## Adicionar um novo tipo de aula
 
@@ -118,7 +125,7 @@ O player (progresso, pausa, pular, placar, retomar) funciona igual para qualquer
 ## Estrutura
 
 ```
-content/          curso (it.json) e escolha de fotos (picks-it.json)
+content/          curso (course.json), frases por idioma (phrases/) e escolha de fotos (picks-it.json)
 public/           imagens e áudios gerados, servidos estáticos
 scripts/          geração de mídia (Python)
 src/components/   Home (unidades), LessonPlayer, Profiles, SettingsPanel

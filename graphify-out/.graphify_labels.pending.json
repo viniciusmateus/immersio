@@ -1,8 +1,11 @@
 {
-  "4": "score.ts",
-  "8": "course.ts",
+  "2": "plan.ts",
+  "4": "core.test.ts",
+  "5": "App.tsx",
+  "11": "vite-env.d.ts",
   "12": "Lições de 12 frases sem repetição, fala sem modelo e áudio companion — design",
   "13": "Review Focus",
   "14": "CLAUDE.md",
-  "15": "Speak.tsx"
+  "16": "LessonPlayer.tsx",
+  "18": "Imagens da Unidade 2: Cumprimentos e apresentações"
 }

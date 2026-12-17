@@ -3,13 +3,14 @@ import react from '@vitejs/plugin-react'
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 
-/** Course files: drop the fields only the media scripts read (image search or generation prompt, photo centre, TTS voice, the one-new-word exemption). */
-const SCRIPT_ONLY = new Set(['query', 'prompt', 'center', 'voice', 'chunk', 'say'])
+/** Course files: drop the fields only the media scripts read (picture search, generation prompt, photo centre, speaker,
+ * TTS voices and spellings, the one-new-word exemption). Concept ids never use these names. */
+const SCRIPT_ONLY = new Set(['query', 'prompt', 'center', 'take', 'speaker', 'voices', 'voice', 'say', 'chunk'])
 const courseForApp = (): Plugin => ({
   name: 'course-for-app',
   enforce: 'pre',
   transform(code, id) {
-    if (!/[\\/]content[\\/][a-z]+\.json$/.test(id)) return
+    if (!/[\\/]content[\\/](course|phrases[\\/][a-z]+)\.json$/.test(id)) return
     return { code: JSON.stringify(JSON.parse(code), (k, v) => (SCRIPT_ONLY.has(k) ? undefined : v)), map: null }
   },
 })

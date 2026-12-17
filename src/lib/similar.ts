@@ -41,8 +41,8 @@ export function shareNoun(a: Concept, b: Concept) {
   return nouns(base(a)).some((x) => nb.some((y) => sameNoun(x, y)));
 }
 
-/** The Italian phrase: the rules read Italian, and the pictures (what may clash) are the same in every language. */
-const base = (c: Concept) => c.src ?? c.text;
+/** The reference (Italian) phrase: the rules read Italian, and the pictures (what may clash) are the same in every language. */
+const base = (c: Concept) => c.ref ?? c.text;
 
 const ARTICLES = new Set('il lo la l i gli le un uno una'.split(' '));
 const NUMBERS: Record<string, number> = { due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10 };

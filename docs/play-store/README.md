@@ -60,7 +60,7 @@ Não há login, servidor próprio, analytics, anúncios nem SDKs de terceiros.
 
 ## Página da loja
 
-- Nome do app: no máximo **30 caracteres**. "Immersio — aprenda vendo, ouvindo e falando" tem 43, então use, por exemplo, "Immersio: Italiano por Imersão" (30).
+- Nome do app: no máximo **30 caracteres**. "Immersio — aprenda vendo, ouvindo e falando" tem 43, então use, por exemplo, "Immersio: Idiomas por Imersão" (29).
 - Descrição curta: até 80 caracteres. Descrição completa: até 4.000.
 - Ícone 512×512, recurso gráfico 1024×500 e de 2 a 8 capturas de tela do celular.
 - Não use nomes ou logotipos de outros apps de idiomas na descrição nem nas palavras-chave. Isso infringe marca e viola a política de metadados.

@@ -1,4 +1,4 @@
-import { BASE_LANGUAGE, isLanguage, type LanguageId } from './languages';
+import { BASE_LANGUAGE, deviceLanguage, isLanguage, setDeviceLanguage, type LanguageId } from './languages';
 
 /**
  * Learner profiles. Everything a learner owns (progress, settings) lives under `immersio.p.<id>.*`
@@ -41,10 +41,11 @@ export function profileKey(name: string): string {
   return `immersio.p.${id}.${name}`;
 }
 
-/** Language of the current profile's course. */
+/** Language being studied: the current profile's, or (no profile yet) the one chosen on this device. */
 export const currentLanguage = (): LanguageId => {
-  const l = currentProfile()?.lang;
-  return isLanguage(l) ? l : BASE_LANGUAGE;
+  const p = currentProfile();
+  if (p) return isLanguage(p.lang) ? p.lang : BASE_LANGUAGE;
+  return deviceLanguage() ?? BASE_LANGUAGE;
 };
 
 /** Storage key for what belongs to the current learner's course (progress, history): one set per language. */
@@ -56,12 +57,29 @@ export function courseKey(name: string): string {
 /** Changes the course a profile studies (the app reloads to load it). */
 export function setProfileLanguage(id: string, lang: LanguageId) {
   writeList(readList().map((p) => (p.id === id ? { ...p, lang } : p)));
+  setDeviceLanguage(lang);
+}
+
+/** Lessons a profile has played in a language (the language screen shows it). */
+export function lessonsStarted(id: string, lang: LanguageId): number {
+  const key = `immersio.p.${id}.progress${lang === BASE_LANGUAGE ? '' : '.' + lang}`;
+  try {
+    return new Set(Object.keys(JSON.parse(localStorage.getItem(key) || '{}')).map((k) => k.split(':')[0])).size;
+  } catch {
+    return 0;
+  }
+}
+
+/** Languages a profile has started (some progress saved), for the language screen. */
+export function startedLanguages(id: string): LanguageId[] {
+  const pre = `immersio.p.${id}.progress`;
+  return Object.keys(localStorage).filter((k) => k === pre || k.startsWith(pre + '.')).map((k) => (k === pre ? BASE_LANGUAGE : k.slice(pre.length + 1))).filter(isLanguage);
 }
 
 /** Data saved before profiles existed: handed to the first profile created. */
 const LEGACY: Record<string, string> = { 'immersio.progress.v1': 'progress', 'immersio.settings.v1': 'settings' };
 
-export function createProfile(name: string, color: string, lang: LanguageId = BASE_LANGUAGE): Profile {
+export function createProfile(name: string, color: string, lang: LanguageId = deviceLanguage() ?? BASE_LANGUAGE): Profile {
   const list = readList();
   const p: Profile = { id: Math.random().toString(36).slice(2, 10), name: name.trim().slice(0, 30), color, created: Date.now(), lang };
   if (!list.length) {

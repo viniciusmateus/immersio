@@ -1,5 +1,5 @@
 {
-  "name": "Immersio — aprenda vendo, ouvindo e falando",
+  "name": "Immersio — aprenda idiomas vendo, ouvindo e falando",
   "short_name": "Immersio",
   "start_url": ".",
   "scope": ".",
@@ -26,5 +26,5 @@
       "purpose": "any"
     }
   ],
-  "description": "Aprenda italiano por imersão: fotos, áudio nativo e fala."
+  "description": "Aprenda italiano, inglês, espanhol, francês ou alemão por imersão: fotos, áudio nativo e fala."
 }

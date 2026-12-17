@@ -6,8 +6,9 @@ import { createHash } from 'node:crypto';
 import { buildPlan } from '../src/lib/plan.ts';
 import { conflictRule, shareNoun } from '../src/lib/similar.ts';
 import type { Concept, Course, LessonMode, Screen } from '../src/types.ts';
+import { loadCourse } from './load.ts';
 
-const course: Course = JSON.parse(readFileSync(new URL('../content/it.json', import.meta.url), 'utf8'));
+const course: Course = loadCourse('it');
 const lessons = course.units.flatMap((u) => u.lessons);
 const conflicts = conflictRule(course.confusable);
 const byId = new Map(lessons.flatMap((l) => l.concepts).map((c) => [c.id, c]));
@@ -81,7 +82,7 @@ test('every concept has its own photo and audio (no photo used for two phrases)'
   const seen = new Map<string, string>();
   const dup: string[] = [];
   for (const id of byId.keys()) {
-    const h = createHash('sha1').update(readFileSync(new URL(`../public/img/${course.language}/${id}.jpg`, import.meta.url))).digest('hex');
+    const h = createHash('sha1').update(readFileSync(new URL(`../public/img/it/${id}.jpg`, import.meta.url))).digest('hex');
     if (seen.has(h)) dup.push(`${seen.get(h)} = ${id}`);
     else seen.set(h, id);
     for (const s of ['', '.slow']) readFileSync(new URL(`../public/audio/${course.language}/${id}${s}.mp3`, import.meta.url));

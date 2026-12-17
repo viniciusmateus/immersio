@@ -5,7 +5,9 @@ import Units from './components/Units';
 import Companion from './components/Companion';
 import Study from './components/Study';
 import Profiles from './components/Profiles';
-import { currentLanguage, currentProfile, switchProfile, type Profile } from './lib/profiles';
+import Languages from './components/Languages';
+import { deviceLanguage } from './lib/languages';
+import { currentLanguage, currentProfile, listProfiles, switchProfile, type Profile } from './lib/profiles';
 import { COURSE } from './lib/course';
 import { reloadSettings } from './lib/settings';
 import type { LessonMode } from './types';
@@ -25,6 +27,12 @@ export default function App() {
     addEventListener('hashchange', h);
     return () => removeEventListener('hashchange', h);
   }, []);
+
+  const back = () => (history.length > 1 ? history.back() : (location.hash = '#/'));
+  // First visit on this device: choose the language before anything else (remembered, never asked again).
+  if (location.hash === '#/idiomas' || (!profile && !deviceLanguage() && !listProfiles().length)) {
+    return <Languages profile={profile} onBack={location.hash === '#/idiomas' ? back : undefined} />;
+  }
 
   if (!profile) {
     return (

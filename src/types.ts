@@ -1,15 +1,9 @@
 export interface Concept {
   id: string;
-  text: string; // target-language phrase
-  /** Translated courses: the base (Italian) phrase. Which phrases may be options of one question depends on the
-   * pictures, so it is decided on the base phrases, the same in every language. */
-  src?: string;
-  pt: string; // translation (only shown on demand)
-  query?: string; // image search term (build scripts only)
-  prompt?: string; // when set, the picture is generated from this description (scripts/generate.py)
-  voice?: string;
-  /** What the voice reads when the phrase is a loanword it would say in English ("il compiùter"): audio script only. */
-  say?: string;
+  text: string; // phrase in the language being learned
+  pt: string; // meaning in Portuguese (only shown on demand)
+  /** The reference (Italian) phrase: the "same thing" rule for options reads it, so every language asks the same questions. */
+  ref?: string;
   /** Fixed expression or compound name ("Come stai?", "il pronto soccorso"): taught as one piece, may bring several new words. */
   chunk?: boolean;
   /** Where the subject is in the original photo, 0 = left edge, 1 = right edge (build scripts only): the 4:3 crop is centred on it. */
@@ -31,6 +25,7 @@ export interface Unit {
   lessons: Lesson[];
 }
 
+/** A course in one language: the structure with that language's phrases (src/lib/build.ts). */
 export interface Course {
   language: string;
   locale: string; // BCP-47, used by speech recognition
@@ -41,19 +36,37 @@ export interface Course {
    * never options of the same question. Same-noun phrases ("un fiore" / "un fiore giallo") are caught automatically.
    */
   confusable?: string[][];
-  /** Folder of the pictures (public/img/<images>/), when they are another course's: translated courses share the Italian ones. */
-  images?: string;
 }
 
-/** A course in another language (content/<lang>.json): the base course's phrases translated, by concept id. */
-export interface Translation {
+/* ---------- Content files ---------- */
+
+/** content/course.json: what every language shares. A concept is a picture and a meaning. */
+export interface StructureConcept {
+  id: string;
+  pt: string;
+  /** The person in the picture says the phrase in the first person ("Sono stanco"): their gender, for grammar and voice. */
+  speaker?: 'f' | 'm';
+  query?: string; // Wikimedia search (scripts/images.py)
+  prompt?: string; // generated picture (scripts/generate.py)
+  center?: number;
+}
+export interface CourseStructure {
+  units: (Omit<Unit, 'lessons'> & { lessons: (Omit<Lesson, 'concepts'> & { concepts: StructureConcept[] })[] })[];
+  confusable?: string[][];
+}
+
+/** content/phrases/<lang>.json: one language's phrase for every concept. */
+export interface Phrases {
   language: string;
   locale: string;
   name: string;
   voices: string[];
-  texts: Record<string, string>;
-  /** First-person phrases said by the pictured person: their gender, so the voice matches. */
-  speaker?: Record<string, 'f' | 'm'>;
+  phrases: Record<string, string>;
+  chunk?: string[];
+  /** How the voice should read a phrase it would get wrong (loanwords: "il compiùter"). Audio script only. */
+  say?: Record<string, string>;
+  /** A fixed voice for one phrase. Audio script only. */
+  voice?: Record<string, string>;
 }
 
 /* ---------- Screens: one per step of a lesson. Add a new kind here + in exercises/registry.ts ---------- */
