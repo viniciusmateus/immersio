@@ -5,3 +5,4 @@ __pycache__
 .superpowers
 graphify-out/cache
 firebase-debug.log
+.firebase
