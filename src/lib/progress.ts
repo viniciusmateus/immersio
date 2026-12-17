@@ -1,4 +1,5 @@
 import type { LessonMode, Screen, ScreenResult } from '../types';
+import { notifyLocalChange } from './changes';
 import { courseKey } from './profiles';
 import { fits, planSig, runKey } from './runsig';
 
@@ -28,6 +29,7 @@ export function saveRun(key: string, results: (ScreenResult | null)[], ms = 0, p
   const s = read();
   s[key] = { results, updated: Date.now(), ms, plan: plan && planSig(plan) };
   localStorage.setItem(courseKey('progress'), JSON.stringify(s));
+  notifyLocalChange();
 }
 
 export function clearRun(key: string) {
@@ -67,12 +69,14 @@ export function addAttempt(lessonId: string, mode: LessonMode, results: (ScreenR
   const k = runKey(lessonId, mode);
   h[k] = [...(h[k] ?? []), { at: Date.now(), pct: Math.round((ok / Math.max(1, rs.length)) * 100), wrong: rs.length - ok, ms }].slice(-20);
   localStorage.setItem(courseKey(HISTORY), JSON.stringify(h));
+  notifyLocalChange();
 }
 
 /** Erases this learner's progress and attempt history (settings and profile stay). */
 export function resetProgress() {
   localStorage.removeItem(courseKey('progress'));
   localStorage.removeItem(courseKey(HISTORY));
+  notifyLocalChange();
 }
 
 /** Steps finished since midnight, across every lesson: progress toward the daily goal. */

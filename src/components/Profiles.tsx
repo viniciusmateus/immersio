@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import Account from './Account';
 import { LogoMark } from './Logo';
 import Flag from './Flag';
 import { languageInfo } from '../lib/languages';
@@ -23,6 +24,7 @@ export default function Profiles({ onEnter }: { onEnter: (p: Profile) => void })
   const lang = languageInfo(currentLanguage());
   const [error, setError] = useState('');
   const file = useRef<HTMLInputElement>(null);
+  const [account, setAccount] = useState(false);
 
   const create = (e: React.FormEvent) => {
     e.preventDefault();
@@ -88,7 +90,9 @@ export default function Profiles({ onEnter }: { onEnter: (p: Profile) => void })
             </ul>
           </>
         )}
+        <button className="link-btn welcome__import" onClick={() => setAccount(true)}>Entrar na minha conta</button>
         <button className="link-btn welcome__import" onClick={() => file.current?.click()}>Restaurar progresso de um arquivo</button>
+        {account && <Account onClose={() => setAccount(false)} />}
         <input
           ref={file}
           type="file"

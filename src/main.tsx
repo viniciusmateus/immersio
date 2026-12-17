@@ -2,7 +2,10 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import './lib/install'; // catch the install offer before any screen asks for it
+import { startSync } from './lib/sync';
 import './styles.css';
+
+startSync();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

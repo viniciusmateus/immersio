@@ -522,3 +522,8 @@ kbd {
 .profile-form__lang { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 16px; padding: 10px 12px; border-radius: 12px; background: var(--bg); color: var(--ink-2); text-decoration: none; font-size: 15px; }
 .profile-form__change { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-left: 4px; }
 .profile-tile small { color: var(--ink-3); font-size: 12.5px; }
+
+/* ---------- account ---------- */
+.btn--google { width: 100%; justify-content: center; margin-bottom: 4px; }
+.account__or { text-align: center; color: var(--ink-3); font-size: 13px; margin: 10px 0 14px; }
+.account__links { display: flex; justify-content: space-between; margin: 10px 0 0; }

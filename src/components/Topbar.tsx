@@ -5,6 +5,7 @@ import { languageInfo, type LanguageId } from '../lib/languages';
 import Flag from './Flag';
 import Logo from './Logo';
 import { Avatar } from './Profiles';
+import Account from './Account';
 import SettingsPanel, { GearIcon } from './SettingsPanel';
 
 /** Logo, language, settings and profile: shown on every screen except inside a lesson. */
@@ -30,6 +31,7 @@ export default function Topbar({ profile, onSwitchProfile }: { profile: Profile;
 function ProfileMenu({ profile, onSwitch }: { profile: Profile; onSwitch: () => void }) {
   const [open, setOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [account, setAccount] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -72,12 +74,14 @@ function ProfileMenu({ profile, onSwitch }: { profile: Profile; onSwitch: () => 
           ) : (
             <>
               <button role="menuitem" onClick={onSwitch}>Trocar de perfil</button>
+              <button role="menuitem" onClick={() => (setAccount(true), setOpen(false))}>Conta e sincronização</button>
               <button role="menuitem" onClick={download}>Exportar progresso (backup)</button>
               <button role="menuitem" className="is-danger" onClick={() => setConfirmDelete(true)}>Excluir perfil…</button>
             </>
           )}
         </div>
       )}
+      {account && <Account onClose={() => setAccount(false)} />}
     </div>
   );
 }

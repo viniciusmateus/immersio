@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { notifyLocalChange } from './changes';
 import { profileKey } from './profiles';
 import { LEVELS, type Difficulty } from './score';
 
@@ -9,6 +10,8 @@ export interface Settings {
   autoMic: boolean;
   /** Lesson steps per day suggested on the Estudar screen. */
   studyGoal: number;
+  /** When these settings were last changed (the cloud sync keeps the newest). */
+  at?: number;
 }
 
 /** Seconds to wait after a correct answer before moving on by itself (a miss always waits for "Continuar"). */
@@ -46,9 +49,10 @@ const listeners = new Set<() => void>();
 export const getSettings = () => current;
 
 export function updateSettings(patch: Partial<Settings>) {
-  current = { ...current, ...patch };
+  current = { ...current, ...patch, at: Date.now() };
   localStorage.setItem(profileKey('settings'), JSON.stringify(current));
   listeners.forEach((l) => l());
+  notifyLocalChange();
 }
 
 export function useSettings(): Settings {

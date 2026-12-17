@@ -1,3 +1,4 @@
+import { notifyLocalChange } from './changes';
 import { BASE_LANGUAGE, deviceLanguage, isLanguage, LANGUAGES, setDeviceLanguage, type LanguageId } from './languages';
 
 /**
@@ -59,6 +60,7 @@ const progressKeyOf = (id: string, lang: LanguageId) => `immersio.p.${id}.${cour
 export function setProfileLanguage(id: string, lang: LanguageId) {
   writeList(readList().map((p) => (p.id === id ? { ...p, lang } : p)));
   setDeviceLanguage(lang);
+  notifyLocalChange();
 }
 
 export function lessonsStarted(id: string, lang: LanguageId): number {
@@ -85,6 +87,7 @@ export function createProfile(name: string, color: string, lang: LanguageId = de
   }
   writeList([...list, p]);
   localStorage.setItem(CURRENT, p.id);
+  notifyLocalChange();
   return p;
 }
 
@@ -95,11 +98,27 @@ export function switchProfile(id: string | null) {
 
 const keysOf = (id: string) => Object.keys(localStorage).filter((k) => k.startsWith(`immersio.p.${id}.`));
 
-export function deleteProfile(id: string) {
+/** Removes a profile from this device only (the cloud sync decides what happens to the copy there). */
+export function removeLocalProfile(id: string) {
   keysOf(id).forEach((k) => localStorage.removeItem(k));
   writeList(readList().filter((p) => p.id !== id));
   if (localStorage.getItem(CURRENT) === id) localStorage.removeItem(CURRENT);
 }
+
+export function deleteProfile(id: string) {
+  removeLocalProfile(id);
+  notifyLocalChange();
+}
+
+/** What a profile has saved here, by block name ("progress", "history.fr", "settings"...). Used by the backup and the cloud sync. */
+export function profileData(id: string): Record<string, string> {
+  const prefix = `immersio.p.${id}.`;
+  return Object.fromEntries(keysOf(id).map((k) => [k.slice(prefix.length), localStorage.getItem(k)!]));
+}
+export const saveProfileData = (id: string, name: string, value: string) => localStorage.setItem(`immersio.p.${id}.${name}`, value);
+
+/** Adds or replaces a profile's name, colour and language (not its data). */
+export const saveProfile = (p: Profile) => writeList([...readList().filter((x) => x.id !== p.id), p]);
 
 /* ---------- backup ---------- */
 
@@ -107,10 +126,7 @@ interface Backup { app: 'immersio'; version: 1; profile: Profile; data: Record<s
 
 export function exportProfile(id: string): Blob {
   const profile = readList().find((p) => p.id === id)!;
-  const prefix = `immersio.p.${id}.`;
-  const data: Record<string, string> = {};
-  for (const k of keysOf(id)) data[k.slice(prefix.length)] = localStorage.getItem(k)!;
-  const b: Backup = { app: 'immersio', version: 1, profile, data };
+  const b: Backup = { app: 'immersio', version: 1, profile, data: profileData(id) };
   return new Blob([JSON.stringify(b, null, 1)], { type: 'application/json' });
 }
 
@@ -122,7 +138,8 @@ export function importProfile(json: string): Profile {
   const profile: Profile = { id, name: String(b.profile.name || 'Aluno').slice(0, 30), color: COLORS.includes(b.profile.color) ? b.profile.color : COLORS[0], created: Number(b.profile.created) || Date.now(), ...(isLanguage(b.profile.lang) ? { lang: b.profile.lang } : {}) };
   keysOf(id).forEach((k) => localStorage.removeItem(k));
   for (const [k, v] of Object.entries(b.data)) if (/^[a-z0-9.]+$/i.test(k) && typeof v === 'string') localStorage.setItem(`immersio.p.${id}.${k}`, v);
-  writeList([...readList().filter((p) => p.id !== id), profile]);
+  saveProfile(profile);
   localStorage.setItem(CURRENT, id);
+  notifyLocalChange();
   return profile;
 }
