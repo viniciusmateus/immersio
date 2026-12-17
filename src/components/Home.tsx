@@ -3,10 +3,11 @@ import { COURSE } from '../lib/course';
 import { MODES } from '../lib/plan';
 import type { Profile } from '../lib/profiles';
 import { attempts } from '../lib/progress';
-import { isLocked, lessonSummary, LOCKED_HINT, SEL_LESSON, SEL_UNIT as SEL, unitLabel } from '../lib/steps';
+import { isLocked, lessonSummary, LOCKED_HINT, modeAvailable, modeHint, SEL_LESSON, SEL_UNIT as SEL, unitLabel } from '../lib/steps';
+import { REDO_BELOW } from '../lib/study';
 import BottomNav from './BottomNav';
+import Fold from './Fold';
 import { attemptsText } from '../lib/score';
-import { speechSupported } from '../lib/speech';
 import type { LessonMode } from '../types';
 import Topbar from './Topbar';
 import { CREDITS_URL, PRIVACY_URL, TERMS_URL } from '../lib/legal';
@@ -20,20 +21,19 @@ const ICONS: Record<LessonMode, React.ReactElement> = {
 };
 
 
-/** First lesson whose main mode isn't finished: where "Continue" goes. */
 function nextLesson(): { ui: number; li: number } {
   for (const [ui, u] of COURSE.units.entries())
     for (const [li, l] of u.lessons.entries()) if (!lessonSummary(l.id, 'main').done) return { ui, li };
   return { ui: 0, li: 0 };
 }
 
-/** Where the suggested path points in a lesson: first step not done, or a done one that went under 70%. */
+/** Where the suggested path points in a lesson: first step not done, or a done one that went under REDO_BELOW. */
 function trailStep(lessonId: string): { id: LessonMode; redo: boolean } | null {
   for (const m of MODES) {
-    if (m.needsMic && !speechSupported) continue;
+    if (!modeAvailable(m)) continue;
     if (!lessonSummary(lessonId, m.id).done) return { id: m.id, redo: false };
     const list = attempts(lessonId, m.id);
-    if (list.length && list[list.length - 1].pct < 70) return { id: m.id, redo: true };
+    if (list.length && list[list.length - 1].pct < REDO_BELOW) return { id: m.id, redo: true };
   }
   return null;
 }
@@ -69,16 +69,11 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
           const isOpen = li === openLesson;
           const step = trailStep(lesson.id);
           return (
-            <section key={lesson.id} className="lsn">
-              <button className={`lsn__head ${isOpen ? 'is-open' : ''}`} aria-expanded={isOpen} onClick={() => setOpenLesson(isOpen ? -1 : li)}>
-                <span>Lição {li + 1}{lessonSummary(lesson.id, 'main').done ? ' ✓' : ''}<small>{lesson.title}</small></span>
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
-              </button>
-              <div className={`lsn__body ${isOpen ? 'is-open' : ''}`} inert={!isOpen}>
+            <Fold key={lesson.id} open={isOpen} onToggle={() => setOpenLesson(isOpen ? -1 : li)} head={<>Lição {li + 1}{lessonSummary(lesson.id, 'main').done ? ' ✓' : ''}<small>{lesson.title}</small></>}>
                 <ul className="mcards">
                   {MODES.map((m, n) => {
                     const locked = isLocked(lesson.id, m.id);
-                    const disabled = (m.needsMic && !speechSupported) || locked;
+                    const disabled = !modeAvailable(m) || locked;
                     const sm = lessonSummary(lesson.id, m.id);
                     const isNext = step?.id === m.id;
                     const hist = attemptsText(attempts(lesson.id, m.id));
@@ -89,7 +84,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
                           <span className="mcard__text">
                             {isNext && <em>{step!.redo ? 'Revisar' : 'Próximo passo'}</em>}
                             <b>{n + 1}. {m.label}</b>
-                            <small>{locked ? `🔒 ${LOCKED_HINT}` : sm.started && !sm.done ? `${sm.pct}% · em andamento` : sm.done ? `Concluído${hist ? ` · ${hist}` : ''}` : `${m.hint} · ~10 min`}</small>
+                            <small>{locked ? `🔒 ${LOCKED_HINT}` : sm.started && !sm.done ? `${sm.pct}% · em andamento` : sm.done ? `Concluído${hist ? ` · ${hist}` : ''}` : modeHint(m.id)}</small>
                             {sm.started && !sm.done && <span className="bar"><span style={{ width: `${sm.pct}%` }} /></span>}
                           </span>
                           {sm.done && <span className="mcard__check"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg></span>}
@@ -98,8 +93,7 @@ export default function Home({ profile, open, onSwitchProfile }: { profile: Prof
                     );
                   })}
                 </ul>
-              </div>
-            </section>
+            </Fold>
           );
         })}
         <footer className="home__foot">

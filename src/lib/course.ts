@@ -34,8 +34,10 @@ export function findLesson(id: string): { lesson: Lesson; unitIndex: number; les
   return null;
 }
 
-/** Versioned by content (?v=…): a photo replaced in a deploy is fetched anew instead of shown from the cache. */
-/** Pictures are the same in every language (one folder, public/img/it/, its old name kept so caches and credits stay valid). */
+/**
+ * Pictures are the same in every language (one folder, public/img/it/, its old name kept so caches and credits stay valid).
+ * Versioned by content (?v=…): a photo replaced in a deploy is fetched anew instead of shown from the cache.
+ */
 export const imageUrl = (id: string) => `${import.meta.env.BASE_URL}img/it/${id}.jpg${IMAGE_VERSIONS[id] ? `?v=${IMAGE_VERSIONS[id]}` : ''}`;
 export const audioUrl = (id: string, slow = false) => `${import.meta.env.BASE_URL}audio/${LANG}/${id}${slow ? '.slow' : ''}.mp3`;
 

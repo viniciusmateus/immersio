@@ -25,6 +25,8 @@ export const speechSupported = !!Ctor && !!navigator.mediaDevices?.getUserMedia;
 const MIC_KEY = 'immersio.mic';
 export type MicState = 'unknown' | 'granted' | 'off';
 export const micState = (): MicState => (localStorage.getItem(MIC_KEY) as MicState) || 'unknown';
+/** Speaking exercises are in play: the browser can listen and the learner allowed it. */
+export const speechOn = () => speechSupported && micState() === 'granted';
 export const setMicState = (s: MicState) => localStorage.setItem(MIC_KEY, s);
 
 /**

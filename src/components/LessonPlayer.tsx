@@ -5,7 +5,8 @@ import { preload, sfx, stop } from '../lib/audio';
 import { imagesReady, isDecoded, loadImage, screenImages } from '../lib/images';
 import { findLesson, imageUrl, coverId, planContext } from '../lib/course';
 import { lessonPlan, MODES } from '../lib/plan';
-import { addAttempt, clearRun, loadRun, runKey, saveRun } from '../lib/progress';
+import { addAttempt, clearRun, loadRun, saveRun } from '../lib/progress';
+import { runKey } from '../lib/runsig';
 import { ADVANCE_DELAY } from '../lib/settings';
 import { micState, requestMic, setMicState, speechSupported } from '../lib/speech';
 import type { LessonMode, Screen, ScreenResult } from '../types';
@@ -25,12 +26,12 @@ const KIND_LABEL: Record<string, string> = {
 export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: string; mode: LessonMode; onExit: () => void }) {
   const found = findLesson(lessonId)!;
   const { lesson } = found;
-  const wantsMic = speechSupported && MODES.find((m) => m.id === mode)!.needsMic !== false;
+  const wantsMic = speechSupported;
   const [mic, setMic] = useState(micState());
-  const speech = speechSupported && mic === 'granted';
+  const speech = speechSupported && mic === 'granted'; // `mic` is state here: the ask below changes it without a reload
 
   const plan = useMemo(() => lessonPlan(lesson.id, lesson.concepts, mode, speech, planContext(lesson.id)), [lesson, mode, speech]);
-  const key = runKey(lesson.id, mode) + (speech ? '' : ':nomic');
+  const key = runKey(lesson.id, mode, speech);
 
   const [results, setResults] = useState<(ScreenResult | null)[]>(() => resume(key, plan)?.results ?? Array(plan.length).fill(null));
   const [index, setIndex] = useState(() => Math.max(0, results.findIndex((r) => !r)));
@@ -127,7 +128,6 @@ export default function LessonPlayer({ lessonId, mode, onExit }: { lessonId: str
   }, [screenKey, plan, index]);
   const imagesIn = shownKey === screenKey || screenImages(screen).every(isDecoded);
   const Exercise = screen ? (EXERCISES[screen.kind] as React.ComponentType<any>) : null;
-  // Intro screens only present material: they don't count in the score.
   const graded = results.filter((r, i) => r && plan[i]?.kind !== 'intro') as ScreenResult[];
   const gradedTotal = plan.filter((s) => s.kind !== 'intro').length;
   const correct = graded.filter((r) => !r.skipped && r.wrong === 0).length;

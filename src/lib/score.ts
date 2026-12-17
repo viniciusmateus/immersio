@@ -58,7 +58,6 @@ export const LEVELS: Record<Difficulty, Level> = {
 };
 
 
-/** Grades the best of the recognizer's alternatives against the target phrase. */
 export function grade(target: string, alternatives: string[], level: Level = LEVELS.normal): Grade {
   const shown = target.replace(/[.!?¡¿]/g, '').split(/\s+/).filter(Boolean);
   const tNorm = normalize(target);
@@ -107,7 +106,6 @@ export function checkWritten(target: string, typed: string, strictAccents = fals
   return { status, words: status === 'wrong' ? words : words.map((w) => ({ ...w, ok: true })) };
 }
 
-/** Same letter, accents optional unless strict. */
 export const sameLetter = (a: string, b: string, strict = false) =>
   strict ? a.toLowerCase() === b.toLowerCase() : stripAccents(a.toLowerCase()) === stripAccents(b.toLowerCase());
 

@@ -5,15 +5,16 @@ import type { Profile } from '../lib/profiles';
 import { attempts, doneToday } from '../lib/progress';
 import { attemptsText } from '../lib/score';
 import { useSettings } from '../lib/settings';
-import { availableModes, isLocked, LOCKED_HINT, stepInfo, unitLabel } from '../lib/steps';
-import { buildQueue, type StudyItem } from '../lib/study';
+import { availableModes, isLocked, LOCKED_HINT, modeHint, stepInfo, unitLabel } from '../lib/steps';
+import { buildQueue, REDO_BELOW, type StudyItem } from '../lib/study';
 import type { LessonMode } from '../types';
 import BottomNav from './BottomNav';
+import Fold from './Fold';
 import Topbar from './Topbar';
 
 const LESSONS = COURSE.units.flatMap((u) => u.lessons);
 const GROUPS: { kind: StudyItem['kind']; title: string; hint: string }[] = [
-  { kind: 'redo', title: 'Refazer', hint: 'Foram abaixo de 70% de acertos de primeira' },
+  { kind: 'redo', title: 'Refazer', hint: `Foram abaixo de ${REDO_BELOW}% de acertos de primeira` },
   { kind: 'review', title: 'Reprise', hint: 'Feitas há alguns dias: fixam melhor com uma revisão' },
   { kind: 'new', title: 'Novo', hint: 'Próximos passos do curso' },
 ];
@@ -26,6 +27,7 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
   const queue = buildQueue(LESSONS.map((l) => l.id), availableModes(), stepInfo, Date.now(), Math.max(left, 0));
   const [closed, setClosed] = useState<string[]>([]);
   const [allUnits, setAllUnits] = useState(false);
+  const toggle = (k: string) => setClosed(closed.includes(k) ? closed.filter((x) => x !== k) : [...closed, k]);
   const listenOpen = !closed.includes('listen');
   const label = (m: LessonMode) => MODES.find((x) => x.id === m)!.label;
 
@@ -52,12 +54,7 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
           </div>
         </section>
 
-        <section className="lsn">
-          <button className={`lsn__head ${listenOpen ? 'is-open' : ''}`} aria-expanded={listenOpen} onClick={() => setClosed(listenOpen ? [...closed, 'listen'] : closed.filter((k) => k !== 'listen'))}>
-            <span>Ouvir<small>Áudio da unidade: frases de todas as lições, misturadas · toca com a tela bloqueada</small></span>
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
-          </button>
-          <div className={`lsn__body ${listenOpen ? 'is-open' : ''}`} inert={!listenOpen}>
+        <Fold open={listenOpen} onToggle={() => toggle('listen')} head={<>Ouvir<small>Áudio da unidade: frases de todas as lições, misturadas · toca com a tela bloqueada</small></>}>
             <ul className="mcards">
               {(allUnits ? [here, ...COURSE.units.filter((u) => u !== here)] : [here]).map((u, i) => (
                 <li key={u.id} style={{ ['--i' as string]: i }}>
@@ -78,8 +75,7 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
                 </button>
               </li>
             </ul>
-          </div>
-        </section>
+        </Fold>
 
         {queue.length === 0 && (
           <section className="lsn">
@@ -95,18 +91,13 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
           if (!items.length) return null;
           const isOpen = !closed.includes(g.kind);
           return (
-            <section key={g.kind} className="lsn">
-              <button className={`lsn__head ${isOpen ? 'is-open' : ''}`} aria-expanded={isOpen} onClick={() => setClosed(isOpen ? [...closed, g.kind] : closed.filter((k) => k !== g.kind))}>
-                <span>{g.title} · {items.length}<small>{g.hint}</small></span>
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 9l6 6 6-6" /></svg>
-              </button>
-              <div className={`lsn__body ${isOpen ? 'is-open' : ''}`} inert={!isOpen}>
+            <Fold key={g.kind} open={isOpen} onToggle={() => toggle(g.kind)} head={<>{g.title} · {items.length}<small>{g.hint}</small></>}>
                 <ul className="mcards">
                   {items.map((q, i) => {
                     const l = LESSONS.find((x) => x.id === q.lessonId)!;
                     const hist = attemptsText(attempts(q.lessonId, q.mode));
                     const locked = isLocked(q.lessonId, q.mode);
-                    const why = locked ? `🔒 ${LOCKED_HINT}` : q.kind === 'redo' ? `Acertou ${q.pct}% de primeira${hist ? ` · ${hist}` : ''}` : q.kind === 'review' ? `Feito há ${q.days} dias` : `${MODES.find((m) => m.id === q.mode)!.hint} · ~10 min`;
+                    const why = locked ? `🔒 ${LOCKED_HINT}` : q.kind === 'redo' ? `Acertou ${q.pct}% de primeira${hist ? ` · ${hist}` : ''}` : q.kind === 'review' ? `Feito há ${q.days} dias` : modeHint(q.mode);
                     return (
                       <li key={`${q.lessonId}:${q.mode}`} style={{ ['--i' as string]: i }}>
                         <button className={`mcard ${++n === 1 ? 'is-next' : ''}`} disabled={locked} onClick={() => open(q.lessonId, q.mode)}>
@@ -121,8 +112,7 @@ export default function Study({ open, profile, onSwitchProfile }: { open: (lesso
                     );
                   })}
                 </ul>
-              </div>
-            </section>
+            </Fold>
           );
         })}
 

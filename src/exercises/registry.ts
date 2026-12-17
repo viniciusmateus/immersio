@@ -19,6 +19,3 @@ export const EXERCISES: { [K in ScreenKind]: ComponentType<ExerciseProps<Extract
   speak: Speak,
   write: Write,
 };
-
-/** Screens that need a microphone (dropped when the learner continues without speech). */
-export const NEEDS_MIC: ScreenKind[] = ['speak'];

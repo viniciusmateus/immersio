@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkWritten, grade, LEVELS, normalize } from '../src/lib/score.ts';
-import { attemptsText } from '../src/lib/score.ts';
+import { attemptsText, checkWritten, grade, LEVELS, normalize } from '../src/lib/score.ts';
 import { buildPlan, writePlan, rng, WRITE_STAGES } from '../src/lib/plan.ts';
 
 test('normalize drops case, accents and apostrophes', () => {
@@ -177,7 +176,7 @@ test('companion: the phrase playing at a given time', async () => {
 test('companion: what to download to listen offline (track, timings, every picture)', async () => {
   const { offlineUrls, trackUrl } = await import('../src/lib/companion.ts');
   const unit = { id: 'u1', title: 'U', color: '#000', lessons: [{ id: 'l', title: 'L', concepts: [{ id: 'a', text: 'a', pt: 'a' }, { id: 'b', text: 'b', pt: 'b' }] }] };
-  assert.deepEqual(offlineUrls(unit as never, '/immersio/', 'it'), [
+  assert.deepEqual(offlineUrls(unit as never, '/immersio/', 'it', [], (id) => `/immersio/img/it/${id}.jpg`), [
     trackUrl('/immersio/', 'it', 'u1', []),
     '/immersio/audio/it/unit-u1.json',
     '/immersio/img/it/a.jpg',
@@ -209,4 +208,11 @@ test('install: what the settings offer (installed, one-tap install, iPhone steps
   assert.equal(installState({ standalone: false, canPrompt: true, ios: false }), 'prompt');
   assert.equal(installState({ standalone: false, canPrompt: false, ios: true }), 'ios');
   assert.equal(installState({ standalone: false, canPrompt: false, ios: false }), 'menu');
+});
+
+test('companion: the service worker and the page use the same media cache', async () => {
+  const { MEDIA_CACHE } = await import('../src/lib/companion.ts');
+  const { readFileSync } = await import('node:fs');
+  const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+  assert.match(sw, new RegExp(`const MEDIA = '${MEDIA_CACHE}'`));
 });

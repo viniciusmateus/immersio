@@ -1,9 +1,6 @@
 import type { LessonMode, Screen, ScreenResult } from '../types';
 import { courseKey } from './profiles';
-import { fits, planSig } from './runsig';
-
-export { fits, planSig };
-
+import { fits, planSig, runKey } from './runsig';
 
 export interface Run {
   results: (ScreenResult | null)[];
@@ -11,7 +8,7 @@ export interface Run {
   ms?: number; // active time spent so far
   plan?: string; // planSig() of the plan it was played on
 }
-type Store = Record<string, Run>; // key: `${lessonId}:${mode}`
+type Store = Record<string, Run>;
 
 const read = (): Store => {
   try {
@@ -21,11 +18,10 @@ const read = (): Store => {
   }
 };
 
-export const runKey = (lessonId: string, mode: LessonMode) => `${lessonId}:${mode}`;
 
 export function loadRun(key: string, plan: Screen[]): Run | null {
   const r = read()[key];
-  return r && fits(r, plan) ? r : null; // plan changed -> start over
+  return r && fits(r, plan) ? r : null;
 }
 
 export function saveRun(key: string, results: (ScreenResult | null)[], ms = 0, plan?: Screen[]) {

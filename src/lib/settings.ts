@@ -28,7 +28,6 @@ function load(): Settings {
     const s = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(profileKey('settings')) || '{}') };
     if (!(s.difficulty in LEVELS)) s.difficulty = DEFAULTS.difficulty;
     if (!STUDY_GOALS.some((g) => g.steps === s.studyGoal)) s.studyGoal = DEFAULTS.studyGoal;
-    delete s.advanceDelay; // no longer a setting
     return s;
   } catch {
     return DEFAULTS;

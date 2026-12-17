@@ -1,4 +1,5 @@
 import { imageUrl } from './course';
+import type { Screen } from '../types';
 
 /** Decoded pictures, kept so the browser doesn't drop them: a screen shows up with its photos already there. */
 const cache = new Map<string, Promise<void>>();
@@ -21,9 +22,7 @@ export function imagesReady(ids: string[], max = 2500): Promise<void> {
   return Promise.race([Promise.all(ids.map(loadImage)).then(() => {}), new Promise<void>((r) => setTimeout(r, max))]);
 }
 
-/** Pictures a screen shows. */
-export function screenImages(s: { kind: string; target?: string; options?: string[]; items?: string[] } | undefined): string[] {
-  if (!s) return [];
-  if (s.kind === 'write' && (s as { stage?: string }).stage === 'hear') return [];
-  return [...(s.items ?? []), ...(s.options ?? []), ...(s.target ? [s.target] : [])];
+export function screenImages(s: Screen | undefined): string[] {
+  if (!s || (s.kind === 'write' && s.stage === 'hear')) return [];
+  return [...('items' in s ? s.items : []), ...('options' in s ? s.options : []), ...('target' in s ? [s.target] : [])];
 }

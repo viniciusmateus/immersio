@@ -98,7 +98,7 @@ function planScreens(lessonId: string, concepts: Concept[], mode: LessonMode, sp
     for (const t of order(shuffle(ids, rand))) ask({ kind: 'pick-image', target: t, options: options(t, [], ids), silent: true });
     return out;
   }
-  if (mode === 'write') return writePlan(shuffle(ids, rand).slice(0, 8), rand, near); // 8 phrases x 4 stages = 32 screens
+  if (mode === 'write') return writePlan(shuffle(ids, rand).slice(0, 8), rand, near);
   if (mode === 'speak') {
     // First repeat after the native speaker, then say some of them again from the picture alone.
     for (const t of ids) ask({ kind: 'speak', target: t });

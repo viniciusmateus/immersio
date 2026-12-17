@@ -8,7 +8,7 @@ export const REDO_BELOW = 70;
 const REVIEW_AFTER_DAYS = 3;
 
 /**
- * Today's suggested session, in order: redo what went badly (<70%), a quick reprise of what was done
+ * Today's suggested session, in order: redo what went badly (under REDO_BELOW), a quick reprise of what was done
  * a few days ago, then the next new steps of the course. It only suggests; nothing is locked.
  */
 export function buildQueue(lessonIds: string[], modes: LessonMode[], info: (lessonId: string, mode: LessonMode) => StepInfo, now = Date.now(), max = 5): StudyItem[] {
