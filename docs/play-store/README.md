@@ -26,7 +26,7 @@ Não há login, servidor próprio, analytics, anúncios nem SDKs de terceiros.
 
 ## Pendente antes de publicar (você)
 
-1. **E-mail de contato**: troque `CONTATO@PREENCHER` em `public/privacidade.html` e `public/termos.html` pelo e-mail dedicado. Use o mesmo e-mail no Play Console, porque ele fica público na loja.
+1. **E-mail de contato**: por enquanto as páginas apontam para https://github.com/viniciusmateus/immersio/issues; quando o e-mail dedicado existir, coloque-o em `public/privacidade.html` e `public/termos.html` (procure "Página de contato"). Use o mesmo e-mail no Play Console, porque ele fica público na loja.
 2. **Áudios gerados com `edge-tts`: maior risco jurídico do projeto.** O `edge-tts` usa um serviço interno do recurso "Ler em voz alta" do Microsoft Edge, e não uma API licenciada. Usar esses áudios num produto distribuído, principalmente pago, pode violar os termos da Microsoft. Recomendação: regerar os áudios com um serviço licenciado para uso comercial, como o Azure AI Speech, que tem as mesmas vozes neurais. O texto do curso é curto, então o custo deve ser de poucos dólares. O `scripts/audio.py` já tem o ponto de troca (`synth`).
 3. **Imagens geradas por IA (105, Recraft via OpenRouter)**: confirme nos termos do Recraft e do OpenRouter que imagens geradas por API podem ser usadas comercialmente.
 4. **Direito de imagem (CF art. 5º, X; Código Civil art. 20)**: fotos do Commons com pessoas identificáveis têm licença do fotógrafo, mas não necessariamente autorização da pessoa retratada para uso comercial. O risco é baixo num app educativo, e os Termos já trazem procedimento de remoção. Para reduzir mais, prefira fotos sem rosto identificável ou geradas por IA nos conceitos com pessoas, sobretudo crianças.
